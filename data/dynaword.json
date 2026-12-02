@@ -1,0 +1,119 @@
+{
+ "state": "2 December 2026",
+ "publisher": "Danish Foundation Models, on the Hugging Face Hub (danish-foundation-models/<language>-dynaword)",
+ "lead": "The Dynaword collections are public collections of text with a licence for each subset. The Danish collection is in the pool since October. On 2 December 2026, five more collections were downloaded: Faroese, Icelandic, Norwegian, Swedish and Dutch. Each target language except German is short of native text.",
+ "statement": "The overlap with the text that the pool holds is being measured. The unique gain is not known yet. No Dynaword token counts as supply before the measure is complete.",
+ "token_note": "Token counts in this section are Llama 3 tokens from the data set cards. The column \"Native text in the provisional build\" is in tokens of the project tokenizer, so the largest possible gain is an estimate.",
+ "collections": [
+  {
+   "language": "Faroese",
+   "repository": "danish-foundation-models/faroese-dynaword",
+   "tokens_b": 0.05982,
+   "documents_m": 0.410889,
+   "download_gb": 0.12,
+   "files": 66,
+   "publisher_labels": "yes",
+   "forum_share_pct": null,
+   "licences": "CC-BY 4.0: 40.0 M tokens; CC0: 14.4 M; CC-BY-SA 4.0: 5.4 M",
+   "content": "Web sentences 22.3 M tokens; speech transcripts 16.6 M; laws 14.4 M; Wikipedia 5.5 M.",
+   "note": "First test, on the first 1,500 documents of two subsets: the web sentences are mostly held text, the speech transcripts are new text.",
+   "native_in_build": "0.20 B",
+   "largest_gain": "+30 %"
+  },
+  {
+   "language": "Icelandic",
+   "repository": "danish-foundation-models/icelandic-dynaword",
+   "tokens_b": 2.67,
+   "documents_m": 39.85,
+   "download_gb": 6.23,
+   "files": 190,
+   "publisher_labels": "yes",
+   "forum_share_pct": 51,
+   "forum_tokens_b": 1.36,
+   "licences": "CC-BY 4.0: 2,518 M tokens; \"Icelandic Copyright Law\": 103 M; CC-BY-SA 4.0: 48 M",
+   "content": "Forum posts (about half of the tokens); parliament 706 M tokens; court decisions 226 M; laws 163 M; official gazette 92 M; journals 58 M; Wikipedia 36 M.",
+   "note": "The forum posts have about 35 tokens each. The collection can overlap with the Icelandic partner text in the pool.",
+   "native_in_build": "8.6 B",
+   "largest_gain": "+31 %",
+   "forum_label": "Forum posts"
+  },
+  {
+   "language": "Norwegian",
+   "repository": "danish-foundation-models/norwegian-dynaword",
+   "tokens_b": 10.73,
+   "documents_m": 4.57,
+   "download_gb": 17.85,
+   "files": 368,
+   "publisher_labels": "yes",
+   "forum_share_pct": null,
+   "licences": "NLOD 2.0: 5,750 M tokens; CC0: 4,225 M; CC-BY 4.0: 696 M; \"Norwegian Copyright Act §14\" (court decisions): 33 M; CC-BY-SA 4.0: 28 M",
+   "content": "Parliament proceedings 2,846 M tokens; public-sector web pages 2,231 M; books of the National Library 1,778 M and 1,608 M; research reports 696 M; government reports 348 M; municipalities 317 M; Wikipedia 308 M.",
+   "note": "Some subsets are the Norwegian Colossal Corpus and public sources that the Språkbanken collection also holds, in another packaging: whole volumes here, many smaller documents in the pool.",
+   "native_in_build": "39.6 B",
+   "largest_gain": "+27 %"
+  },
+  {
+   "language": "Swedish",
+   "repository": "danish-foundation-models/swedish-dynaword",
+   "tokens_b": 43.51,
+   "documents_m": 624.94,
+   "download_gb": 79.93,
+   "files": 2755,
+   "publisher_labels": "no",
+   "forum_share_pct": 36,
+   "forum_tokens_b": 15.65,
+   "licences": "CC-BY 4.0: 37.3 B tokens; CC-BY-SA 4.0: 5.1 B; public domain: 1.05 B",
+   "content": "527 subsets. Forum posts and blogs 15.65 B tokens in 564 M documents; newspapers of 1740 to 1900 13.17 B; law 7.43 B; government reports 3.86 B; books about 2.2 B.",
+   "note": "36 % of the tokens and 90 % of the documents are forum posts of about 29 tokens each. The publisher ships no Propella labels for this collection.",
+   "native_in_build": "84.7 B",
+   "largest_gain": "+51 %",
+   "forum_label": "Forum posts and blogs"
+  },
+  {
+   "language": "Dutch",
+   "repository": "danish-foundation-models/dutch-dynaword",
+   "tokens_b": 37.89,
+   "documents_m": 14.45,
+   "download_gb": 60.34,
+   "files": 186,
+   "publisher_labels": "yes",
+   "forum_share_pct": null,
+   "licences": "CC0: 37.6 B tokens; CC-BY 4.0: 0.3 B",
+   "content": "20 subsets. Documents of municipal councils 19.08 B tokens; official announcements 3.88 B; freedom-of-information documents 3.73 B; court decisions 3.19 B; newspapers and books of the national library 3.14 B; parliament 1.77 B; national archive 1.29 B.",
+   "note": "81 % is legal and administrative text.",
+   "native_in_build": "139.1 B",
+   "largest_gain": "+27 %"
+  }
+ ],
+ "state_text": "Downloaded on 2 December 2026; each file agrees with the checksum of the publisher. The collection into the layout of the pool is in the queue, and the overlap measure starts after it.",
+ "others": [
+  {
+   "language": "Danish",
+   "tokens_b": 14.85,
+   "documents_m": 8.02,
+   "state": "In the pool since October",
+   "reason": "It is the data set \"Danish Dynaword\" of the table (9.89 B unique tokens of the project tokenizer after the removal of duplicates)."
+  },
+  {
+   "language": "German",
+   "tokens_b": 139.78,
+   "documents_m": 38.35,
+   "state": "Not downloaded",
+   "reason": "Its sources are of the same kind as the sources of German Commons, which the pool holds (112 B tokens). A comparison of the two source lists comes first (decision N3)."
+  },
+  {
+   "language": "English",
+   "tokens_b": 380.2,
+   "documents_m": 282.14,
+   "state": "Not downloaded",
+   "reason": "Its sources are the sources of Common Pile, which the pool holds as Comma v0.1 (362 B tokens). English is not short of text."
+  }
+ ],
+ "licence_note": "Licence names are the names on the data set cards and data sheets of the publisher. In the licence classes of the pipeline, a licence name that the rules do not know is in the class \"unclear\" until the terms are read.",
+ "open": [
+  "The use of forum posts (decision N1).",
+  "The rule for documents that are partly held text; proposal: 50 % (decision N2).",
+  "German Dynaword: comparison with German Commons (decision N3).",
+  "The Swedish collection has no Propella labels of the publisher. A GPU run comes only for the subsets that are kept."
+ ]
+}

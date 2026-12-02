@@ -1,0 +1,136 @@
+{
+ "title": "V3-BIG pretraining corpus",
+ "short_title": "V3-BIG corpus status",
+ "eyebrow": "TrustLLM · Work package 2 · Data status for the project partners",
+ "state_date": "2 December 2026",
+ "catalogue_date": "25 November 2026",
+ "repository_url": "https://github.com/acbueff/v3-big-corpus",
+ "issues_url": "https://github.com/acbueff/v3-big-corpus/issues",
+ "goal_t": 10,
+ "first_phase_t": 1.2,
+ "intro": [
+  "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
+  "The pool of candidate sources holds {datasets} data sets with {documents_b} B documents and {tokens_collected_t} T tokens as collected. After the removal of duplicates, {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan. This number is before the quality selection and before the safety filter.",
+  "For the sources collected in October, the labels are almost complete: one GLiNER round and one small Propella run are open. A first provisional build of training streams from these sources is in progress. For the sources collected in November, the label jobs run. Five Dynaword collections are new candidate sources since 2 December.",
+  "The lead of work package 2 asks the partners for feedback on the open decisions at the end of this page."
+ ],
+ "date_note": "State of the page: {state_date}. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
+ "provisional_build": {
+  "tokens_t": 5.83,
+  "streams": 89,
+  "documents_b": 8.96,
+  "note": "First provisional build of training streams: sources collected in October, only documents without a personal-data flag. In progress; not accepted yet."
+ },
+ "terms": [
+  [
+   "V3-BIG",
+   "The next language model of TrustLLM. Its training plan of 6 November 2026 gives each of seven data groups a share of the training run. The run starts with about 1.2 T tokens on MareNostrum 5. The goal is 10 T tokens."
+  ],
+  [
+   "Target languages",
+   "German, Dutch, Swedish, Danish, Norwegian (Bokmål and Nynorsk), Icelandic and Faroese. In the counts, German includes Luxembourgish, and Dutch includes Afrikaans and Limburgish."
+  ],
+  [
+   "Collected and unique",
+   "\"Collected\" counts each document as downloaded. \"Unique\" counts the tokens that stay after the removal of duplicates: exact duplicates in all data, near duplicates in the target languages. For the target languages, \"unique\" is also after the opt-out match."
+  ],
+  [
+   "data_v7 and data_v8",
+   "data_v7 is the pool of all candidate sources for V3-BIG. data_v8 is the training corpus: data_v7 after the compliance rules, written as training streams. data_v4 and data_v6 are earlier corpus versions of the project. A data set name with such a tag is the processed copy of that version."
+  ],
+  [
+   "V2-8B and NOLMA-8B",
+   "The two earlier models of the project (8 B parameters each). Work package 6 trained V2-8B. Work package 2 trained NOLMA-8B with the same model design on a different corpus."
+  ],
+  [
+   "Propella",
+   "Propella-1-4B (ellamind/propella-1-4b), a classifier model. It gives 18 labels to each document, for example content quality, safety and personal data."
+  ],
+  [
+   "GLiNER",
+   "A multilingual entity model. It finds person names, street addresses, e-mail addresses and telephone numbers in the documents that Propella or the regex rules flag."
+  ],
+  [
+   "Regex rules",
+   "Fixed text patterns for personal data: e-mail addresses, telephone numbers, national identifiers, bank and card numbers, IP addresses and licence plates."
+  ],
+  [
+   "JQL",
+   "A quality score for text in the target languages. It rates the educational value of a document. The quality bands use it."
+  ],
+  [
+   "MinHash",
+   "A method that finds near duplicates: documents with almost the same text."
+  ],
+  [
+   "Opt-out registry",
+   "The opt-out registry of Common Crawl, in which web publishers opt out with their sites. The project uses the snapshot of 27 October 2026."
+  ],
+  [
+   "HPLT-MT translations",
+   "Machine translations of English web pages of Nemotron-CC into the target languages, published by Helsinki-NLP."
+  ],
+  [
+   "Stream",
+   "One shuffled set of training files for one source, language, kind and quality band. The mix gives each stream a weight."
+  ],
+  [
+   "Pass",
+   "One read of a text in training. Two passes: the model reads each document two times."
+  ],
+  [
+   "Experiments",
+   "Small training runs that compare data choices (also named ablations). The partners run them; they decide the mix."
+  ],
+  [
+   "EuroEval",
+   "A benchmark suite for European languages."
+  ],
+  [
+   "MareNostrum 5 and JUPITER",
+   "The supercomputers for the training run, at the Barcelona Supercomputing Center and at the Jülich Supercomputing Centre."
+  ]
+ ],
+ "sources": [
+  "V3-BIG data report of TrustLLM work package 2, 25 November 2026 (PDF report for the partners): the catalogue of the 45 data sets, supply and need, target languages, labels, and the comparison with the two earlier corpora.",
+  "Decision record for the training corpus of 25 November 2026, with the decisions of the lead of work package 2 of 28 November and 2 December 2026.",
+  "Record of the Dynaword collections of 2 December 2026, and the public data set cards of danish-foundation-models on the Hugging Face Hub, read on 2 December 2026.",
+  "Processing notes of 2 December 2026 and the response to an independent review of 29 November 2026."
+ ],
+ "tokenizer_note": "Token counts are counts of the project tokenizer (the tokenizer of NOLMA-8B) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens. Estimates are marked as estimates.",
+ "licence_note": "Licences and terms are given as the publishers state them. This page makes no legal assessment.",
+ "feedback": {
+  "lead": "Give feedback as a GitHub issue in the repository of this page.",
+  "steps": [
+   "Open one issue for each decision. Each card below has a link that starts an issue with the identifier of the decision in the title.",
+   "Write the option that you prefer and the reason. Evidence helps: a paper, an experiment, a number from your own data.",
+   "Proposals for sources that the table does not have are welcome, most of all for Icelandic, Faroese and Norwegian.",
+   "Do not put personal data or text from the corpus into an issue. The repository is public."
+  ]
+ },
+ "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline and open decisions. State of 2 December 2026.",
+ "dclm_dataset_id": "dolma-3-dclm-web-text-deduplicated",
+ "texts": {
+  "supply_lead": [
+   "The training plan of 6 November 2026 gives each data group a share of the run. The need of a group is its share times the length of the run. The chart compares the tokens in the pool with this need."
+  ],
+  "supply_notes": [
+   "At the goal of {goal_t} T tokens, code, synthetic English web text and English PDFs are sufficient. Organic English web text, maths, formatted data and the target languages need repeats or more data.",
+   "Without the DCLM web text, which is a candidate (decision B2), the seven groups hold {unique_without_dclm_t} T unique tokens. Held, but not counted in the seven groups: {not_counted}.",
+   "The unique counts of the sources collected in November are after the exact-duplicate check. Their opt-out hits (24.6 M documents) are not subtracted yet, and the near-duplicate check of their target-language text is not done."
+  ],
+  "datasets_lead": [
+   "The table lists the {datasets} data sets of the pool: {datasets_october} collected in October and {datasets_november} collected in November. The groups are the seven groups of the training plan: English web (organic), English web (synthetic), English PDFs and academic text, code, maths, formatted or instruction-style data, and the target languages. Two more data sets are held but not counted in a group.",
+   "A data set that feeds two groups is in the table one time, under its main group; its note gives the split. The line of each group gives the unique tokens that count for the group in the plan. The subtotal is the sum of the rows."
+  ],
+  "datasets_notes": [
+   "{unique_plan_groups_b} B of the {unique_all_b} B unique tokens are in the seven groups of the plan.",
+   "Labels. \"Complete\": regex flags, opt-out match, duplicate checks, benchmark scan, Propella labels and GLiNER spans exist. \"Small rest open\": the same, but a last part is open: GLiNER has not read the documents that only the labels of the publisher flag (HPLT 4.0, FinePDFs, Danish Dynaword), or a small number of documents waits for a Propella label (HPLT 3.0). \"Propella runs\": regex flags, opt-out match, exact-duplicate check and benchmark scan exist; Propella runs; GLiNER and the near-duplicate check follow."
+  ],
+  "language_note": [
+   "Inside the 26 % for the target languages, the plan gives Norwegian 5.4 % (540 B tokens at 10 T), Icelandic 3.0 % (300 B) and Faroese 0.33 % (33 B). Norwegian and Icelandic reach these numbers only with the translations. Faroese is short: five passes over its 0.53 B unique tokens give 2.7 B. See the decisions B4, B9 and C2."
+  ],
+  "labels_sub": "Documents kept after the removal of duplicates and the opt-out match: {labels_kept_b} B; {labels_labelled_pct} of them have a Propella label."
+ }
+}

@@ -1,0 +1,520 @@
+#!/usr/bin/env python3
+"""Build index.html from src/template.html, src/style.css, src/app.js and data/*.json.
+
+Python standard library only. The output is one self-contained file (inline CSS, inline JavaScript, data as JSON).
+
+    python3 build.py            write index.html
+    python3 build.py --check    do not write; exit 1 if index.html is not up to date or a total does not agree
+
+Each run prints the totals that it computes from data/catalogue.json next to the totals of the report.
+"""
+import html
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / 'src'
+DATA = ROOT / 'data'
+OUT = ROOT / 'index.html'
+PLAN_GROUPS = ['web', 'synth', 'pdf', 'code', 'maths', 'fmt', 'target']
+
+ICON = {
+    'done': '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'running': '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>',
+    'waiting': '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    'not_needed': '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    'open': '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>',
+}
+ICON['decided'] = ICON['done']
+GROUP_IN_TEXT = {'web': 'organic English web', 'synth': 'synthetic English web', 'pdf': 'English PDFs and academic', 'code': 'code',
+                 'maths': 'maths', 'fmt': 'formatted data', 'target': 'target languages', 'other': 'not counted'}
+LABEL_STATE = {
+    'complete': ('done', 'Complete'),
+    'rest_open': ('running', 'Small rest open'),
+    'propella_runs': ('running', 'Propella runs'),
+}
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def fmt(x):
+    """Three significant figures, as in the report: 2,284 | 91.7 | 5.00 | 0.70 | 0.053. Same rule as fmt() in app.js."""
+    if x is None:
+        return '–'
+    a = abs(x)
+    if a == 0:
+        return '0'
+    if a >= 99.95:
+        return f'{x:,.0f}'
+    if a >= 9.995:
+        return f'{x:.1f}'
+    if a >= 0.9995:
+        return f'{x:.2f}'
+    return f'{x:.{1 - math.floor(math.log10(a))}f}'
+
+
+def fmt_gb(x):
+    return f'{x:,.0f}' if abs(x) >= 9.95 else f'{x:.1f}'
+
+
+def chip(state, text, wrap=False):
+    return f'<span class="chip {esc(state)}{" wrap-ok" if wrap else ""}">{ICON[state]}{esc(text)}</span>'
+
+
+def paras(items, cls=''):
+    c = f' class="{cls}"' if cls else ''
+    return '\n'.join(f'  <p{c}>{esc(t)}</p>' for t in items)
+
+
+# --------------------------------------------------------------------------------------------- data
+
+def load():
+    return {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted(DATA.glob('*.json'))}
+
+
+def counted(d):
+    """Unique tokens of a data set for each group (a data set can feed two groups)."""
+    return d['counted_in'] or {d['group']: d['tokens_unique_b']}
+
+
+def compute(D):
+    C, M = D['catalogue'], D['meta']
+    ds = C['datasets']
+    agg = {}
+    for g in C['groups']:
+        mine = [d for d in ds if d['group'] == g['key']]
+        agg[g['key']] = {
+            'n': len(mine), 'documents': sum(d['documents'] for d in mine), 'text_gb': sum(d['text_gb'] for d in mine),
+            'collected_b': sum(d['tokens_collected_b'] for d in mine), 'unique_rows_b': sum(d['tokens_unique_b'] for d in mine),
+            'unique_plan_b': sum(counted(d).get(g['key'], 0.0) for d in ds),
+        }
+    tot = {
+        'datasets': len(ds),
+        'datasets_october': sum(1 for d in ds if d['batch'] == 'October'),
+        'datasets_november': sum(1 for d in ds if d['batch'] == 'November'),
+        'documents': sum(d['documents'] for d in ds),
+        'text_gb': sum(d['text_gb'] for d in ds),
+        'collected_b': sum(d['tokens_collected_b'] for d in ds),
+        'unique_all_b': sum(d['tokens_unique_b'] for d in ds),
+        'unique_plan_b': sum(agg[g]['unique_plan_b'] for g in PLAN_GROUPS),
+    }
+    dclm = next(d for d in ds if d['id'] == M['dclm_dataset_id'])
+    L = C['labels_october']
+    others = [d for d in ds if d['group'] == 'other']
+    values = {
+        'goal_t': f"{M['goal_t']:g}", 'first_phase_t': f"{M['first_phase_t']:g}",
+        'state_date': M['state_date'], 'catalogue_date': M['catalogue_date'],
+        'datasets': tot['datasets'], 'datasets_october': tot['datasets_october'], 'datasets_november': tot['datasets_november'],
+        'documents_b': f"{tot['documents'] / 1e9:.2f}", 'text_tb': f"{tot['text_gb'] / 1e3:.1f}",
+        'tokens_collected_t': f"{tot['collected_b'] / 1e3:.2f}", 'unique_plan_groups_t': f"{tot['unique_plan_b'] / 1e3:.2f}",
+        'unique_plan_groups_b': fmt(tot['unique_plan_b']), 'unique_all_b': fmt(tot['unique_all_b']),
+        'unique_without_dclm_t': f"{(tot['unique_plan_b'] - dclm['tokens_unique_b']) / 1e3:.1f}",
+        'not_counted': ' and '.join(f"{d['name']} ({fmt(d['tokens_unique_b'])} B)" for d in others),
+        'labels_kept_b': f"{L['kept_documents'] / 1e9:.2f}",
+        'labels_labelled_pct': f"{100 * L['with_propella_label'] / L['kept_documents']:.1f} %",
+    }
+    return agg, tot, values
+
+
+def check_totals(D, agg, tot):
+    """Compare the totals computed from the data sets with the totals of the report. Returns the list of mismatches."""
+    R = D['catalogue']['report_totals']
+    rows = [
+        ('data sets', tot['datasets'], R['datasets'], 0),
+        ('data sets, October', tot['datasets_october'], R['datasets_october'], 0),
+        ('data sets, November', tot['datasets_november'], R['datasets_november'], 0),
+        ('documents (B)', tot['documents'] / 1e9, R['documents_b'], 2),
+        ('text (TB)', tot['text_gb'] / 1e3, R['text_tb'], 1),
+        ('tokens collected (T)', tot['collected_b'] / 1e3, R['tokens_collected_t'], 2),
+        ('unique tokens, seven plan groups (T)', tot['unique_plan_b'] / 1e3, R['unique_plan_groups_t'], 2),
+        ('unique tokens, all data sets (B)', tot['unique_all_b'], R['unique_all_b'], 0),
+    ]
+    bad = []
+    print(f"{'total':40s} {'computed':>12s} {'report':>12s}")
+    for name, got, want, nd in rows:
+        ok = round(got, nd) == round(want, nd)
+        print(f"{name:40s} {got:12.{nd}f} {want:12.{nd}f}  {'ok' if ok else 'MISMATCH'}")
+        if not ok:
+            bad.append(name)
+    for g in D['catalogue']['groups']:
+        if abs(agg[g['key']]['unique_plan_b'] - g['unique_b']) > 0.05:
+            print(f"group {g['key']}: unique tokens of the rows {agg[g['key']]['unique_plan_b']:.2f} B, group line {g['unique_b']:.2f} B  MISMATCH")
+            bad.append('group ' + g['key'])
+    return bad
+
+
+def public_scan(text):
+    """Simple guard for a public page: e-mail addresses, absolute file paths, long digit runs outside the data block."""
+    body = re.sub(r'<style>.*?</style>|<script.*?</script>', '', text, flags=re.S)
+    hits = []
+    for name, pat in (('e-mail address', r'[\w.+-]+@[\w-]+\.[\w.]+'), ('absolute path', r'(?<![\w<:.])/(?:p|e|home|tmp|scratch)/[\w./-]+'),
+                      ('digit run of 6 or more', r'(?<![\d,.#])\d{6,}(?![\d,.])')):
+        for m in re.finditer(pat, body):
+            hits.append(f'{name}: {m.group(0)}')
+    return hits
+
+
+# --------------------------------------------------------------------------------------------- sections
+
+def render_intro(D, values):
+    return paras([t.format_map(values) for t in D['meta']['intro']])
+
+
+def render_terms(D):
+    out = ['      <dl class="terms">']
+    for term, meaning in D['meta']['terms']:
+        out.append(f'        <dt>{esc(term)}</dt><dd>{esc(meaning)}</dd>')
+    out.append('      </dl>')
+    return '\n'.join(out)
+
+
+def render_tiles(D, tot, values):
+    M = D['meta']
+    B = M['provisional_build']
+    tiles = [
+        (str(tot['datasets']), '', 'data sets in the pool', f"{tot['datasets_october']} collected in October, {tot['datasets_november']} in November"),
+        (values['documents_b'], 'B', 'documents', 'as collected'),
+        (values['text_tb'], 'TB', 'of text', 'UTF-8, as collected'),
+        (values['tokens_collected_t'], 'T', 'tokens as collected', 'before the removal of duplicates'),
+        (values['unique_plan_groups_t'], 'T', 'unique tokens in the seven groups of the plan',
+         f"goal: supply for {values['goal_t']} T; {values['unique_without_dclm_t']} T without the DCLM web text"),
+        (f"{B['tokens_t']:.2f}", 'T', 'tokens in the first provisional build',
+         f"{B['streams']} streams, {B['documents_b']:.2f} B documents; in progress, not accepted yet"),
+    ]
+    out = ['  <ul class="tiles">']
+    for v, u, label, detail in tiles:
+        unit = f'<span class="u">{esc(u)}</span>' if u else ''
+        out.append(f'    <li class="tile"><div class="v">{esc(v)}{unit}</div><div class="l">{esc(label)}</div><div class="d">{esc(detail)}</div></li>')
+    out.append('  </ul>')
+    out.append(f'  <p class="note">{esc(B["note"])}</p>')
+    return '\n'.join(out)
+
+
+def render_group_buttons(D):
+    short = {'web': 'Web, organic', 'synth': 'Web, synthetic', 'pdf': 'PDFs and academic', 'code': 'Code', 'maths': 'Maths',
+             'fmt': 'Formatted', 'target': 'Target languages', 'other': 'Not counted'}
+    out = ['            <button type="button" data-v="all" aria-pressed="true">All</button>']
+    for g in D['catalogue']['groups']:
+        out.append(f'            <button type="button" data-v="{esc(g["key"])}" aria-pressed="false">{esc(short.get(g["key"], g["name"]))}</button>')
+    return '\n'.join(out)
+
+
+COLS = [
+    ('name', 'text', 'Data set', ''),
+    ('publisher', 'text', 'Publisher or origin', ''),
+    ('kind', 'text', 'Kind', ''),
+    ('languages', 'text', 'Languages', ''),
+    ('docs', 'num', 'Documents (M)', 'num'),
+    ('text', 'num', 'Text (GB)', 'num'),
+    ('collected', 'num', 'Tokens collected (B)', 'num'),
+    ('unique', 'num', 'Unique tokens (B)', 'num'),
+    ('licence', 'text', 'Licence or terms, as stated', ''),
+    ('labels', 'text', 'Batch and labels', ''),
+]
+
+
+def render_dataset_table(D, agg, tot):
+    C = D['catalogue']
+    out = [f'  <p class="tcap" id="ds-caption">Table 1. The {tot["datasets"]} data sets of the pool, state of {esc(C["state"])}. '
+           'Documents in M (million), text in GB, tokens in B (billion). Select a column header to sort.</p>',
+           '  <div class="tablewrap" role="region" aria-labelledby="ds-caption" tabindex="0">',
+           '  <table class="ds" id="ds" aria-labelledby="ds-caption">',
+           '    <colgroup>' + ''.join(f'<col class="c-{c[0]}">' for c in COLS) + '</colgroup>',
+           '    <thead><tr>']
+    for key, typ, label, cls in COLS:
+        c = f' class="{cls}"' if cls else ''
+        out.append(f'      <th scope="col" data-sort="{key}" data-type="{typ}"{c}><button type="button">{esc(label)}<span class="arr" aria-hidden="true"></span></button></th>')
+    out.append('    </tr></thead>')
+    idx = 0
+    for g in C['groups']:
+        a = agg[g['key']]
+        k = g['key']
+        if k in PLAN_GROUPS:
+            ratio = g['unique_b'] / g['need_goal_b']
+            meta = (f"{a['n']} data sets · counted for the plan: {fmt(g['unique_b'])} B unique tokens · "
+                    f"need at {D['meta']['goal_t']:g} T: {fmt(g['need_goal_b'])} B ({ratio:.1f}× covered) · share in the plan: {g['plan_share_pct']} %")
+        else:
+            meta = f"{a['n']} data sets · {fmt(g['unique_b'])} B unique tokens · not in the supply of the plan"
+        out.append(f'    <tbody class="grp" data-group="{esc(k)}">')
+        out.append(f'      <tr class="group-row"><th colspan="{len(COLS)}" scope="rowgroup"><div class="gwrap">'
+                   f'<button type="button" aria-expanded="true"><span class="chev" aria-hidden="true">▾</span>'
+                   f'<span class="dot f-{esc(k)}" aria-hidden="true"></span>{esc(g["name"])}</button>'
+                   f'<span class="gmeta">{esc(meta)}</span></div></th></tr>')
+        for d in [x for x in C['datasets'] if x['group'] == k]:
+            st, st_text = LABEL_STATE[d['labels']]
+            note = d['note']
+            if d['counted_in']:
+                parts = ', '.join(f"{fmt(v)} B {GROUP_IN_TEXT[gk]}" for gk, v in d['counted_in'].items())
+                note = (note + ' ' if note else '') + f'Split of the unique tokens: {parts}.'
+            docs_m = d['documents'] / 1e6
+            attrs = {
+                'idx': idx, 'group': k, 'name': d['name'], 'publisher': d['publisher'], 'kind': d['kind'], 'languages': d['languages'],
+                'docs': f'{docs_m:.6f}', 'text': d['text_gb'], 'collected': d['tokens_collected_b'], 'unique': d['tokens_unique_b'],
+                'licence': d['licence'], 'labels': d['batch'] + ' ' + st_text,
+            }
+            a_html = ' '.join(f'data-{n}="{esc(v)}"' for n, v in attrs.items())
+            note_html = f'<span class="ds-note">{esc(note)}</span>' if note else ''
+            out.append(f'      <tr class="ds-row" {a_html}>')
+            out.append(f'        <th scope="row"><span class="ds-name">{esc(d["name"])}</span>{note_html}'
+                       f'<span class="gtag"><span class="dot f-{esc(k)}" aria-hidden="true"></span>{esc(g["name"])}</span></th>')
+            out.append(f'        <td class="pub">{esc(d["publisher"])}</td><td>{esc(d["kind"])}</td><td class="lang">{esc(d["languages"])}</td>')
+            out.append(f'        <td class="num">{fmt(docs_m)}</td><td class="num">{fmt_gb(d["text_gb"])}</td>'
+                       f'<td class="num">{fmt(d["tokens_collected_b"])}</td><td class="num">{fmt(d["tokens_unique_b"])}</td>')
+            out.append(f'        <td class="lic">{esc(d["licence"])}</td><td class="lab">{esc(d["batch"])}<br>{chip(st, st_text, True)}</td>')
+            out.append('      </tr>')
+            idx += 1
+        out.append(f'      <tr class="sub-row"><th scope="row">Subtotal: {esc(g["name"])}</th><td></td><td></td><td></td>'
+                   f'<td class="num">{fmt(a["documents"] / 1e6)}</td><td class="num">{fmt_gb(a["text_gb"])}</td>'
+                   f'<td class="num">{fmt(a["collected_b"])}</td><td class="num">{fmt(a["unique_rows_b"])}</td><td></td><td></td></tr>')
+        out.append('    </tbody>')
+    out.append('    <tbody id="ds-flat" hidden></tbody>')
+    out.append(f'    <tfoot><tr><th scope="row">Total: {tot["datasets"]} data sets</th><td></td><td></td><td></td>'
+               f'<td class="num">{fmt(tot["documents"] / 1e6)}</td><td class="num">{fmt_gb(tot["text_gb"])}</td>'
+               f'<td class="num">{fmt(tot["collected_b"])}</td><td class="num">{fmt(tot["unique_all_b"])}</td><td></td><td></td></tr></tfoot>')
+    out.append('  </table>')
+    out.append('  </div>')
+    return '\n'.join(out)
+
+
+def render_datasets_notes(D, values):
+    C, M = D['catalogue'], D['meta']
+    out = [paras([t.format_map(values) for t in M['texts']['datasets_notes']] + [M['licence_note']], 'note')]
+    out.append('  <details class="fold">')
+    out.append('    <summary>Downloaded or known, but not processed</summary>')
+    out.append('    <div class="fold-body"><p class="tcap" id="np-caption">Sources that are not in the pool. The token numbers are estimates or numbers of the publishers.</p>')
+    out.append('    <div class="tablewrap"><table class="plain" aria-labelledby="np-caption">')
+    out.append('      <thead><tr><th scope="col">Source</th><th scope="col">State</th><th scope="col">Reason</th></tr></thead><tbody>')
+    for r in C['not_processed']:
+        out.append(f'      <tr><th scope="row">{esc(r["what"])}</th><td>{esc(r["state"])}</td><td>{esc(r["reason"])}</td></tr>')
+    out.append('    </tbody></table></div></div>')
+    out.append('  </details>')
+    return '\n'.join(out)
+
+
+def dw_tokens(x):
+    return f'{x * 1000:.2f} M' if x < 1 else f'{x:.2f} B'
+
+
+def dw_docs(x):
+    return f'{round(x * 1e6):,}' if x < 1 else f'{x:.2f} M'
+
+
+def render_dynaword(D):
+    W = D['dynaword']
+    out = [f'  <p class="lead">{esc(W["lead"])}</p>',
+           f'  <div class="callout"><p><strong>{esc(W["statement"])}</strong></p><p>{esc(W["state_text"])}</p></div>',
+           f'  <p class="tcap" id="dw-caption">Table 2. Dynaword collections, state of {esc(W["state"])}. Publisher: {esc(W["publisher"])}.</p>',
+           '  <div class="tablewrap" role="region" aria-labelledby="dw-caption" tabindex="0"><table class="plain dwt" aria-labelledby="dw-caption">',
+           '    <thead><tr><th scope="col">Collection</th><th scope="col">State</th><th scope="col" class="num">Tokens on the card</th>'
+           '<th scope="col" class="num">Documents</th><th scope="col" class="num">Download</th>'
+           '<th scope="col" class="num">Native text in the provisional build</th><th scope="col" class="num">Largest possible gain, before the overlap</th>'
+           '<th scope="col">Propella labels of the publisher</th></tr></thead>',
+           '    <tbody>']
+    for c in W['collections']:
+        out.append(f'      <tr><th scope="row">{esc(c["language"])}</th>'
+                   f'<td>{chip("running", "Collection in the queue", True)}</td>'
+                   f'<td class="num">{dw_tokens(c["tokens_b"])}</td><td class="num">{dw_docs(c["documents_m"])}</td>'
+                   f'<td class="num">{c["download_gb"]:.2f} GB</td><td class="num">{esc(c["native_in_build"])}</td>'
+                   f'<td class="num">{esc(c["largest_gain"])}</td><td>{esc(c["publisher_labels"])}</td></tr>')
+    for o in W['others']:
+        st = 'done' if o['state'].startswith('In the pool') else 'not_needed'
+        out.append(f'      <tr><th scope="row">{esc(o["language"])}</th><td>{chip(st, o["state"], True)}</td>'
+                   f'<td class="num">{dw_tokens(o["tokens_b"])}</td><td class="num">{dw_docs(o["documents_m"])}</td>'
+                   f'<td colspan="4" class="why">{esc(o["reason"])}</td></tr>')
+    out.append('    </tbody></table></div>')
+    out.append(f'  <p class="note">{esc(W["token_note"])}</p>')
+    out.append('  <ul class="dws">')
+    for c in W['collections']:
+        out.append('    <li class="dw">')
+        out.append(f'      <h3>{esc(c["language"])}</h3><code>{esc(c["repository"])}</code>')
+        out.append(f'      <span class="k">Content</span><p>{esc(c["content"])}</p>')
+        if c.get('forum_share_pct') is not None:
+            p = c['forum_share_pct']
+            out.append(f'      <div class="meter"><div class="mt"><span>{esc(c["forum_label"])}</span><span>{dw_tokens(c["forum_tokens_b"])} of {dw_tokens(c["tokens_b"])} tokens ({p} %)</span></div>'
+                       f'<div class="mb" role="img" aria-label="{esc(c["forum_label"])}: {p} % of the tokens"><span style="width:{p}%"></span></div></div>')
+        out.append(f'      <span class="k">Licences, as stated</span><p>{esc(c["licences"])}</p>')
+        out.append(f'      <span class="k">To know</span><p>{esc(c["note"])}</p>')
+        out.append('    </li>')
+    out.append('  </ul>')
+    out.append(f'  <p class="note">{esc(W["licence_note"])}</p>')
+    out.append('  <p class="note">Open points: ' + ' '.join(esc(x) for x in W['open']) + ' The cards are in the section <a href="#decisions">Decisions</a>.</p>')
+    return '\n'.join(out)
+
+
+def render_processing(D):
+    P = D['processing']
+    out = ['  <p class="lead">Each row is one step. Each column is one batch of sources. Each cell gives the state as a word, and a short note.</p>',
+           '  <ul class="keylist">']
+    for k, v in P['states'].items():
+        out.append(f'    <li>{chip(k, v["label"])} {esc(v["meaning"])}</li>')
+    out.append('  </ul>')
+    out.append(f'  <p class="tcap" id="pr-caption">Table 3. Processing steps against the three batches of sources, state of {esc(P["state"])}.</p>')
+    # The ARIA roles keep the table structure for screen readers when the rows are stacked on a narrow screen.
+    out.append('  <div class="tablewrap" role="region" aria-labelledby="pr-caption" tabindex="0"><table class="plain matrix" role="table" aria-labelledby="pr-caption">')
+    out.append('    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th>' + ''.join(
+        f'<th scope="col" role="columnheader">{esc(b["name"])}<span class="bd">{esc(b["detail"])}</span></th>' for b in P['batches']) + '</tr></thead>')
+    out.append('    <tbody role="rowgroup">')
+    for i, s in enumerate(P['steps'], 1):
+        cells = ''
+        for b in P['batches']:
+            c = s['cells'][b['key']]
+            cells += (f'<td role="cell" data-batch="{esc(b["name"])}">{chip(c["state"], P["states"][c["state"]]["label"])}'
+                      f'<span class="cell-note">{esc(c["note"])}</span></td>')
+        out.append(f'      <tr role="row"><th scope="row" role="rowheader">{i}. {esc(s["name"])}<span class="what">{esc(s["what"])}</span></th>{cells}</tr>')
+    out.append('    </tbody></table></div>')
+    out.append(f'  <p class="note">{esc(P["note"])}</p>')
+    return '\n'.join(out)
+
+
+def render_pipeline(D):
+    P = D['pipeline']
+    out = [f'  <p class="lead">{esc(P["lead"])}</p>',
+           '  <ol class="flow" aria-label="Order of the rules">',
+           f'    <li class="io"><span class="fn">{esc(P["input"]["name"])}</span><span class="fd">{esc(P["input"]["detail"])}</span></li>']
+    for i, r in enumerate(P['rules'], 1):
+        word = 'decided' if r['state'] == 'decided' else 'open'
+        out.append(f'    <li><a href="#rule-{esc(r["key"])}"><span class="fn">{i}. {esc(r["short"])}</span>'
+                   f'<span class="fs {word}">{ICON[word]}{word.capitalize()}</span></a></li>')
+        if r['key'] == 'quality':
+            out.append(f'    <li class="io"><span class="fn">{esc(P["output"]["name"])}</span><span class="fd">{esc(P["output"]["detail"])}</span></li>')
+    out.append('  </ol>')
+    out.append('  <ul class="rules">')
+    for i, r in enumerate(P['rules'], 1):
+        word = 'decided' if r['state'] == 'decided' else 'open'
+        out.append(f'    <li class="rule" id="rule-{esc(r["key"])}">')
+        out.append(f'      <div class="rh"><h3>{i}. {esc(r["name"])}</h3></div>')
+        out.append(f'      <div class="rh">{chip(word, r["state_text"], True)}<span class="rn">Decision {esc(r["ids"])}</span></div>')
+        out.append('      <ul>' + ''.join(f'<li>{esc(x)}</li>' for x in r['rule']) + '</ul>')
+        if r['numbers']:
+            out.append(f'      <p class="rnum"><b>Numbers:</b> {esc(r["numbers"])}</p>')
+        if r['open']:
+            out.append(f'      <p class="ropen"><b>Open:</b> {esc(r["open"])}</p>')
+        out.append('    </li>')
+    out.append('  </ul>')
+    out.append('  <h3 style="margin-top:18px">What stays open</h3>')
+    out.append('  <ul>' + ''.join(f'<li>{esc(x)}</li>' for x in P['open_points']) + '</ul>')
+    return '\n'.join(out)
+
+
+def render_decisions(D):
+    X, M = D['decisions'], D['meta']
+    F = M['feedback']
+    aname = {a['key']: a['name'] for a in X['areas']}
+    n = len(X['cards'])
+    out = [f'  <p class="lead">{esc(X["lead"])}</p>',
+           '  <div class="callout">',
+           f'    <p><strong>{esc(F["lead"])}</strong> <a href="{esc(M["issues_url"])}">{esc(M["issues_url"])}</a></p>',
+           '    <ul>' + ''.join(f'<li>{esc(s)}</li>' for s in F['steps']) + '</ul>',
+           '  </div>',
+           '  <ul class="areas">' + ''.join(f'<li><b>{esc(a["name"])}.</b> {esc(a["detail"])}</li>' for a in X['areas']) + '</ul>',
+           '  <div class="ctl">',
+           '    <div class="ctl-item"><span class="ctl-label" id="l-dec-area">Area</span>',
+           '      <div class="seg" id="dec-area" role="group" aria-labelledby="l-dec-area">',
+           f'        <button type="button" data-v="all" aria-pressed="true">All ({n})</button>']
+    for a in X['areas']:
+        k = sum(1 for c in X['cards'] if c['area'] == a['key'])
+        out.append(f'        <button type="button" data-v="{esc(a["key"])}" aria-pressed="false">{esc(a["name"])} ({k})</button>')
+    out += ['      </div>', '    </div>',
+            f'    <p class="count small" id="dec-count" role="status" aria-live="polite">{n} of {n} decisions shown</p>',
+            '  </div>',
+            '  <ul class="cards">']
+    for c in X['cards']:
+        url = M['issues_url'] + '/new?title=' + quote(f"{c['id']}: {c['question']}")
+        out.append(f'    <li class="card" id="decision-{esc(c["id"])}" data-area="{esc(c["area"])}">')
+        out.append(f'      <div class="ch"><span class="cid">{esc(c["id"])}</span><h3>{esc(c["question"])}</h3></div>')
+        out.append('      <dl>')
+        out.append('        <dt>Options</dt><dd><ul>' + ''.join(f'<li>{esc(o)}</li>' for o in c['options']) + '</ul></dd>')
+        out.append(f'        <dt>Recommendation at this time</dt><dd>{esc(c["recommendation"])}</dd>')
+        out.append(f'        <dt>What it changes</dt><dd>{esc(c["effect"])}</dd>')
+        out.append('      </dl>')
+        out.append(f'      <p class="fb"><a href="{esc(url)}">Give feedback on {esc(c["id"])}</a> <span class="small">({esc(aname[c["area"]])})</span></p>')
+        out.append('    </li>')
+    out.append('  </ul>')
+    return '\n'.join(out)
+
+
+def render_footer(D):
+    M = D['meta']
+    out = ['    <h2>Where the numbers come from</h2>',
+           '    <ul>' + ''.join(f'<li>{esc(s)}</li>' for s in M['sources']) + '</ul>',
+           f'    <p>{esc(M["tokenizer_note"])}</p>',
+           f'    <p>{esc(M["licence_note"])}</p>',
+           f'    <p>{esc(M["date_note"].format_map({"state_date": M["state_date"], "catalogue_date": M["catalogue_date"]}))} '
+           f'The files of this page, with the numbers as JSON: <a href="{esc(M["repository_url"])}">{esc(M["repository_url"])}</a>.</p>']
+    return '\n'.join(out)
+
+
+def page_data(D, agg):
+    C, M = D['catalogue'], D['meta']
+    groups = [{'key': g['key'], 'name': g['name'], 'plan_share_pct': g['plan_share_pct'], 'need_first_b': g['need_first_phase_b'],
+               'need_goal_b': g['need_goal_b'], 'unique_b': g['unique_b'], 'collected_b': round(agg[g['key']]['collected_b'], 3),
+               'largest': g['largest']} for g in C['groups']]
+    datasets = [{'name': d['name'], 'group': d['group'], 'unique_b': d['tokens_unique_b'], 'collected_b': d['tokens_collected_b'],
+                 'docs_m': round(d['documents'] / 1e6, 6), 'text_gb': d['text_gb']} for d in C['datasets']]
+    return {'goal_t': M['goal_t'], 'first_phase_t': M['first_phase_t'], 'groups': groups, 'datasets': datasets,
+            'languages': C['languages'], 'language_kinds': C['language_kinds'], 'models': C['models'],
+            'labels_october': C['labels_october'], 'quality_order': C['quality_order']}
+
+
+# --------------------------------------------------------------------------------------------- build
+
+def build():
+    D = load()
+    agg, tot, values = compute(D)
+    M = D['meta']
+    T = M['texts']
+    parts = {
+        'SHORT_TITLE': esc(M['short_title']), 'DESCRIPTION': esc(M['description']), 'TITLE': esc(M['title']), 'EYEBROW': esc(M['eyebrow']),
+        'DATE_NOTE': esc(M['date_note'].format_map(values)), 'UNITS_NOTE': esc(M['units_note']),
+        'CATALOGUE_DATE': esc(M['catalogue_date']), 'GOAL_T': esc(values['goal_t']), 'FIRST_T': esc(values['first_phase_t']),
+        'INTRO': render_intro(D, values), 'TERMS': render_terms(D), 'TILES': render_tiles(D, tot, values),
+        'SUPPLY_LEAD': paras([t.format_map(values) for t in T['supply_lead']], 'lead'),
+        'SUPPLY_NOTES': paras([t.format_map(values) for t in T['supply_notes']], 'note'),
+        'DATASETS_LEAD': paras([t.format_map(values) for t in T['datasets_lead']], 'lead'),
+        'DS_COUNT': f"{tot['datasets']} of {tot['datasets']} data sets shown",
+        'DATASET_TABLE': render_dataset_table(D, agg, tot), 'DATASETS_NOTES': render_datasets_notes(D, values),
+        'GROUP_BUTTONS': render_group_buttons(D),
+        'LANGUAGE_NOTE': paras([t.format_map(values) for t in T['language_note']], 'note'),
+        'LABELS_SUB': esc(T['labels_sub'].format_map(values)),
+        'DYNAWORD': render_dynaword(D), 'PROCESSING': render_processing(D), 'PIPELINE': render_pipeline(D),
+        'DECISIONS': render_decisions(D), 'FOOTER': render_footer(D),
+        'CSS': (SRC / 'style.css').read_text(encoding='utf-8').rstrip('\n'),
+        'JS': (SRC / 'app.js').read_text(encoding='utf-8').rstrip('\n'),
+        'DATA_JSON': json.dumps(page_data(D, agg), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+    }
+    template = (SRC / 'template.html').read_text(encoding='utf-8')
+    missing = set(re.findall(r'\{\{([A-Z_]+)\}\}', template)) - set(parts)
+    if missing:
+        raise SystemExit(f'template placeholders without content: {sorted(missing)}')
+    page = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: parts[m.group(1)], template)
+    return D, agg, tot, page
+
+
+def main():
+    check = '--check' in sys.argv
+    D, agg, tot, page = build()
+    bad = check_totals(D, agg, tot)
+    hits = public_scan(page)
+    for x in hits:
+        print('public scan:', x)
+    if check:
+        current = OUT.read_text(encoding='utf-8') if OUT.exists() else ''
+        same = current == page
+        print('index.html is up to date' if same else 'index.html is NOT up to date: run python3 build.py')
+        if bad or not same:
+            raise SystemExit(1)
+        return
+    OUT.write_text(page, encoding='utf-8')
+    print(f'wrote {OUT.name}: {len(page.encode("utf-8")):,} bytes')
+    if bad:
+        raise SystemExit('totals do not agree with the report: ' + ', '.join(bad))
+
+
+if __name__ == '__main__':
+    main()

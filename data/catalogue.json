@@ -1,0 +1,1345 @@
+{
+ "state": "25 November 2026",
+ "source": "TrustLLM work package 2, V3-BIG data report of 25 November 2026 (partner PDF report)",
+ "units": "documents: count; text_gb: GB of UTF-8 text (1 GB = 10^9 bytes); tokens: billion (B) tokens of the project tokenizer",
+ "report_totals": {
+  "datasets": 45,
+  "datasets_october": 27,
+  "datasets_november": 18,
+  "documents_b": 15.04,
+  "documents_october_b": 10.94,
+  "documents_november_b": 4.1,
+  "text_tb": 58.5,
+  "tokens_collected_t": 14.75,
+  "unique_plan_groups_t": 12.08,
+  "unique_all_b": 12601.0,
+  "translated_unique_b": 931.0
+ },
+ "groups": [
+  {
+   "key": "web",
+   "name": "English web, organic",
+   "plan_share_pct": 26,
+   "need_first_phase_b": 312,
+   "need_goal_b": 2600,
+   "unique_b": 2283.6,
+   "largest": [
+    [
+     "Dolma 3 DCLM web text, deduplicated",
+     1134.5
+    ],
+    [
+     "Nemotron-CC v2, High-Quality",
+     608.9
+    ],
+    [
+     "Nemotron-CC v2, Medium-High-Quality",
+     488.4
+    ],
+    [
+     "Nemotron-CC v2.1 (three quality tiers)",
+     51.8
+    ]
+   ]
+  },
+  {
+   "key": "synth",
+   "name": "English web, synthetic",
+   "plan_share_pct": 18,
+   "need_first_phase_b": 216,
+   "need_goal_b": 1800,
+   "unique_b": 1914.5,
+   "largest": [
+    [
+     "Nemotron-CC v2, High-Quality-Synthetic",
+     1253.0
+    ],
+    [
+     "Nemotron-CC v2, Diverse-QA",
+     661.5
+    ]
+   ]
+  },
+  {
+   "key": "pdf",
+   "name": "English PDFs and academic",
+   "plan_share_pct": 8,
+   "need_first_phase_b": 96,
+   "need_goal_b": 800,
+   "unique_b": 1039.051,
+   "largest": [
+    [
+     "Dolma 3 olmOCR science PDFs",
+     605.0
+    ],
+    [
+     "Common Pile Comma v0.1",
+     354.9
+    ],
+    [
+     "Dolmino mix 1124",
+     42.9
+    ],
+    [
+     "arXiv and Wikipedia",
+     22.1
+    ]
+   ]
+  },
+  {
+   "key": "code",
+   "name": "Code",
+   "plan_share_pct": 10,
+   "need_first_phase_b": 120,
+   "need_goal_b": 1000,
+   "unique_b": 3587.608,
+   "largest": [
+    [
+     "Common Pile Stack v2, permissive licences",
+     2039.3
+    ],
+    [
+     "The Stack (dedup) v1",
+     495.0
+    ],
+    [
+     "Nemotron-CC-Code v1",
+     397.3
+    ],
+    [
+     "Nemotron-Pretraining-Code v2, synthetic code",
+     261.9
+    ]
+   ]
+  },
+  {
+   "key": "maths",
+   "name": "Maths",
+   "plan_share_pct": 5,
+   "need_first_phase_b": 60,
+   "need_goal_b": 500,
+   "unique_b": 374.928,
+   "largest": [
+    [
+     "Nemotron-CC-Math v1",
+     201.6
+    ],
+    [
+     "MegaMath",
+     119.4
+    ],
+    [
+     "Dolma 3 FineMath 3+",
+     33.7
+    ],
+    [
+     "InfiWebMath 3+",
+     14.4
+    ]
+   ]
+  },
+  {
+   "key": "fmt",
+   "name": "Formatted, instruction style",
+   "plan_share_pct": 7,
+   "need_first_phase_b": 84,
+   "need_goal_b": 700,
+   "unique_b": 471.208,
+   "largest": [
+    [
+     "Nemotron-Pretraining-SFT v1",
+     298.5
+    ],
+    [
+     "Format pool, option A",
+     120.6
+    ],
+    [
+     "Nemotron-Pretraining-Specialized v1.2",
+     39.5
+    ],
+    [
+     "Dolmino mix 1124",
+     11.9
+    ]
+   ]
+  },
+  {
+   "key": "target",
+   "name": "Target languages",
+   "plan_share_pct": 26,
+   "need_first_phase_b": 312,
+   "need_goal_b": 2600,
+   "unique_b": 2413.415,
+   "largest": [
+    [
+     "HPLT 4.0, cleaned web text",
+     832.5
+    ],
+    [
+     "HPLT-MT translations of Nemotron-CC (six language forms)",
+     806.6
+    ],
+    [
+     "FinePDFs",
+     202.1
+    ],
+    [
+     "HPLT-MT translations of Nemotron-CC, Icelandic",
+     124.2
+    ]
+   ]
+  },
+  {
+   "key": "other",
+   "name": "Held, not counted in the seven groups",
+   "plan_share_pct": null,
+   "need_first_phase_b": null,
+   "need_goal_b": null,
+   "unique_b": 516.41,
+   "largest": []
+  }
+ ],
+ "datasets": [
+  {
+   "id": "nemotron-cc-v2-high-quality",
+   "name": "Nemotron-CC v2, High-Quality",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-v2",
+   "group": "web",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 860724886,
+   "text_gb": 3034.5,
+   "tokens_collected_b": 622.068,
+   "tokens_unique_b": 608.9,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "The English web text of V2-8B.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-v2-medium-high-quality",
+   "name": "Nemotron-CC v2, Medium-High-Quality",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-v2 (filtered copy of NOLMA-8B)",
+   "group": "web",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 605419482,
+   "text_gb": 2396.9,
+   "tokens_collected_b": 499.01,
+   "tokens_unique_b": 488.4,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Candidate; used by NOLMA-8B.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-v2-1-three-quality-tiers",
+   "name": "Nemotron-CC v2.1 (three quality tiers)",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-v2.1",
+   "group": "web",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 110683029,
+   "text_gb": 457.6,
+   "tokens_collected_b": 91.672,
+   "tokens_unique_b": 51.8,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "High-Quality and Medium-High-Quality are copies of v2; Medium-Quality adds 51 B new tokens.",
+   "counted_in": null
+  },
+  {
+   "id": "dolma-3-dclm-web-text-deduplicated",
+   "name": "Dolma 3 DCLM web text, deduplicated",
+   "publisher": "Ai2 · Dolma 3 mix (data_v6)",
+   "group": "web",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 858658983,
+   "text_gb": 5346.9,
+   "tokens_collected_b": 1135.71,
+   "tokens_unique_b": 1134.5,
+   "licence": "ODC-BY",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Candidate; used by NOLMA-8B. No URLs, so no opt-out check.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-v2-high-quality-synthetic",
+   "name": "Nemotron-CC v2, High-Quality-Synthetic",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-v2",
+   "group": "synth",
+   "kind": "Synthetic",
+   "languages": "English",
+   "documents": 3245774754,
+   "text_gb": 6645.7,
+   "tokens_collected_b": 1287.146,
+   "tokens_unique_b": 1253.0,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Web pages rephrased by a language model.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-v2-diverse-qa",
+   "name": "Nemotron-CC v2, Diverse-QA",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-v2",
+   "group": "synth",
+   "kind": "Synthetic",
+   "languages": "English",
+   "documents": 1226073821,
+   "text_gb": 3270.4,
+   "tokens_collected_b": 663.394,
+   "tokens_unique_b": 661.5,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Question-answer pairs generated from web pages.",
+   "counted_in": null
+  },
+  {
+   "id": "dolma-3-olmocr-science-pdfs",
+   "name": "Dolma 3 olmOCR science PDFs",
+   "publisher": "Ai2 · Dolma 3 mix (data_v6)",
+   "group": "pdf",
+   "kind": "PDF",
+   "languages": "English",
+   "documents": 73528770,
+   "text_gb": 3015.1,
+   "tokens_collected_b": 752.124,
+   "tokens_unique_b": 605.0,
+   "licence": "ODC-BY",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "arxiv-and-wikipedia",
+   "name": "arXiv and Wikipedia",
+   "publisher": "Ai2 · Dolma (data_v4)",
+   "group": "pdf",
+   "kind": "Academic",
+   "languages": "English",
+   "documents": 13322032,
+   "text_gb": 176.6,
+   "tokens_collected_b": 51.511,
+   "tokens_unique_b": 22.1,
+   "licence": "ODC-BY; arXiv licences",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "common-pile-comma-v0-1",
+   "name": "Common Pile Comma v0.1",
+   "publisher": "EleutherAI and partners · common-pile/comma_v0.1_training_dataset",
+   "group": "pdf",
+   "kind": "Curated",
+   "languages": "English",
+   "documents": 234612591,
+   "text_gb": 1838.3,
+   "tokens_collected_b": 418.955,
+   "tokens_unique_b": 362.339,
+   "licence": "public domain or open licences",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Papers, books, patents, law, government text, Stack Exchange. Its code parts count as code.",
+   "counted_in": {
+    "pdf": 354.854,
+    "code": 7.485
+   }
+  },
+  {
+   "id": "dolmino-mix-1124",
+   "name": "Dolmino mix 1124",
+   "publisher": "Ai2 · allenai/dolmino-mix-1124",
+   "group": "pdf",
+   "kind": "Curated",
+   "languages": "English",
+   "documents": 122297804,
+   "text_gb": 386.4,
+   "tokens_collected_b": 85.176,
+   "tokens_unique_b": 59.024,
+   "licence": "ODC-BY",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "peS2o papers and Wikipedia; FLAN and Stack Exchange count as formatted, maths as maths.",
+   "counted_in": {
+    "pdf": 42.917,
+    "fmt": 11.905,
+    "maths": 4.202
+   }
+  },
+  {
+   "id": "proof-pile-2-arxiv-algebraicstack",
+   "name": "Proof-Pile-2 (arXiv, AlgebraicStack)",
+   "publisher": "EleutherAI · EleutherAI/proof-pile-2",
+   "group": "pdf",
+   "kind": "Academic",
+   "languages": "English",
+   "documents": 4999000,
+   "text_gb": 119.3,
+   "tokens_collected_b": 36.731,
+   "tokens_unique_b": 15.748,
+   "licence": "arXiv licences; permissive code licences",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "50 % of the arXiv part are copies of arXiv-Wikipedia.",
+   "counted_in": {
+    "pdf": 14.18,
+    "maths": 1.569
+   }
+  },
+  {
+   "id": "dolma-3-stack-edu",
+   "name": "Dolma 3 Stack-Edu",
+   "publisher": "Ai2 · Dolma 3 mix (data_v6)",
+   "group": "code",
+   "kind": "Code",
+   "languages": "Code",
+   "documents": 525760187,
+   "text_gb": 1579.6,
+   "tokens_collected_b": 403.243,
+   "tokens_unique_b": 134.5,
+   "licence": "licences of The Stack v2",
+   "batch": "October",
+   "labels": "complete",
+   "note": "The mix file repeats documents: 68 % are copies.",
+   "counted_in": null
+  },
+  {
+   "id": "common-pile-stack-v2-permissive-licences",
+   "name": "Common Pile Stack v2, permissive licences",
+   "publisher": "common-pile/stackv2",
+   "group": "code",
+   "kind": "Code",
+   "languages": "Code, English",
+   "documents": 218364133,
+   "text_gb": 4774.4,
+   "tokens_collected_b": 2070.241,
+   "tokens_unique_b": 2039.318,
+   "licence": "permissive licences per file",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "the-stack-dedup-v1",
+   "name": "The Stack (dedup) v1",
+   "publisher": "BigCode · bigcode/the-stack-dedup",
+   "group": "code",
+   "kind": "Code",
+   "languages": "Code, English",
+   "documents": 236655813,
+   "text_gb": 2288.3,
+   "tokens_collected_b": 865.211,
+   "tokens_unique_b": 495.029,
+   "licence": "permissive licences per file; terms of use",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "43 % of its tokens are copies of Stack v2 or Stack-Edu.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-code-v1",
+   "name": "Nemotron-CC-Code v1",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-Code-v1",
+   "group": "code",
+   "kind": "Web",
+   "languages": "Code, English",
+   "documents": 216347017,
+   "text_gb": 1550.1,
+   "tokens_collected_b": 397.346,
+   "tokens_unique_b": 397.346,
+   "licence": "NVIDIA data agreement",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Common Crawl pages with code; no URLs.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-pretraining-code-v1-synthetic-code",
+   "name": "Nemotron-Pretraining-Code v1, synthetic code",
+   "publisher": "NVIDIA · nvidia/Nemotron-Pretraining-Code-v1",
+   "group": "code",
+   "kind": "Synthetic",
+   "languages": "Code, English",
+   "documents": 312750169,
+   "text_gb": 737.9,
+   "tokens_collected_b": 169.949,
+   "tokens_unique_b": 169.786,
+   "licence": "NVIDIA data agreement",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-pretraining-code-v2-synthetic-code",
+   "name": "Nemotron-Pretraining-Code v2, synthetic code",
+   "publisher": "NVIDIA · nvidia/Nemotron-Pretraining-Code-v2",
+   "group": "code",
+   "kind": "Synthetic",
+   "languages": "Code, English",
+   "documents": 650401361,
+   "text_gb": 1874.7,
+   "tokens_collected_b": 433.753,
+   "tokens_unique_b": 261.946,
+   "licence": "NVIDIA data agreement",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Holds all of code v1; 40 % of its tokens are copies.",
+   "counted_in": null
+  },
+  {
+   "id": "opencoder-fineweb-code-corpus",
+   "name": "OpenCoder FineWeb code corpus",
+   "publisher": "OpenCoder · OpenCoder-LLM/opc-fineweb-code-corpus",
+   "group": "code",
+   "kind": "Web",
+   "languages": "Code, English",
+   "documents": 100920235,
+   "text_gb": 229.2,
+   "tokens_collected_b": 49.234,
+   "tokens_unique_b": 49.204,
+   "licence": "MIT",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "dolma-3-finemath-3",
+   "name": "Dolma 3 FineMath 3+",
+   "publisher": "Ai2 · Dolma 3 mix (data_v6)",
+   "group": "maths",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 95484594,
+   "text_gb": 543.5,
+   "tokens_collected_b": 150.383,
+   "tokens_unique_b": 33.7,
+   "licence": "ODC-BY",
+   "batch": "October",
+   "labels": "complete",
+   "note": "The mix file repeats documents: 78 % are copies.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-math-v1",
+   "name": "Nemotron-CC-Math v1",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-Math-v1",
+   "group": "maths",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 189875695,
+   "text_gb": 736.6,
+   "tokens_collected_b": 201.649,
+   "tokens_unique_b": 201.648,
+   "licence": "NVIDIA data agreement",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Quality 3 and 4+, and MIND rewrites (synthetic).",
+   "counted_in": null
+  },
+  {
+   "id": "megamath",
+   "name": "MegaMath",
+   "publisher": "LLM360 · LLM360/MegaMath",
+   "group": "maths",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 204140616,
+   "text_gb": 1084.3,
+   "tokens_collected_b": 283.594,
+   "tokens_unique_b": 152.426,
+   "licence": "ODC-BY",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Web, web-pro, QA; the code blocks count as code. 49 % of the web part are copies.",
+   "counted_in": {
+    "maths": 119.432,
+    "code": 32.994
+   }
+  },
+  {
+   "id": "infiwebmath-3",
+   "name": "InfiWebMath 3+",
+   "publisher": "Hugging Face · HuggingFaceTB/finemath",
+   "group": "maths",
+   "kind": "Web",
+   "languages": "English",
+   "documents": 13882669,
+   "text_gb": 76.4,
+   "tokens_collected_b": 20.471,
+   "tokens_unique_b": 14.378,
+   "licence": "ODC-BY",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "30 % are copies of FineMath.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-pretraining-sft-v1",
+   "name": "Nemotron-Pretraining-SFT v1",
+   "publisher": "NVIDIA · nvidia/Nemotron-Pretraining-SFT-v1",
+   "group": "fmt",
+   "kind": "Synthetic",
+   "languages": "English",
+   "documents": 299245017,
+   "text_gb": 1148.7,
+   "tokens_collected_b": 339.984,
+   "tokens_unique_b": 298.504,
+   "licence": "NVIDIA data agreement",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Instruction-style code, general and maths data.",
+   "counted_in": null
+  },
+  {
+   "id": "format-pool-option-a",
+   "name": "Format pool, option A",
+   "publisher": "Dolmino reasoning and AutoMathText questions (data_v6)",
+   "group": "fmt",
+   "kind": "Formatted",
+   "languages": "English",
+   "documents": 113543240,
+   "text_gb": 487.1,
+   "tokens_collected_b": 120.696,
+   "tokens_unique_b": 120.6,
+   "licence": "ODC-BY and source licences",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Used by NOLMA-8B.",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-pretraining-specialized-v1-2",
+   "name": "Nemotron-Pretraining-Specialized v1.2",
+   "publisher": "NVIDIA · nvidia/Nemotron-Pretraining-Specialized-v1.2",
+   "group": "fmt",
+   "kind": "Synthetic",
+   "languages": "English",
+   "documents": 599514257,
+   "text_gb": 160.0,
+   "tokens_collected_b": 39.738,
+   "tokens_unique_b": 39.5,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Fact-seeking, multiple-choice, generative.",
+   "counted_in": null
+  },
+  {
+   "id": "tulu-3-sft-mixture",
+   "name": "Tulu 3 SFT mixture",
+   "publisher": "Ai2 · allenai/tulu-3-sft-mixture",
+   "group": "fmt",
+   "kind": "Formatted",
+   "languages": "English",
+   "documents": 939343,
+   "text_gb": 2.8,
+   "tokens_collected_b": 0.703,
+   "tokens_unique_b": 0.699,
+   "licence": "ODC-BY; licences per subset",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "hplt-4-0-cleaned-web-text",
+   "name": "HPLT 4.0, cleaned web text",
+   "publisher": "HPLT project · data.hplt-project.org/four/clean",
+   "group": "target",
+   "kind": "Web",
+   "languages": "all seven target languages",
+   "documents": 1479823065,
+   "text_gb": 5605.6,
+   "tokens_collected_b": 1343.007,
+   "tokens_unique_b": 832.49,
+   "licence": "CC0 (collection); web text",
+   "batch": "October",
+   "labels": "rest_open",
+   "note": "Eleven language forms; publisher labels (Propella, JQL) in the records.",
+   "counted_in": null
+  },
+  {
+   "id": "finepdfs",
+   "name": "FinePDFs",
+   "publisher": "Hugging Face · HuggingFaceFW/finepdfs",
+   "group": "target",
+   "kind": "PDF",
+   "languages": "all seven target languages",
+   "documents": 52441087,
+   "text_gb": 926.5,
+   "tokens_collected_b": 236.948,
+   "tokens_unique_b": 202.127,
+   "licence": "ODC-BY",
+   "batch": "October",
+   "labels": "rest_open",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "finepdfs-edu",
+   "name": "FinePDFs-Edu",
+   "publisher": "Hugging Face · FinePDFs-Edu",
+   "group": "target",
+   "kind": "PDF",
+   "languages": "all seven target languages",
+   "documents": 5593799,
+   "text_gb": 112.2,
+   "tokens_collected_b": 28.207,
+   "tokens_unique_b": 27.429,
+   "licence": "ODC-BY",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "fineweb-2-data-v6-streams",
+   "name": "FineWeb-2 (data_v6 streams)",
+   "publisher": "Hugging Face · HuggingFaceFW/fineweb-2",
+   "group": "target",
+   "kind": "Web",
+   "languages": "all seven target languages",
+   "documents": 36548140,
+   "text_gb": 142.3,
+   "tokens_collected_b": 34.483,
+   "tokens_unique_b": 28.909,
+   "licence": "ODC-BY",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "hplt-3-0-data-v6-streams",
+   "name": "HPLT 3.0 (data_v6 streams)",
+   "publisher": "HPLT project",
+   "group": "target",
+   "kind": "Web",
+   "languages": "all seven target languages",
+   "documents": 117410651,
+   "text_gb": 415.1,
+   "tokens_collected_b": 106.845,
+   "tokens_unique_b": 102.498,
+   "licence": "CC0 (collection); web text",
+   "batch": "October",
+   "labels": "rest_open",
+   "note": "HPLT 4.0 replaces it for German, Dutch, Swedish and Danish (6 November 2026).",
+   "counted_in": null
+  },
+  {
+   "id": "partner-data-data-v6",
+   "name": "Partner data (data_v6)",
+   "publisher": "TrustLLM partners: Danish, German, Icelandic, Norwegian",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "German, Danish, Norwegian, Icelandic",
+   "documents": 48212961,
+   "text_gb": 123.0,
+   "tokens_collected_b": 32.661,
+   "tokens_unique_b": 11.379,
+   "licence": "partner terms (research licence)",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "curated-dutch-and-swedish-text-data-v6",
+   "name": "Curated Dutch and Swedish text (data_v6)",
+   "publisher": "data_v6 curated streams",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "Dutch, Swedish",
+   "documents": 1495759,
+   "text_gb": 29.6,
+   "tokens_collected_b": 7.521,
+   "tokens_unique_b": 7.308,
+   "licence": "source licences",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "faroese-collection-data-v6",
+   "name": "Faroese collection (data_v6)",
+   "publisher": "Faroese partners of TrustLLM (seven source families)",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "Faroese",
+   "documents": 2043090,
+   "text_gb": 2.2,
+   "tokens_collected_b": 0.676,
+   "tokens_unique_b": 0.377,
+   "licence": "partner terms",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "common-corpus-data-v4",
+   "name": "Common Corpus (data_v4)",
+   "publisher": "PleIAs · Common Corpus",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "all seven target languages",
+   "documents": 15779714,
+   "text_gb": 124.9,
+   "tokens_collected_b": 34.461,
+   "tokens_unique_b": 33.088,
+   "licence": "open licences",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "danish-dynaword",
+   "name": "Danish Dynaword",
+   "publisher": "danish-foundation-models/danish-dynaword",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "Danish",
+   "documents": 8020445,
+   "text_gb": 44.5,
+   "tokens_collected_b": 13.178,
+   "tokens_unique_b": 9.887,
+   "licence": "open licences per source",
+   "batch": "October",
+   "labels": "rest_open",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "spr-kbanken-norwegian-collection",
+   "name": "Språkbanken Norwegian collection",
+   "publisher": "National Library of Norway, via NTNU",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "Norwegian",
+   "documents": 9135124,
+   "text_gb": 121.9,
+   "tokens_collected_b": 37.009,
+   "tokens_unique_b": 14.884,
+   "licence": "public licences per item",
+   "batch": "October",
+   "labels": "complete",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "german-commons",
+   "name": "German Commons",
+   "publisher": "coral-nlp/german-commons",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "German",
+   "documents": 35778534,
+   "text_gb": 390.6,
+   "tokens_collected_b": 112.152,
+   "tokens_unique_b": 112.143,
+   "licence": "open licences per document",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "norwegian-colossal-corpus-open-part",
+   "name": "Norwegian Colossal Corpus, open part",
+   "publisher": "National Library of Norway · NbAiLab/NCC",
+   "group": "target",
+   "kind": "Curated",
+   "languages": "Norwegian",
+   "documents": 8176399,
+   "text_gb": 30.3,
+   "tokens_collected_b": 8.728,
+   "tokens_unique_b": 8.727,
+   "licence": "CC licences per document type",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "multisynt-synthetic-text-data-v4",
+   "name": "MultiSynt synthetic text (data_v4)",
+   "publisher": "MultiSynt",
+   "group": "target",
+   "kind": "Synthetic",
+   "languages": "all seven target languages",
+   "documents": 293871604,
+   "text_gb": 405.0,
+   "tokens_collected_b": 91.371,
+   "tokens_unique_b": 91.344,
+   "licence": "to check",
+   "batch": "October",
+   "labels": "complete",
+   "note": "German 86.9 B of the total.",
+   "counted_in": null
+  },
+  {
+   "id": "synthetic-faroese",
+   "name": "Synthetic Faroese",
+   "publisher": "TNO · TrustLLMeu/synthetic_faroese",
+   "group": "target",
+   "kind": "Synthetic",
+   "languages": "Faroese",
+   "documents": 497291,
+   "text_gb": 0.2,
+   "tokens_collected_b": 0.053,
+   "tokens_unique_b": 0.053,
+   "licence": "to be decided",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Qwen3.6-35B-A3B rephrasings of partner Faroese text.",
+   "counted_in": null
+  },
+  {
+   "id": "hplt-mt-translations-of-nemotron-cc-six-language-forms",
+   "name": "HPLT-MT translations of Nemotron-CC (six language forms)",
+   "publisher": "Helsinki-NLP · Helsinki-NLP/nemotron-cc-translated",
+   "group": "target",
+   "kind": "Translated",
+   "languages": "Danish, German, Dutch, Nynorsk, Bokmål, Swedish",
+   "documents": 1098180669,
+   "text_gb": 3248.2,
+   "tokens_collected_b": 826.78,
+   "tokens_unique_b": 806.574,
+   "licence": "CC0; translation models CC BY 4.0",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "Admitted on 24 November 2026; share in the mix open.",
+   "counted_in": null
+  },
+  {
+   "id": "hplt-mt-translations-of-nemotron-cc-icelandic",
+   "name": "HPLT-MT translations of Nemotron-CC, Icelandic",
+   "publisher": "Helsinki-NLP · Helsinki-NLP/nemotron-cc-translated",
+   "group": "target",
+   "kind": "Translated",
+   "languages": "Icelandic",
+   "documents": 156431999,
+   "text_gb": 437.6,
+   "tokens_collected_b": 127.779,
+   "tokens_unique_b": 124.197,
+   "licence": "CC0; translation model CC BY 4.0",
+   "batch": "November",
+   "labels": "propella_runs",
+   "note": "",
+   "counted_in": null
+  },
+  {
+   "id": "nemotron-cc-v2-translated-diverse-qa",
+   "name": "Nemotron-CC v2, Translated-Diverse-QA",
+   "publisher": "NVIDIA · nvidia/Nemotron-CC-v2",
+   "group": "other",
+   "kind": "Synthetic",
+   "languages": "many languages",
+   "documents": 536055242,
+   "text_gb": 2379.3,
+   "tokens_collected_b": 511.401,
+   "tokens_unique_b": 511.2,
+   "licence": "NVIDIA data agreement",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Not counted in the supply.",
+   "counted_in": null
+  },
+  {
+   "id": "other-germanic-and-mixed-text-data-v4",
+   "name": "Other Germanic and mixed text (data_v4)",
+   "publisher": "data_v4 remainder",
+   "group": "other",
+   "kind": "Web",
+   "languages": "Afrikaans, Luxembourgish, Frisian, mixed",
+   "documents": 3811056,
+   "text_gb": 19.6,
+   "tokens_collected_b": 5.21,
+   "tokens_unique_b": 5.21,
+   "licence": "as stored in data_v4",
+   "batch": "October",
+   "labels": "complete",
+   "note": "Not counted in the supply.",
+   "counted_in": null
+  }
+ ],
+ "languages": [
+  {
+   "key": "deu",
+   "name": "German",
+   "kinds_b": {
+    "Web": 595.533441,
+    "PDF": 147.956814,
+    "Curated and partner": 138.452022,
+    "Synthetic": 86.917708,
+    "Translated": 104.83187
+   }
+  },
+  {
+   "key": "nld",
+   "name": "Dutch",
+   "kinds_b": {
+    "Web": 147.893627,
+    "PDF": 37.217629,
+    "Curated and partner": 4.015225,
+    "Synthetic": 2.22816,
+    "Translated": 101.942899
+   }
+  },
+  {
+   "key": "swe",
+   "name": "Swedish",
+   "kinds_b": {
+    "Web": 98.26014,
+    "PDF": 21.180388,
+    "Curated and partner": 8.499836,
+    "Synthetic": 0.241123,
+    "Translated": 264.541832
+   }
+  },
+  {
+   "key": "dan",
+   "name": "Danish",
+   "kinds_b": {
+    "Web": 54.352029,
+    "PDF": 11.132292,
+    "Curated and partner": 16.226263,
+    "Synthetic": 1.954136,
+    "Translated": 112.144366
+   }
+  },
+  {
+   "key": "nor",
+   "name": "Norwegian",
+   "kinds_b": {
+    "Web": 62.529843,
+    "PDF": 8.798523,
+    "Curated and partner": 25.030117,
+    "Synthetic": 0.002203,
+    "Translated": 223.113398
+   }
+  },
+  {
+   "key": "isl",
+   "name": "Icelandic",
+   "kinds_b": {
+    "Web": 5.309227,
+    "PDF": 3.184686,
+    "Curated and partner": 5.193299,
+    "Synthetic": 0.000172,
+    "Translated": 124.197468
+   }
+  },
+  {
+   "key": "fao",
+   "name": "Faroese",
+   "kinds_b": {
+    "Web": 0.018957,
+    "PDF": 0.085532,
+    "Curated and partner": 0.377014,
+    "Synthetic": 0.052516,
+    "Translated": 0.0
+   }
+  }
+ ],
+ "language_kinds": [
+  "Web",
+  "PDF",
+  "Curated and partner",
+  "Synthetic",
+  "Translated"
+ ],
+ "models": {
+  "groups": [
+   {
+    "key": "web",
+    "v2_8b_share_pct": 21.744,
+    "v2_8b_tokens_b": 875.529,
+    "nolma_8b_share_pct": 73.32,
+    "nolma_8b_tokens_b": 2932.8,
+    "v3_big_share_pct": 26
+   },
+   {
+    "key": "synth",
+    "v2_8b_share_pct": 46.3872,
+    "v2_8b_tokens_b": 1867.795,
+    "nolma_8b_share_pct": 0.0,
+    "nolma_8b_tokens_b": 0.0,
+    "v3_big_share_pct": 18
+   },
+   {
+    "key": "pdf",
+    "v2_8b_share_pct": 5.2088,
+    "v2_8b_tokens_b": 209.734,
+    "nolma_8b_share_pct": 1.25,
+    "nolma_8b_tokens_b": 50.0,
+    "v3_big_share_pct": 8
+   },
+   {
+    "key": "code",
+    "v2_8b_share_pct": 7.06,
+    "v2_8b_tokens_b": 284.273,
+    "nolma_8b_share_pct": 9.675,
+    "nolma_8b_tokens_b": 387.0,
+    "v3_big_share_pct": 10
+   },
+   {
+    "key": "maths",
+    "v2_8b_share_pct": 2.6,
+    "v2_8b_tokens_b": 104.69,
+    "nolma_8b_share_pct": 4.5,
+    "nolma_8b_tokens_b": 180.0,
+    "v3_big_share_pct": 5
+   },
+   {
+    "key": "fmt",
+    "v2_8b_share_pct": 0.0,
+    "v2_8b_tokens_b": 0.0,
+    "nolma_8b_share_pct": 3.4,
+    "nolma_8b_tokens_b": 136.0,
+    "v3_big_share_pct": 7
+   },
+   {
+    "key": "target",
+    "v2_8b_share_pct": 16.9997,
+    "v2_8b_tokens_b": 684.498,
+    "nolma_8b_share_pct": 7.855,
+    "nolma_8b_tokens_b": 314.2,
+    "v3_big_share_pct": 26
+   }
+  ],
+  "v2_8b_total_b": 4026.518,
+  "nolma_8b_total_b": 4000.0
+ },
+ "labels_october": {
+  "kept_documents": 9653974290,
+  "with_propella_label": 9542256115,
+  "label_from_our_runs": 8518426064,
+  "label_from_publishers": 1023830051,
+  "regex_hit": 211305753,
+  "propella_personal_data": 416822262,
+  "both": 77781976,
+  "regex_only": 133229421,
+  "propella_only": 339040286,
+  "groups": [
+   {
+    "key": "web",
+    "name": "English web, organic",
+    "kept_documents": 2299629125,
+    "with_propella_label": 2298868659,
+    "regex_hit": 21263711,
+    "propella_personal_data": 118519512,
+    "both": 7452048,
+    "regex_only": 13541221,
+    "propella_only": 111067464,
+    "quality_pct_of_tokens": {
+     "unacceptable": 1.95,
+     "poor": 6.81,
+     "adequate": 15.55,
+     "good": 57.72,
+     "excellent": 17.96
+    }
+   },
+   {
+    "key": "synth",
+    "name": "English web, synthetic",
+    "kept_documents": 4347360163,
+    "with_propella_label": 4346747176,
+    "regex_hit": 43523924,
+    "propella_personal_data": 127775954,
+    "both": 18668487,
+    "regex_only": 24849033,
+    "propella_only": 109107467,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.17,
+     "poor": 1.87,
+     "adequate": 8.71,
+     "good": 79.67,
+     "excellent": 9.58
+    }
+   },
+   {
+    "key": "pdf",
+    "name": "English PDFs and academic",
+    "kept_documents": 68347765,
+    "with_propella_label": 68347467,
+    "regex_hit": 23290886,
+    "propella_personal_data": 6087789,
+    "both": 4728055,
+    "regex_only": 18562763,
+    "propella_only": 1359734,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.01,
+     "poor": 0.16,
+     "adequate": 0.39,
+     "good": 5.88,
+     "excellent": 93.56
+    }
+   },
+   {
+    "key": "code",
+    "name": "Code",
+    "kept_documents": 166964235,
+    "with_propella_label": 166964215,
+    "regex_hit": 8872106,
+    "propella_personal_data": 14667115,
+    "both": 4433283,
+    "regex_only": 4438823,
+    "propella_only": 10233832,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.14,
+     "poor": 0.48,
+     "adequate": 4.49,
+     "good": 79.46,
+     "excellent": 15.43
+    }
+   },
+   {
+    "key": "maths",
+    "name": "Maths",
+    "kept_documents": 21401154,
+    "with_propella_label": 21401146,
+    "regex_hit": 1112159,
+    "propella_personal_data": 1500604,
+    "both": 381534,
+    "regex_only": 730624,
+    "propella_only": 1119070,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.37,
+     "poor": 6.19,
+     "adequate": 16.95,
+     "good": 41.58,
+     "excellent": 34.9
+    }
+   },
+   {
+    "key": "fmt",
+    "name": "Formatted, instruction style",
+    "kept_documents": 705846459,
+    "with_propella_label": 705846104,
+    "regex_hit": 1934044,
+    "propella_personal_data": 6604432,
+    "both": 537815,
+    "regex_only": 1396227,
+    "propella_only": 6066617,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.11,
+     "poor": 1.44,
+     "adequate": 2.76,
+     "good": 56.14,
+     "excellent": 39.55
+    }
+   },
+   {
+    "key": "target",
+    "name": "Target languages, native",
+    "kept_documents": 1212062016,
+    "with_propella_label": 1101890010,
+    "regex_hit": 104769347,
+    "propella_personal_data": 117514264,
+    "both": 39306996,
+    "regex_only": 65446046,
+    "propella_only": 78207268,
+    "quality_pct_of_tokens": {
+     "unacceptable": 3.17,
+     "poor": 11.85,
+     "adequate": 12.26,
+     "good": 50.27,
+     "excellent": 22.44
+    }
+   },
+   {
+    "key": "target_syn",
+    "name": "Target languages, synthetic",
+    "kept_documents": 293915439,
+    "with_propella_label": 293894779,
+    "regex_hit": 2436461,
+    "propella_personal_data": 14112377,
+    "both": 762114,
+    "regex_only": 1674284,
+    "propella_only": 13350263,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.01,
+     "poor": 0.03,
+     "adequate": 0.14,
+     "good": 59.1,
+     "excellent": 40.72
+    }
+   },
+   {
+    "key": "other",
+    "name": "Not in the seven groups",
+    "kept_documents": 538447934,
+    "with_propella_label": 538296559,
+    "regex_hit": 4103115,
+    "propella_personal_data": 10040215,
+    "both": 1511644,
+    "regex_only": 2590400,
+    "propella_only": 8528571,
+    "quality_pct_of_tokens": {
+     "unacceptable": 0.46,
+     "poor": 1.46,
+     "adequate": 5.02,
+     "good": 87.17,
+     "excellent": 5.89
+    }
+   }
+  ]
+ },
+ "quality_order": [
+  "unacceptable",
+  "poor",
+  "adequate",
+  "good",
+  "excellent"
+ ],
+ "not_processed": [
+  {
+   "what": "OpenMathInstruct-2 (about 5 B tokens, estimate)",
+   "state": "downloaded",
+   "reason": "waits for the format decision for instruction-style maths"
+  },
+  {
+   "what": "Tool-use sets: Dolci, Glaive, xLAM, Nemotron agentic (about 10 B, estimate)",
+   "state": "downloaded",
+   "reason": "waits for the format decision"
+  },
+  {
+   "what": "MT-Nemotron-CC, Icelandic (Tower-Plus-9B translations)",
+   "state": "downloaded",
+   "reason": "comparison only; the model licence is non-commercial (CC BY-NC-SA)"
+  },
+  {
+   "what": "dfm-dyna-instruct (danish-foundation-models/dfm-dyna-instruct): instruction data, 4.40 M conversations, 2.85 B tokens (Llama 3 tokenizer)",
+   "state": "downloaded on 29 November",
+   "reason": "the use is not decided: post-training only, or also the Danish subsets in pretraining"
+  },
+  {
+   "what": "Three other gated Danish post-training sets",
+   "state": "no access",
+   "reason": "the download is refused; access asked on 26 October"
+  },
+  {
+   "what": "FineWeb (English), FinePDFs (English)",
+   "state": "not downloaded",
+   "reason": "Dolma 3, Nemotron and Common Pile cover English web and PDFs"
+  }
+ ]
+}

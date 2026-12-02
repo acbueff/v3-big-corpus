@@ -1,0 +1,148 @@
+{
+ "state": "2 December 2026",
+ "lead": "The catalogue numbers on this page are before the filters. The build of the training streams applies the rules below, in this order. A rule is \"decided\" when the lead of work package 2 has decided it; the date is the date of the decision. The identifiers (A1 to A8, B1) are the numbers of the decision record.",
+ "input": {"name": "Pool of candidate sources", "detail": "data_v7, with a label for each document"},
+ "output": {"name": "Training streams", "detail": "data_v8: one stream for each source, language, kind and quality band"},
+ "rules": [
+  {
+   "key": "duplicates",
+   "short": "Duplicates",
+   "name": "Duplicates",
+   "ids": "A8",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026",
+   "rule": [
+    "Exact copies are removed in all data.",
+    "Near duplicates are removed in the target languages.",
+    "When the same text is in two or more sources, the copy with the most open licence stays; of two such copies, the copy with labels stays. HPLT 4.0 has priority over HPLT 3.0. For code, the order is Common Pile Stack v2, then Stack-Edu, then The Stack v1."
+   ],
+   "numbers": "Exact copies: 707 M English documents in the October sources and 759 M documents in the November sources.",
+   "open": "The near-duplicate check for the target-language sources of November and the overlap measure for the Dynaword collections are not done."
+  },
+  {
+   "key": "optout",
+   "short": "Opt-out",
+   "name": "Opt-out of web publishers",
+   "ids": "A4",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026; recovery method decided on 2 December 2026",
+   "rule": [
+    "Each document with a URL in the opt-out registry of Common Crawl (snapshot of 27 October 2026) is removed.",
+    "For a web source without URLs, the URLs are recovered where our own data permits it, and they are matched against the registry.",
+    "A document without a recoverable URL stays. The documentation of the model will say so."
+   ],
+   "numbers": "In the registry: 29.2 M documents of the October sources and 24.6 M of the November sources. Nemotron-CC-Math: URLs recovered for 27.9 M of 189.9 M documents; 71,396 of them are marked for removal.",
+   "open": ""
+  },
+  {
+   "key": "benchmark",
+   "short": "Benchmark text",
+   "name": "Benchmark text",
+   "ids": "A5",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026",
+   "rule": [
+    "Each document that contains text of an evaluation benchmark is removed in the build.",
+    "A list of these documents stays active when the training data is loaded, as a second guard."
+   ],
+   "numbers": "4.83 M documents of the October sources (0.044 %) and 11.51 M of the November sources (0.28 %).",
+   "open": ""
+  },
+  {
+   "key": "licence",
+   "short": "Licence classes",
+   "name": "Licence classes",
+   "ids": "A6",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026",
+   "rule": [
+    "This rule removes nothing. Each stream gets one of four licence classes: open licence or public domain; NVIDIA data agreement; partner research licence; unclear.",
+    "The experiments can use all classes. The final mix selects the classes that agree with the release plan of the model."
+   ],
+   "numbers": "",
+   "open": "The class \"unclear\" holds the sources whose terms are not known yet, for example MultiSynt, the synthetic Faroese text, and Dynaword subsets with a licence name that the rules do not know."
+  },
+  {
+   "key": "personal",
+   "short": "Personal data",
+   "name": "Personal data: values are replaced, documents stay",
+   "ids": "A1, A2",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026",
+   "rule": [
+    "No document is removed because of personal data.",
+    "A realistic fake value replaces each contact detail and each identifier that the regex rules find.",
+    "A fake name replaces a person name only when the name is within 100 characters of a private contact detail, in a document that the regex rules, GLiNER and Propella all flag. A fake address replaces a street address that GLiNER finds next to a person name.",
+    "A fake name is in the language of the document. One person keeps one fake name in the whole document, and two persons get two names.",
+    "The same rule applies to synthetic and translated text.",
+    "The build writes the documents without a flag first. The flagged documents follow in separate streams after the replacement."
+   ],
+   "numbers": "October sources: 550 M of 9.65 B kept documents have a flag of the regex rules or of Propella (5.7 %).",
+   "open": "The result is text with direct identifiers replaced. It is not anonymous text. Proposal: an audit of replaced documents for each language before a release."
+  },
+  {
+   "key": "unsafe",
+   "short": "Unsafe content",
+   "name": "Unsafe content",
+   "ids": "A3",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026; term list approved on 2 December 2026",
+   "rule": [
+    "Each document that the Propella classifier labels unsafe is removed. The unsafe labels are: sexual or adult content, harmful, illegal. The label \"mild concerns\" stays.",
+    "A term scan of all text and a judged sample check the result.",
+    "The decision record has one narrow exception, for news and court reports."
+   ],
+   "numbers": "",
+   "open": "The removal rule for the hits of the term scan comes after the judged sample; the lead of work package 2 approves it."
+  },
+  {
+   "key": "special",
+   "short": "Special categories",
+   "name": "Special categories of personal data",
+   "ids": "A7",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026",
+   "rule": [
+    "A check for special categories of personal data that are linked to a named person (Article 9 of the General Data Protection Regulation) runs before the final training run.",
+    "The experiments do not wait for this check."
+   ],
+   "numbers": "",
+   "open": "The check has not started."
+  },
+  {
+   "key": "quality",
+   "short": "Quality bands",
+   "name": "Quality labels and quality bands",
+   "ids": "B1",
+   "state": "decided",
+   "state_text": "Decided on 28 November 2026",
+   "rule": [
+    "Each document with the Propella quality level \"unacceptable\" is removed, in all languages.",
+    "The JQL score then puts the other target-language text into four bands for each language and kind of source: the top 10 %, the next 20 %, the next 30 % and the last 40 % of the tokens.",
+    "Each band is one stream. For English web text, the quality tiers of Nemotron-CC are the bands; the DCLM text gets bands from the Propella quality level."
+   ],
+   "numbers": "",
+   "open": "How many bands of each language go into the mix. The quality score for code."
+  },
+  {
+   "key": "mix",
+   "short": "Mix and repeats",
+   "name": "Mix and repeats",
+   "ids": "B2 to B9",
+   "state": "open",
+   "state_text": "Open: the experiments decide",
+   "rule": [
+    "The mix gives each stream a weight and a number of passes. This is not a rule of the build: the streams stay separate, so a new mix needs no new build."
+   ],
+   "numbers": "",
+   "open": "See the decisions at the end of this page."
+  }
+ ],
+ "open_points": [
+  "The removal rule for the hits of the term scan.",
+  "The number of quality bands of each language in the mix, and the quality score for code.",
+  "The near-duplicate check for the target-language sources of November.",
+  "The rule for Dynaword documents that are partly held text (proposal: 50 %), and the use of forum posts.",
+  "The mix: decisions B2 to B9."
+ ]
+}

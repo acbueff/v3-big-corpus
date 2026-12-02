@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{SHORT_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b64be'/%3E%3Cpath d='M3 4.5h10M3 8h7M3 11.5h4' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Colour theme before the first paint: ?theme=light|dark in the address, or the stored choice, or the system setting. */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    var v = q || localStorage.getItem('v3big-theme');
+    if (v === 'light' || v === 'dark') document.documentElement.setAttribute('data-theme', v);
+  } catch (e) { /* storage can be blocked */ }
+})();
+</script>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">{{EYEBROW}}</p>
+    <h1>{{TITLE}}</h1>
+    <p class="dates">{{DATE_NOTE}}</p>
+    <div class="theme">
+      <div class="seg" id="theme" role="group" aria-label="Colour theme">
+        <button type="button" data-v="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-v="light" aria-pressed="false">Light</button>
+        <button type="button" data-v="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections of the page">
+  <div class="wrap">
+    <ul>
+      <li><a href="#numbers">Key numbers</a></li>
+      <li><a href="#supply">Supply and need</a></li>
+      <li><a href="#datasets">Data sets</a></li>
+      <li><a href="#charts">Charts</a></li>
+      <li><a href="#new-sources">New sources</a></li>
+      <li><a href="#processing">Processing</a></li>
+      <li><a href="#filtering">Filtering</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+<section id="summary" class="intro" aria-label="Summary">
+{{INTRO}}
+  <p class="note">{{UNITS_NOTE}}</p>
+  <details class="fold">
+    <summary>Terms on this page</summary>
+    <div class="fold-body">
+{{TERMS}}
+    </div>
+  </details>
+</section>
+
+<section id="numbers">
+  <h2>Key numbers</h2>
+{{TILES}}
+</section>
+
+<section id="supply">
+  <h2>Supply against need</h2>
+{{SUPPLY_LEAD}}
+  <figure class="chart" id="chart-supply">
+    <figcaption>
+      <h3>Tokens in the pool against the need of each group of the plan</h3>
+      <p>Seven groups of the training plan. State of {{CATALOGUE_DATE}}, before the quality selection and the safety filter.</p>
+    </figcaption>
+    <div class="ctl">
+      <div class="ctl-item"><span class="ctl-label" id="l-supply-bars">Bars show</span>
+        <div class="seg" data-ctl="bars" role="group" aria-labelledby="l-supply-bars">
+          <button type="button" data-v="unique" aria-pressed="true">Unique tokens</button>
+          <button type="button" data-v="collected" aria-pressed="false">Tokens collected</button>
+        </div>
+      </div>
+      <div class="ctl-item"><span class="ctl-label" id="l-supply-need">Need for a run of</span>
+        <div class="seg" data-ctl="need" role="group" aria-labelledby="l-supply-need">
+          <button type="button" data-v="goal" aria-pressed="true">{{GOAL_T}} T (goal)</button>
+          <button type="button" data-v="first" aria-pressed="false">{{FIRST_T}} T (first phase)</button>
+        </div>
+      </div>
+    </div>
+    <ul class="legend"></ul>
+    <div class="plot"></div>
+    <div class="chart-foot">
+      <p class="note chart-note"></p>
+      <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-supply">Show the numbers as a table</button>
+    </div>
+    <div class="alt" id="alt-supply" hidden></div>
+  </figure>
+{{SUPPLY_NOTES}}
+</section>
+
+<section id="datasets">
+  <h2>Data sets</h2>
+{{DATASETS_LEAD}}
+  <div class="tools">
+    <div class="tool-filter">
+      <label for="ds-filter">Filter the data sets</label>
+      <input type="search" id="ds-filter" placeholder="Name, publisher, language, licence" autocomplete="off">
+    </div>
+    <div class="seg" id="ds-view" role="group" aria-label="View of the table">
+      <button type="button" data-v="group" aria-pressed="true">By group</button>
+      <button type="button" data-v="flat" aria-pressed="false">One list</button>
+    </div>
+    <button type="button" class="btn" id="ds-fold">Fold all groups</button>
+    <button type="button" class="btn" id="ds-reset">Reset order and filter</button>
+    <p class="count" id="ds-count" role="status" aria-live="polite">{{DS_COUNT}}</p>
+  </div>
+{{DATASET_TABLE}}
+{{DATASETS_NOTES}}
+</section>
+
+<section id="charts">
+  <h2>Charts</h2>
+  <p class="lead">The buttons above each chart change the view. Move the pointer over a row to read its values, or use the Tab key and then the arrow keys. Each chart has a table with the same numbers.</p>
+  <div class="charts">
+    <figure class="chart" id="chart-ranked">
+      <figcaption>
+        <h3>Data sets ranked by size</h3>
+        <p>One bar for each data set; the colour gives the group. State of {{CATALOGUE_DATE}}.</p>
+      </figcaption>
+      <div class="ctl">
+        <div class="ctl-item"><span class="ctl-label" id="l-ranked-measure">Measure</span>
+          <div class="seg" data-ctl="measure" role="group" aria-labelledby="l-ranked-measure">
+            <button type="button" data-v="unique" aria-pressed="true">Unique tokens</button>
+            <button type="button" data-v="collected" aria-pressed="false">Tokens collected</button>
+            <button type="button" data-v="docs" aria-pressed="false">Documents</button>
+            <button type="button" data-v="text" aria-pressed="false">Text size</button>
+          </div>
+        </div>
+        <div class="ctl-item"><span class="ctl-label" id="l-ranked-group">Group</span>
+          <div class="seg" data-ctl="group" role="group" aria-labelledby="l-ranked-group">
+{{GROUP_BUTTONS}}
+          </div>
+        </div>
+      </div>
+      <ul class="legend"></ul>
+      <div class="plot"></div>
+      <div class="chart-foot">
+        <p class="note chart-note"></p>
+        <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-ranked">Show the numbers as a table</button>
+      </div>
+      <div class="alt" id="alt-ranked" hidden></div>
+    </figure>
+  </div>
+  <div class="charts two" style="margin-top:14px">
+    <figure class="chart" id="chart-languages">
+      <figcaption>
+        <h3>Target languages: native, synthetic and translated text</h3>
+        <p>Unique tokens of each target language by kind of text. State of {{CATALOGUE_DATE}}.</p>
+      </figcaption>
+      <div class="ctl">
+        <div class="ctl-item"><span class="ctl-label" id="l-lang-mode">Show</span>
+          <div class="seg" data-ctl="mode" role="group" aria-labelledby="l-lang-mode">
+            <button type="button" data-v="tokens" aria-pressed="true">Tokens</button>
+            <button type="button" data-v="share" aria-pressed="false">Share of each language</button>
+          </div>
+        </div>
+      </div>
+      <ul class="legend"></ul>
+      <div class="plot"></div>
+      <div class="chart-foot">
+        <p class="note chart-note"></p>
+        <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-languages">Show the numbers as a table</button>
+      </div>
+      <div class="alt" id="alt-languages" hidden></div>
+    </figure>
+    <figure class="chart" id="chart-models">
+      <figcaption>
+        <h3>Composition: V3-BIG plan against the two earlier corpora</h3>
+        <p>Share of the training tokens for each group.</p>
+      </figcaption>
+      <div class="ctl">
+        <div class="ctl-item"><span class="ctl-label" id="l-models-mode">Show</span>
+          <div class="seg" data-ctl="mode" role="group" aria-labelledby="l-models-mode">
+            <button type="button" data-v="share" aria-pressed="true">Shares</button>
+            <button type="button" data-v="tokens" aria-pressed="false">Tokens</button>
+          </div>
+        </div>
+      </div>
+      <ul class="legend"></ul>
+      <div class="plot"></div>
+      <div class="chart-foot">
+        <p class="note chart-note"></p>
+        <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-models">Show the numbers as a table</button>
+      </div>
+      <div class="alt" id="alt-models" hidden></div>
+    </figure>
+  </div>
+{{LANGUAGE_NOTE}}
+  <div class="charts" style="margin-top:14px">
+    <figure class="chart" id="chart-labels">
+      <figcaption>
+        <h3>Labels of the sources collected in October</h3>
+        <p>For each group: documents with a personal-data flag, or the quality levels of Propella. {{LABELS_SUB}}</p>
+      </figcaption>
+      <div class="ctl">
+        <div class="ctl-item"><span class="ctl-label" id="l-labels-view">Show</span>
+          <div class="seg" data-ctl="view" role="group" aria-labelledby="l-labels-view">
+            <button type="button" data-v="flags" aria-pressed="true">Personal-data flags</button>
+            <button type="button" data-v="quality" aria-pressed="false">Quality levels</button>
+          </div>
+        </div>
+      </div>
+      <ul class="legend"></ul>
+      <div class="plot"></div>
+      <div class="chart-foot">
+        <p class="note chart-note"></p>
+        <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-labels">Show the numbers as a table</button>
+      </div>
+      <div class="alt" id="alt-labels" hidden></div>
+    </figure>
+  </div>
+  <noscript><p class="callout">The charts need JavaScript. The data set table above has the numbers of each data set.</p></noscript>
+</section>
+
+<section id="new-sources">
+  <h2>New candidate sources: Dynaword collections</h2>
+{{DYNAWORD}}
+</section>
+
+<section id="processing">
+  <h2>Processing state</h2>
+{{PROCESSING}}
+</section>
+
+<section id="filtering">
+  <h2>Filtering pipeline</h2>
+{{PIPELINE}}
+</section>
+
+<section id="decisions">
+  <h2>Decisions: feedback from the partners</h2>
+{{DECISIONS}}
+</section>
+
+</main>
+
+<footer id="sources">
+  <div class="wrap">
+{{FOOTER}}
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="page-data">{{DATA_JSON}}</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

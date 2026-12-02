@@ -1,0 +1,275 @@
+{
+ "state": "2 December 2026",
+ "states": {
+  "done": {
+   "label": "Done",
+   "meaning": "Complete for this batch."
+  },
+  "running": {
+   "label": "Running",
+   "meaning": "Started and not complete. Jobs run now or are in the queue."
+  },
+  "waiting": {
+   "label": "Waiting",
+   "meaning": "Not started. The step waits for an earlier step or for a decision."
+  },
+  "not_needed": {
+   "label": "Not needed",
+   "meaning": "The step does not apply to this batch."
+  }
+ },
+ "batches": [
+  {
+   "key": "october",
+   "name": "Sources collected in October",
+   "detail": "27 data sets, 10.94 B documents"
+  },
+  {
+   "key": "november",
+   "name": "Sources collected in November",
+   "detail": "18 data sets, 4.10 B documents"
+  },
+  {
+   "key": "dynaword",
+   "name": "Dynaword collections",
+   "detail": "5 collections, downloaded on 2 December"
+  }
+ ],
+ "steps": [
+  {
+   "name": "Collection",
+   "what": "Download with checksums. One identifier for each document. Text size, token count, language, and the regex rules for personal data.",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "10.94 B documents. The regex rules have a hit in 211 M of the kept documents (2.2 %)."
+    },
+    "november": {
+     "state": "done",
+     "note": "4.10 B documents. The regex rules have a hit in 150 M documents (3.7 %)."
+    },
+    "dynaword": {
+     "state": "running",
+     "note": "All files are downloaded and agree with the checksums of the publisher. The collection jobs are in the queue; a test on six subsets passed."
+    }
+   }
+  },
+  {
+   "name": "Exact duplicates",
+   "what": "Documents with the same text after normalisation (text hash).",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "English text: 707 M copies (8.0 % of the documents)."
+    },
+    "november": {
+     "state": "done",
+     "note": "759 M copies (18.5 % of the documents), 879 B tokens."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "A measure of the overlap with held text takes the place of this step: the share of each new document that the pool holds (sequences of 12 words). Its jobs start after the collection."
+    }
+   }
+  },
+  {
+   "name": "Near duplicates",
+   "what": "Documents with almost the same text (MinHash), in the target languages.",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "Across the corpus versions data_v4, data_v6 and data_v7."
+    },
+    "november": {
+     "state": "waiting",
+     "note": "Not done for German Commons, the Norwegian Colossal Corpus and the translations. Their unique counts are after the exact-duplicate check only."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "The overlap measure of the row above covers this step."
+    }
+   }
+  },
+  {
+   "name": "Opt-out match",
+   "what": "The URL of each document against the opt-out registry of Common Crawl (snapshot of 27 October 2026).",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "29.2 M documents are in the registry. The DCLM web text (859 M documents) has no URLs."
+    },
+    "november": {
+     "state": "done",
+     "note": "24.6 M of 1,729 M documents with a URL are in the registry. 13 of the 18 sources have no URLs. For Nemotron-CC-Math, the URLs of 27.9 M documents were recovered; 71,396 of them are marked for removal."
+    },
+    "dynaword": {
+     "state": "not_needed",
+     "note": "The documents have no URLs. Each subset has its own licence."
+    }
+   }
+  },
+  {
+   "name": "Benchmark-text scan",
+   "what": "Text of the evaluation benchmarks of the project and of EuroEval (word sequences).",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "4.83 M documents contain benchmark text (0.044 %)."
+    },
+    "november": {
+     "state": "done",
+     "note": "11.51 M documents contain benchmark text (0.28 %)."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "After the collection."
+    }
+   }
+  },
+  {
+   "name": "Propella labels",
+   "what": "The Propella-1-4B classifier: 18 labels for each document, for example content quality, safety and personal data.",
+   "cells": {
+    "october": {
+     "state": "running",
+     "note": "9.54 B of the 9.65 B kept documents have a label (98.8 %): 8.52 B from our runs and 1.02 B from the publishers. Most of the other documents are HPLT 3.0 documents that are also in HPLT 4.0 with a label. 2.81 M HPLT 3.0 documents without such a copy are staged for a Propella run."
+    },
+    "november": {
+     "state": "running",
+     "note": "On 25 November, 482.6 M of 3,345 M unique documents had a label (14 %). More rounds ran until 2 December, and more rounds are in the queue. For the translations, Propella reads one language form of each page and the other forms take its labels; a sample of 1 % measures the agreement."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "Four collections have Propella labels of the publisher (the same model); the label step will read them. The Swedish collection has none: a GPU run only for the subsets that are kept."
+    }
+   }
+  },
+  {
+   "name": "GLiNER for flagged documents",
+   "what": "Spans of person names, street addresses, e-mail addresses and telephone numbers in the documents that Propella or the regex rules flag.",
+   "cells": {
+    "october": {
+     "state": "running",
+     "note": "338 M documents are read. One more round is submitted: about 74 M target-language documents that only the publisher labels flag."
+    },
+    "november": {
+     "state": "waiting",
+     "note": "After Propella."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "After the labels."
+    }
+   }
+  },
+  {
+   "name": "JQL quality score",
+   "what": "Quality score for target-language text. It defines the quality bands.",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "The score covers 90 to 100 % of the unique target-language tokens."
+    },
+    "november": {
+     "state": "running",
+     "note": "The first round is complete (2 December). The second round is in the queue."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "After the collection."
+    }
+   }
+  },
+  {
+   "name": "Term scan",
+   "what": "A scan of all text with an approved term list, for the protection of minors. It checks what the safety labels can miss.",
+   "cells": {
+    "october": {
+     "state": "running",
+     "note": "The lead of work package 2 approved the term list on 2 December. A test on 22.1 M documents passed. The full scan is in the queue."
+    },
+    "november": {
+     "state": "running",
+     "note": "The same scan reads these sources."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "After the scan of the other sources."
+    }
+   }
+  },
+  {
+   "name": "Label tables",
+   "what": "One table for each part of a source. It joins all labels and gives each document its licence class.",
+   "cells": {
+    "october": {
+     "state": "done",
+     "note": "123,840 parts, 0 errors."
+    },
+    "november": {
+     "state": "waiting",
+     "note": "The labels come first."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "The labels come first. The licence class comes from the licence of each subset."
+    }
+   }
+  },
+  {
+   "name": "Build of training streams",
+   "what": "Applies the rules of the filtering pipeline. Writes one shuffled stream for each source, language, kind and quality band.",
+   "cells": {
+    "october": {
+     "state": "running",
+     "note": "Provisional build with the documents that have no personal-data flag: 89 streams, 8.96 B documents, 5.83 T tokens. The first step is complete. The second step was submitted again on 2 December."
+    },
+    "november": {
+     "state": "waiting",
+     "note": "The label tables come first."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "The label tables come first."
+    }
+   }
+  },
+  {
+   "name": "Replacement of personal data",
+   "what": "Fake values replace the detected values in the flagged documents. These documents then go into separate streams.",
+   "cells": {
+    "october": {
+     "state": "waiting",
+     "note": "The tool is built and tested. No build has replaced a value yet. 550 M of the 9.65 B kept documents have a flag (5.7 %)."
+    },
+    "november": {
+     "state": "waiting",
+     "note": "After Propella and GLiNER."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "After the labels."
+    }
+   }
+  },
+  {
+   "name": "Audit",
+   "what": "Compares each output file with the documents that the rules select. A build is accepted only when no check fails.",
+   "cells": {
+    "october": {
+     "state": "waiting",
+     "note": "Starts after the build. The provisional build is not accepted yet."
+    },
+    "november": {
+     "state": "waiting",
+     "note": "After the build."
+    },
+    "dynaword": {
+     "state": "waiting",
+     "note": "After the build."
+    }
+   }
+  }
+ ],
+ "note": "Counts for the sources collected in October are over the documents kept after the removal of duplicates and the opt-out match, unless the cell says otherwise. Sources: data report of 25 November 2026 and processing notes of 2 December 2026."
+}
