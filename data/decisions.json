@@ -173,11 +173,11 @@
    "area": "build",
    "question": "How many parallel training processes must one build serve?",
    "options": [
-    "1,024 processes as a provisional capacity",
+    "1,024 files as the smallest count for each stream: a capacity for up to 1,024 processes",
     "another number that the training teams give"
    ],
-   "recommendation": "First correct the reader of the training code and the split of small streams; then set the file count. A count of 1,024 files is a provisional capacity, not the fix. The corrected build is a new build version; the accepted first build stays as it is.",
-   "effect": "Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects. With 1,024 files, one Faroese stream of 1,099 documents gets 344 empty files, and one Icelandic stream of 508 documents gets 508 files of which 192 are empty. And the reader drops a stream on a rank after a pass without a document, so the Faroese share of a run can fall without a visible error. The correction is in work: a reader that works at each file count, a split without empty files, and tests with 400, 512 and 1,024 processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
+   "recommendation": "Set the smallest file count of a stream to the largest count of parallel processes that a run will use; 1,024 is the proposal. A stream with fewer documents gets one file for each document. Before a run, the training systems need the corrected reader (tested on a CPU on 3 December, not installed on the training systems yet). The re-split is a new build version; the accepted first build stays as it is.",
+   "effect": "Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects: the re-split to 1,024 files left empty files in small streams, and the reader dropped a stream on a rank after a pass without a document, so the Faroese share of a run could fall without a visible error. Both are corrected in the code of work package 2 and tested on 3 December: the reader does not drop a stream in tests with 400, 512 and 1,024 processes, and the build writes no empty file. A smallest file count is still necessary: all processes start at the first row of a file, so with fewer files than processes they read the start of the same files. With 1,024, 78 of the 89 streams of the first build get more files: 134,408 files in place of 58,360. Open: the installation of the corrected reader on the training systems, a test run on GPUs, and the largest count of processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
   },
   {
    "id": "D3",

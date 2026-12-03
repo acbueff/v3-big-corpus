@@ -6,7 +6,7 @@ corpus. The page is for the project partners: it shows what is collected, what i
 are decided, what goes into the training corpus data_v8, and which decisions are open. The lead of work package 2
 asks the partners for feedback on the open decisions.
 
-**State of the page: 3 December 2026, 12:30 UTC.** The catalogue numbers (data sets, documents, text size, tokens)
+**State of the page: 3 December 2026, 13:35 UTC.** The catalogue numbers (data sets, documents, text size, tokens)
 are the state of 25 November 2026.
 
 ## How to read the page
