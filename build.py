@@ -35,8 +35,10 @@ GROUP_IN_TEXT = {'web': 'organic English web', 'synth': 'synthetic English web',
 LABEL_STATE = {
     'complete': ('done', 'Complete'),
     'rest_open': ('running', 'Small rest open'),
-    'propella_runs': ('running', 'Propella runs'),
+    'labels_in_progress': ('running', 'Labels in progress'),
 }
+# Status in data_v8 (data/selection.json): the colour class of the swatch. A text label is always next to the swatch.
+STATUS_CLASS = {'in': 'f-s1', 'in_after': 'f-s3', 'candidate': 'f-s2', 'held': 'f-other', 'out': 'st-out', 'wait': 'st-wait'}
 
 
 def esc(s):
@@ -119,6 +121,49 @@ def compute(D):
         'labels_kept_b': f"{L['kept_documents'] / 1e9:.2f}",
         'labels_labelled_pct': f"{100 * L['with_propella_label'] / L['kept_documents']:.1f} %",
     }
+
+    # First build of training streams (data/meta.json, first_build).
+    B = M['first_build']
+    values.update({
+        'build_accepted': B['accepted'], 'build_streams': B['streams'], 'build_files': f"{B['files']:,}",
+        'build_documents': f"{B['documents']:,}", 'build_documents_b': f"{B['documents'] / 1e9:.2f}",
+        'build_tokens_t': f"{B['tokens'] / 1e12:.2f}", 'build_ids_checked': f"{B['identifiers_checked']:,}",
+    })
+
+    # Dynaword collections (data/dynaword.json): totals of the measured overlap.
+    W = D['dynaword']['collections']
+    dw = {k: sum(c[k] for c in W) for k in ('measured_b', 'held_b', 'new_b', 'new_forum_b')}
+    dw['new_other_b'] = dw['new_b'] - dw['new_forum_b']
+    col = {c['key']: c for c in W}
+    values.update({
+        'dw_measured_b': f"{dw['measured_b']:.1f}", 'dw_held_b': f"{dw['held_b']:.1f}", 'dw_new_b': f"{dw['new_b']:.1f}",
+        'dw_forum_b': f"{dw['new_forum_b']:.1f}", 'dw_new_other_b': f"{dw['new_other_b']:.1f}",
+        'fao_new': dw_tok(col['faroese']['new_b']), 'isl_new': dw_tok(col['icelandic']['new_b']),
+        'isl_new_other': dw_tok(col['icelandic']['new_b'] - col['icelandic']['new_forum_b']),
+        'isl_forum': dw_tok(col['icelandic']['new_forum_b']), 'swe_forum': dw_tok(col['swedish']['new_forum_b']),
+        'swe_new': dw_tok(col['swedish']['new_b']), 'nld_new': dw_tok(col['dutch']['new_b']),
+        'nor_held_pct': f"{100 * col['norwegian']['held_b'] / col['norwegian']['measured_b']:.0f}",
+    })
+
+    # What goes into data_v8 (data/selection.json): the tokens of each row come from the data set table.
+    S = D['selection']
+    by_id = {d['id']: d for d in ds}
+
+    def sel_tokens(spec):
+        if 'datasets' in spec:
+            return sum(by_id[i]['tokens_unique_b'] for i in spec['datasets'])
+        if 'group' in spec:
+            return sum(counted(d).get(spec['group'], 0.0) for d in ds)
+        return {'new_other': dw['new_other_b'], 'new_forum': dw['new_forum_b'], 'held': dw['held_b']}[spec['dynaword']]
+
+    rows = [dict(r, tokens_b=sel_tokens(r['tokens'])) for r in S['rows']]
+    new_rows = [dict(r, tokens_b=sel_tokens(r['tokens'])) for r in S['new_rows']]
+    by_status = {k: sum(r['tokens_b'] for r in rows if r['status'] == k) for k in S['bar_statuses']}
+    code = next(g for g in C['groups'] if g['key'] == 'code')
+    tot['dynaword'] = dw
+    tot['selection'] = {'rows': rows, 'new_rows': new_rows, 'by_status': by_status, 'pool_b': sum(by_status.values())}
+    values.update({f'sel_{k}_t': f'{v / 1e3:.2f}' for k, v in by_status.items()})
+    values.update({'sel_pool_t': f"{tot['selection']['pool_b'] / 1e3:.2f}", 'code_ratio': f"{code['unique_b'] / code['need_goal_b']:.1f}"})
     return agg, tot, values
 
 
@@ -146,6 +191,39 @@ def check_totals(D, agg, tot):
         if abs(agg[g['key']]['unique_plan_b'] - g['unique_b']) > 0.05:
             print(f"group {g['key']}: unique tokens of the rows {agg[g['key']]['unique_plan_b']:.2f} B, group line {g['unique_b']:.2f} B  MISMATCH")
             bad.append('group ' + g['key'])
+    bad += check_selection(D, tot)
+    return bad
+
+
+def check_selection(D, tot):
+    """The rows of data/selection.json must cover each data set of the pool exactly one time, and the Dynaword numbers must add up."""
+    S, ds, bad = D['selection'], D['catalogue']['datasets'], []
+    ids = [i for r in S['rows'] for i in r['tokens'].get('datasets', [])]
+    groups = [r['tokens']['group'] for r in S['rows'] if 'group' in r['tokens']]
+    for d in ds:
+        covered = ids.count(d['id']) * d['tokens_unique_b'] + sum(counted(d).get(g, 0.0) for g in groups)
+        if abs(covered - d['tokens_unique_b']) > 0.001:
+            print(f"selection: data set {d['id']} is covered with {covered:.3f} B of {d['tokens_unique_b']:.3f} B  MISMATCH")
+            bad.append('selection ' + d['id'])
+    unknown = sorted(set(ids) - {d['id'] for d in ds})
+    if unknown:
+        print('selection: unknown data set ids', unknown)
+        bad.append('selection ids')
+    pool = tot['selection']['pool_b']
+    ok = abs(pool - tot['unique_all_b']) < 0.05
+    print(f"{'selection rows, pool (B)':40s} {pool:12.0f} {tot['unique_all_b']:12.0f}  {'ok' if ok else 'MISMATCH'}")
+    if not ok:
+        bad.append('selection pool')
+    cards = {c['id'] for c in D['decisions']['cards']}
+    rules = {r['key'] for r in D['pipeline']['rules']}
+    for r in S['rows'] + S['new_rows'] + S['cross']:
+        if r['status'] not in S['statuses'] or set(r.get('decisions', [])) - cards or (r.get('rule') and r['rule'] not in rules):
+            print('selection: unknown status, decision or rule in the row', r['name'])
+            bad.append('selection row')
+    for c in D['dynaword']['collections']:
+        if abs(c['held_b'] + c['new_b'] - c['measured_b']) > 0.0015 or c['new_forum_b'] > c['new_b']:
+            print(f"dynaword: {c['language']}: held + new is not the measured number  MISMATCH")
+            bad.append('dynaword ' + c['key'])
     return bad
 
 
@@ -176,7 +254,7 @@ def render_terms(D):
 
 def render_tiles(D, tot, values):
     M = D['meta']
-    B = M['provisional_build']
+    B = M['first_build']
     tiles = [
         (str(tot['datasets']), '', 'data sets in the pool', f"{tot['datasets_october']} collected in October, {tot['datasets_november']} in November"),
         (values['documents_b'], 'B', 'documents', 'as collected'),
@@ -184,15 +262,15 @@ def render_tiles(D, tot, values):
         (values['tokens_collected_t'], 'T', 'tokens as collected', 'before the removal of duplicates'),
         (values['unique_plan_groups_t'], 'T', 'unique tokens in the seven groups of the plan',
          f"goal: supply for {values['goal_t']} T; {values['unique_without_dclm_t']} T without the DCLM web text"),
-        (f"{B['tokens_t']:.2f}", 'T', 'tokens in the first provisional build',
-         f"{B['streams']} streams, {B['documents_b']:.2f} B documents; in progress, not accepted yet"),
+        (values['build_tokens_t'], 'T', 'tokens in the first build of training streams',
+         f"{B['streams']} streams, {values['build_documents_b']} B documents; accepted on {B['accepted']}"),
     ]
     out = ['  <ul class="tiles">']
     for v, u, label, detail in tiles:
         unit = f'<span class="u">{esc(u)}</span>' if u else ''
         out.append(f'    <li class="tile"><div class="v">{esc(v)}{unit}</div><div class="l">{esc(label)}</div><div class="d">{esc(detail)}</div></li>')
     out.append('  </ul>')
-    out.append(f'  <p class="note">{esc(B["note"])}</p>')
+    out.append(f'  <p class="note">{esc(B["note"].format_map(values))}</p>')
     return '\n'.join(out)
 
 
@@ -297,7 +375,8 @@ def render_datasets_notes(D, values):
     return '\n'.join(out)
 
 
-def dw_tokens(x):
+def dw_card(x):
+    """Token count of a data set card (Llama 3 tokens), with the digits of the card."""
     return f'{x * 1000:.2f} M' if x < 1 else f'{x:.2f} B'
 
 
@@ -305,51 +384,139 @@ def dw_docs(x):
     return f'{round(x * 1e6):,}' if x < 1 else f'{x:.2f} M'
 
 
-def render_dynaword(D):
+def dw_tok(b):
+    """Measured tokens (project tokenizer): below 0.1 B in M, else in B with three decimals. Same rule as dwTok() in app.js."""
+    return f'{b * 1000:.0f} M' if b < 0.1 else f'{b:.3f} B'
+
+
+def chart_figure(fid, title, sub, controls=''):
+    """The skeleton of a chart card. app.js fills the legend, the plot, the note and the table."""
+    return '\n'.join([
+        f'  <figure class="chart" id="{fid}">',
+        f'    <figcaption><h3>{esc(title)}</h3><p>{esc(sub)}</p></figcaption>',
+        controls,
+        '    <ul class="legend"></ul>',
+        '    <div class="plot"></div>',
+        '    <div class="chart-foot">',
+        '      <p class="note chart-note"></p>',
+        f'      <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-{fid}">Show the numbers as a table</button>',
+        '    </div>',
+        f'    <div class="alt" id="alt-{fid}" hidden></div>',
+        '  </figure>'])
+
+
+def render_dynaword(D, tot, values):
     W = D['dynaword']
+    dw = tot['dynaword']
+    controls = '\n'.join([
+        '    <div class="ctl">',
+        '      <div class="ctl-item"><span class="ctl-label" id="l-dw-mode">Show</span>',
+        '        <div class="seg" data-ctl="mode" role="group" aria-labelledby="l-dw-mode">',
+        '          <button type="button" data-v="tokens" aria-pressed="true">Tokens</button>',
+        '          <button type="button" data-v="share" aria-pressed="false">Share of each collection</button>',
+        '        </div>',
+        '      </div>',
+        '    </div>'])
     out = [f'  <p class="lead">{esc(W["lead"])}</p>',
-           f'  <div class="callout"><p><strong>{esc(W["statement"])}</strong></p><p>{esc(W["state_text"])}</p></div>',
-           f'  <p class="tcap" id="dw-caption">Table 2. Dynaword collections, state of {esc(W["state"])}. Publisher: {esc(W["publisher"])}.</p>',
+           f'  <div class="callout"><p><strong>{esc(W["reading"].format_map(values))}</strong></p>'
+           f'<p>{esc(W["totals_text"].format_map(values))}</p></div>',
+           f'  <p class="lead">{esc(W["state_text"])} {esc(W["method"])}</p>',
+           chart_figure('chart-dynaword', 'Dynaword collections: text that the pool holds against new text',
+                        f'Tokens of the project tokenizer, measured on {W["state"]}. Forum posts and blogs are a separate part of the new text.', controls),
+           f'  <p class="tcap" id="dw-caption">Table 2. Dynaword collections: measured overlap with the text of the pool, state of {esc(W["state"])}. '
+           f'Publisher: {esc(W["publisher"])}.</p>',
            '  <div class="tablewrap" role="region" aria-labelledby="dw-caption" tabindex="0"><table class="plain dwt" aria-labelledby="dw-caption">',
-           '    <thead><tr><th scope="col">Collection</th><th scope="col">State</th><th scope="col" class="num">Tokens on the card</th>'
-           '<th scope="col" class="num">Documents</th><th scope="col" class="num">Download</th>'
-           '<th scope="col" class="num">Native text in the provisional build</th><th scope="col" class="num">Largest possible gain, before the overlap</th>'
-           '<th scope="col">Propella labels of the publisher</th></tr></thead>',
+           '    <thead><tr><th scope="col">Collection</th><th scope="col" class="num">Documents</th>'
+           '<th scope="col" class="num">Tokens measured (project tokenizer)</th><th scope="col" class="num">Held text</th>'
+           '<th scope="col" class="num">New text</th><th scope="col">Of the new text</th>'
+           '<th scope="col" class="num">Card of the publisher: tokens (Llama 3)</th><th scope="col">Propella labels of the publisher</th></tr></thead>',
            '    <tbody>']
     for c in W['collections']:
-        out.append(f'      <tr><th scope="row">{esc(c["language"])}</th>'
-                   f'<td>{chip("running", "Collection in the queue", True)}</td>'
-                   f'<td class="num">{dw_tokens(c["tokens_b"])}</td><td class="num">{dw_docs(c["documents_m"])}</td>'
-                   f'<td class="num">{c["download_gb"]:.2f} GB</td><td class="num">{esc(c["native_in_build"])}</td>'
-                   f'<td class="num">{esc(c["largest_gain"])}</td><td>{esc(c["publisher_labels"])}</td></tr>')
-    for o in W['others']:
-        st = 'done' if o['state'].startswith('In the pool') else 'not_needed'
-        out.append(f'      <tr><th scope="row">{esc(o["language"])}</th><td>{chip(st, o["state"], True)}</td>'
-                   f'<td class="num">{dw_tokens(o["tokens_b"])}</td><td class="num">{dw_docs(o["documents_m"])}</td>'
-                   f'<td colspan="4" class="why">{esc(o["reason"])}</td></tr>')
+        cov = f' ({esc(c["coverage"])})' if c['coverage'] else ''
+        out.append(f'      <tr><th scope="row">{esc(c["language"])}{cov}</th><td class="num">{dw_docs(c["documents_m"])}</td>'
+                   f'<td class="num">{dw_tok(c["measured_b"])}</td>'
+                   f'<td class="num">{dw_tok(c["held_b"])} ({100 * c["held_b"] / c["measured_b"]:.0f} %)</td>'
+                   f'<td class="num">{dw_tok(c["new_b"])}</td><td class="why">{esc(c["new_parts"])}</td>'
+                   f'<td class="num">{dw_card(c["card_tokens_b"])}</td><td>{esc(c["publisher_labels"])}</td></tr>')
+    out.append(f'      <tr class="sum"><th scope="row">All five collections</th><td></td><td class="num">{values["dw_measured_b"]} B</td>'
+               f'<td class="num">{values["dw_held_b"]} B ({100 * dw["held_b"] / dw["measured_b"]:.0f} %)</td><td class="num">{values["dw_new_b"]} B</td>'
+               f'<td class="why">Forum posts and blogs {values["dw_forum_b"]} B; new text without them {values["dw_new_other_b"]} B.</td><td></td><td></td></tr>')
     out.append('    </tbody></table></div>')
     out.append(f'  <p class="note">{esc(W["token_note"])}</p>')
-    out.append('  <ul class="dws">')
+    out.append('  <p class="note">Other Dynaword collections of the publisher: ' + ' '.join(
+        f'<b>{esc(o["language"])}</b> ({dw_card(o["card_tokens_b"])} Llama 3 tokens on the card): {esc(o["state"])}. {esc(o["reason"])}' for o in W['others']) + '</p>')
+    out.append('  <details class="fold">')
+    out.append('    <summary>Licences of the five collections, as stated</summary>')
+    out.append('    <div class="fold-body"><p class="tcap" id="dwl-caption">Licences by tokens, from the data set cards and data sheets of the publisher (Llama 3 tokens).</p>')
+    out.append('    <div class="tablewrap"><table class="plain" aria-labelledby="dwl-caption">')
+    out.append('      <thead><tr><th scope="col">Collection</th><th scope="col">Repository</th><th scope="col">Licences, as stated</th></tr></thead><tbody>')
     for c in W['collections']:
-        out.append('    <li class="dw">')
-        out.append(f'      <h3>{esc(c["language"])}</h3><code>{esc(c["repository"])}</code>')
-        out.append(f'      <span class="k">Content</span><p>{esc(c["content"])}</p>')
-        if c.get('forum_share_pct') is not None:
-            p = c['forum_share_pct']
-            out.append(f'      <div class="meter"><div class="mt"><span>{esc(c["forum_label"])}</span><span>{dw_tokens(c["forum_tokens_b"])} of {dw_tokens(c["tokens_b"])} tokens ({p} %)</span></div>'
-                       f'<div class="mb" role="img" aria-label="{esc(c["forum_label"])}: {p} % of the tokens"><span style="width:{p}%"></span></div></div>')
-        out.append(f'      <span class="k">Licences, as stated</span><p>{esc(c["licences"])}</p>')
-        out.append(f'      <span class="k">To know</span><p>{esc(c["note"])}</p>')
-        out.append('    </li>')
-    out.append('  </ul>')
-    out.append(f'  <p class="note">{esc(W["licence_note"])}</p>')
-    out.append('  <p class="note">Open points: ' + ' '.join(esc(x) for x in W['open']) + ' The cards are in the section <a href="#decisions">Decisions</a>.</p>')
+        out.append(f'      <tr><th scope="row">{esc(c["language"])}</th><td><code>{esc(c["repository"])}</code></td><td>{esc(c["licences"])}</td></tr>')
+    out.append('    </tbody></table></div>')
+    out.append(f'    <p class="note">{esc(W["licence_note"])}</p></div>')
+    out.append('  </details>')
+    out.append(f'  <p class="note">{esc(W["open_steps"])} Open decisions: ' + ' '.join(esc(x) for x in W['open'])
+               + ' The cards are in the section <a href="#decisions">Decisions</a>.</p>')
     return '\n'.join(out)
 
 
-def render_processing(D):
+def status_tag(S, key):
+    return f'<span class="st"><span class="sw {STATUS_CLASS[key]}" aria-hidden="true"></span>{esc(S["statuses"][key]["label"])}</span>'
+
+
+def render_selection(D, tot, values):
+    S, sel = D['selection'], tot['selection']
+    rule_no = {r['key']: (i, r['short']) for i, r in enumerate(D['pipeline']['rules'], 1)}
+
+    def links(r):
+        parts = [f'<a href="#decision-{esc(i)}">{esc(i)}</a>' for i in r.get('decisions', [])]
+        if r.get('rule'):
+            n, short = rule_no[r['rule']]
+            parts.append(f'<a href="#rule-{esc(r["rule"])}">Rule {n}: {esc(short.lower())}</a>')
+        return ', '.join(parts) if parts else '–'
+
+    out = [paras([t.format_map(values) for t in S['lead']], 'lead'), '  <ul class="keylist col">']
+    for k, v in S['statuses'].items():
+        out.append(f'    <li>{status_tag(S, k)} {esc(v["meaning"])}</li>')
+    out.append('  </ul>')
+    out.append(chart_figure('chart-selection', 'The pool by proposed status in data_v8',
+                            f'Unique tokens of the {tot["datasets"]} data sets of the pool, before the rules that remove documents.'))
+    out.append(f'  <div class="callout"><p><strong>{esc(S["reading"].format_map(values))}</strong></p><p>{esc(S["caveat"])}</p></div>')
+    out.append(f'  <p class="tcap" id="sel-caption">Table 4. Parts of the pool and their proposed status in data_v8, state of {esc(S["state"])}. Unique tokens in B (billion).</p>')
+    # The ARIA roles keep the table structure for screen readers when the rows are stacked on a narrow screen.
+    def row4(r):
+        return (f'      <tr role="row"><th scope="row" role="rowheader">{esc(r["name"])}</th><td role="cell">{status_tag(S, r["status"])}</td>'
+                f'<td role="cell" class="num" data-label="Unique tokens (B)">{fmt(r["tokens_b"])}</td>'
+                f'<td role="cell">{esc(r["note"].format_map(values))}</td><td role="cell" data-label="Decision or rule">{links(r)}</td></tr>')
+
+    out.append('  <div class="tablewrap" role="region" aria-labelledby="sel-caption" tabindex="0"><table class="plain sel" role="table" aria-labelledby="sel-caption">')
+    out.append('    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Part of the pool</th>'
+               '<th scope="col" role="columnheader">Proposed status in data_v8</th><th scope="col" role="columnheader" class="num">Unique tokens (B)</th>'
+               '<th scope="col" role="columnheader">What is settled, what is open</th><th scope="col" role="columnheader">Decision or rule</th></tr></thead>')
+    out.append('    <tbody role="rowgroup">')
+    out += [row4(r) for r in sel['rows']]
+    out.append(f'      <tr role="row" class="sum"><th scope="row" role="rowheader">The pool: {tot["datasets"]} data sets</th><td role="cell"></td>'
+               f'<td role="cell" class="num" data-label="Unique tokens (B)">{fmt(sel["pool_b"])}</td><td role="cell"></td><td role="cell"></td></tr>')
+    out.append(f'      <tr role="row" class="sep"><th scope="row" role="rowheader" colspan="5">{esc(S["new_rows_note"])}</th></tr>')
+    out += [row4(r) for r in sel['new_rows']]
+    out.append('    </tbody></table></div>')
+    out.append(f'  <p class="tcap" id="cross-caption">Table 5. Rules that apply to the documents of all sources, state of {esc(S["state"])}.</p>')
+    out.append('  <div class="tablewrap" role="region" aria-labelledby="cross-caption" tabindex="0"><table class="plain sel" role="table" aria-labelledby="cross-caption">')
+    out.append('    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Documents</th><th scope="col" role="columnheader">Status in data_v8</th>'
+               '<th scope="col" role="columnheader">Details</th><th scope="col" role="columnheader">Rule</th></tr></thead>')
+    out.append('    <tbody role="rowgroup">')
+    for r in S['cross']:
+        out.append(f'      <tr role="row"><th scope="row" role="rowheader">{esc(r["name"])}</th><td role="cell">{status_tag(S, r["status"])}</td>'
+                   f'<td role="cell">{esc(r["text"].format_map(values))}</td><td role="cell" data-label="Rule">{links(r)}</td></tr>')
+    out.append('    </tbody></table></div>')
+    out.append('  <p class="lead" style="margin-top:14px">The open decisions are in the next section. Each card has a link for feedback.</p>')
+    return '\n'.join(out)
+
+
+def render_processing(D, values):
     P = D['processing']
     out = ['  <p class="lead">Each row is one step. Each column is one batch of sources. Each cell gives the state as a word, and a short note.</p>',
+           f'  <div class="callout"><p>{esc(P["gpu_note"])}</p></div>',
            '  <ul class="keylist">']
     for k, v in P['states'].items():
         out.append(f'    <li>{chip(k, v["label"])} {esc(v["meaning"])}</li>')
@@ -365,7 +532,7 @@ def render_processing(D):
         for b in P['batches']:
             c = s['cells'][b['key']]
             cells += (f'<td role="cell" data-batch="{esc(b["name"])}">{chip(c["state"], P["states"][c["state"]]["label"])}'
-                      f'<span class="cell-note">{esc(c["note"])}</span></td>')
+                      f'<span class="cell-note">{esc(c["note"].format_map(values))}</span></td>')
         out.append(f'      <tr role="row"><th scope="row" role="rowheader">{i}. {esc(s["name"])}<span class="what">{esc(s["what"])}</span></th>{cells}</tr>')
     out.append('    </tbody></table></div>')
     out.append(f'  <p class="note">{esc(P["note"])}</p>')
@@ -402,7 +569,7 @@ def render_pipeline(D):
     return '\n'.join(out)
 
 
-def render_decisions(D):
+def render_decisions(D, values):
     X, M = D['decisions'], D['meta']
     F = M['feedback']
     aname = {a['key']: a['name'] for a in X['areas']}
@@ -430,8 +597,8 @@ def render_decisions(D):
         out.append(f'      <div class="ch"><span class="cid">{esc(c["id"])}</span><h3>{esc(c["question"])}</h3></div>')
         out.append('      <dl>')
         out.append('        <dt>Options</dt><dd><ul>' + ''.join(f'<li>{esc(o)}</li>' for o in c['options']) + '</ul></dd>')
-        out.append(f'        <dt>Recommendation at this time</dt><dd>{esc(c["recommendation"])}</dd>')
-        out.append(f'        <dt>What it changes</dt><dd>{esc(c["effect"])}</dd>')
+        out.append(f'        <dt>Recommendation at this time</dt><dd>{esc(c["recommendation"].format_map(values))}</dd>')
+        out.append(f'        <dt>What it changes</dt><dd>{esc(c["effect"].format_map(values))}</dd>')
         out.append('      </dl>')
         out.append(f'      <p class="fb"><a href="{esc(url)}">Give feedback on {esc(c["id"])}</a> <span class="small">({esc(aname[c["area"]])})</span></p>')
         out.append('    </li>')
@@ -450,16 +617,21 @@ def render_footer(D):
     return '\n'.join(out)
 
 
-def page_data(D, agg):
+def page_data(D, agg, tot):
     C, M = D['catalogue'], D['meta']
     groups = [{'key': g['key'], 'name': g['name'], 'plan_share_pct': g['plan_share_pct'], 'need_first_b': g['need_first_phase_b'],
                'need_goal_b': g['need_goal_b'], 'unique_b': g['unique_b'], 'collected_b': round(agg[g['key']]['collected_b'], 3),
                'largest': g['largest']} for g in C['groups']]
     datasets = [{'name': d['name'], 'group': d['group'], 'unique_b': d['tokens_unique_b'], 'collected_b': d['tokens_collected_b'],
                  'docs_m': round(d['documents'] / 1e6, 6), 'text_gb': d['text_gb']} for d in C['datasets']]
+    S = D['selection']
+    dynaword = [{'name': c['language'] + (f" ({c['coverage']})" if c['coverage'] else ''), 'measured_b': c['measured_b'], 'held_b': c['held_b'],
+                 'new_b': c['new_b'], 'new_forum_b': c['new_forum_b']} for c in D['dynaword']['collections']]
+    selection = [{'key': k, 'label': S['statuses'][k]['label'], 'cls': STATUS_CLASS[k], 'tokens_b': round(tot['selection']['by_status'][k], 3)}
+                 for k in S['bar_statuses']]
     return {'goal_t': M['goal_t'], 'first_phase_t': M['first_phase_t'], 'groups': groups, 'datasets': datasets,
             'languages': C['languages'], 'language_kinds': C['language_kinds'], 'models': C['models'],
-            'labels_october': C['labels_october'], 'quality_order': C['quality_order']}
+            'labels_october': C['labels_october'], 'quality_order': C['quality_order'], 'dynaword': dynaword, 'selection': selection}
 
 
 # --------------------------------------------------------------------------------------------- build
@@ -482,11 +654,11 @@ def build():
         'GROUP_BUTTONS': render_group_buttons(D),
         'LANGUAGE_NOTE': paras([t.format_map(values) for t in T['language_note']], 'note'),
         'LABELS_SUB': esc(T['labels_sub'].format_map(values)),
-        'DYNAWORD': render_dynaword(D), 'PROCESSING': render_processing(D), 'PIPELINE': render_pipeline(D),
-        'DECISIONS': render_decisions(D), 'FOOTER': render_footer(D),
+        'DYNAWORD': render_dynaword(D, tot, values), 'PROCESSING': render_processing(D, values), 'PIPELINE': render_pipeline(D),
+        'SELECTION': render_selection(D, tot, values), 'DECISIONS': render_decisions(D, values), 'FOOTER': render_footer(D),
         'CSS': (SRC / 'style.css').read_text(encoding='utf-8').rstrip('\n'),
         'JS': (SRC / 'app.js').read_text(encoding='utf-8').rstrip('\n'),
-        'DATA_JSON': json.dumps(page_data(D, agg), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
+        'DATA_JSON': json.dumps(page_data(D, agg, tot), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
     }
     template = (SRC / 'template.html').read_text(encoding='utf-8')
     missing = set(re.findall(r'\{\{([A-Z_]+)\}\}', template)) - set(parts)

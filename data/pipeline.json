@@ -1,8 +1,14 @@
 {
- "state": "2 December 2026",
- "lead": "The catalogue numbers on this page are before the filters. The build of the training streams applies the rules below, in this order. A rule is \"decided\" when the lead of work package 2 has decided it; the date is the date of the decision. The identifiers (A1 to A8, B1) are the numbers of the decision record.",
- "input": {"name": "Pool of candidate sources", "detail": "data_v7, with a label for each document"},
- "output": {"name": "Training streams", "detail": "data_v8: one stream for each source, language, kind and quality band"},
+ "state": "3 December 2026",
+ "lead": "The catalogue numbers on this page are before the filters. The build of the training streams applies the rules below, in this order. A rule is \"decided\" when the lead of work package 2 has decided it; the date is the date of the decision. The identifiers (A1 to A8, B1) are the numbers of the decision record. The first build, accepted on 2 December 2026, applied the decided rules to the documents without a personal-data flag of the sources collected in October.",
+ "input": {
+  "name": "Pool of candidate sources",
+  "detail": "data_v7, with a label for each document"
+ },
+ "output": {
+  "name": "Training streams",
+  "detail": "data_v8: one stream for each source, language, kind and quality band"
+ },
  "rules": [
   {
    "key": "duplicates",
@@ -17,7 +23,7 @@
     "When the same text is in two or more sources, the copy with the most open licence stays; of two such copies, the copy with labels stays. HPLT 4.0 has priority over HPLT 3.0. For code, the order is Common Pile Stack v2, then Stack-Edu, then The Stack v1."
    ],
    "numbers": "Exact copies: 707 M English documents in the October sources and 759 M documents in the November sources.",
-   "open": "The near-duplicate check for the target-language sources of November and the overlap measure for the Dynaword collections are not done."
+   "open": "The near-duplicate check for the target-language sources of November is not done. One older data set (\"Other Germanic and mixed text (data_v4)\") has no duplicate check yet. For the Dynaword collections, the overlap with held text is measured; the rule for it is a proposal (decision N2)."
   },
   {
    "key": "optout",
@@ -92,7 +98,7 @@
     "A term scan of all text and a judged sample check the result.",
     "The decision record has one narrow exception, for news and court reports."
    ],
-   "numbers": "",
+   "numbers": "The term scan is complete for all sources collected in October and November (15.04 B documents).",
    "open": "The removal rule for the hits of the term scan comes after the judged sample; the lead of work package 2 approves it."
   },
   {
@@ -121,7 +127,7 @@
     "The JQL score then puts the other target-language text into four bands for each language and kind of source: the top 10 %, the next 20 %, the next 30 % and the last 40 % of the tokens.",
     "Each band is one stream. For English web text, the quality tiers of Nemotron-CC are the bands; the DCLM text gets bands from the Propella quality level."
    ],
-   "numbers": "",
+   "numbers": "JQL scores exist for the target-language sources of October and November.",
    "open": "How many bands of each language go into the mix. The quality score for code."
   },
   {
@@ -139,10 +145,10 @@
   }
  ],
  "open_points": [
-  "The removal rule for the hits of the term scan.",
+  "The removal rule for the hits of the term scan (after the judged sample).",
   "The number of quality bands of each language in the mix, and the quality score for code.",
   "The near-duplicate check for the target-language sources of November.",
-  "The rule for Dynaword documents that are partly held text (proposal: 50 %), and the use of forum posts.",
+  "The 50 % rule for Dynaword documents that are partly held text, and the use of forum posts and blogs (decisions N1 and N2).",
   "The mix: decisions B2 to B9."
  ]
 }

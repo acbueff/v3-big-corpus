@@ -1,0 +1,187 @@
+{
+ "state": "3 December 2026",
+ "lead": [
+  "data_v8 is the training corpus: the pool after the rules, written as training streams. It will be the primary source for the selection of the V3-BIG pretraining corpus. This overview gives each part of the pool its proposed status in data_v8, so that it is clear what is settled and what waits for a decision.",
+  "The token numbers are unique tokens of the pool, state of {catalogue_date}, before the rules that remove documents. The build computes them from the data set table; a link goes to the decision card where a decision is open."
+ ],
+ "statuses": {
+  "in": {"label": "In", "meaning": "Settled: the text goes into data_v8. A decision on the mix can still set how much of it a run uses."},
+  "in_after": {"label": "In, after a step", "meaning": "The text goes in when one more processing step is complete."},
+  "candidate": {"label": "Candidate: decision open", "meaning": "The text is prepared as separate streams. An open decision sets if a run uses it, and how much."},
+  "held": {"label": "Held, not in the plan", "meaning": "The pool holds the text, but the training plan does not count it."},
+  "out": {"label": "Out by rule", "meaning": "A rule removes the documents."},
+  "wait": {"label": "Waits for labels or for a rule", "meaning": "The status follows when the labels or the rule exist."}
+ },
+ "bar_statuses": ["in", "in_after", "candidate", "held"],
+ "rows": [
+  {
+   "name": "English web, organic: Nemotron-CC (High-Quality, Medium-High-Quality, Medium-Quality)",
+   "status": "in",
+   "tokens": {"datasets": ["nemotron-cc-v2-high-quality", "nemotron-cc-v2-medium-high-quality", "nemotron-cc-v2-1-three-quality-tiers"]},
+   "note": "Decided on 3 November 2026: Nemotron-CC is the English web text. Which quality tiers a run uses is open.",
+   "decisions": ["B2"]
+  },
+  {
+   "name": "English web, organic: Dolma 3 DCLM web text",
+   "status": "candidate",
+   "tokens": {"datasets": ["dolma-3-dclm-web-text-deduplicated"]},
+   "note": "A candidate to cover the need at {goal_t} T. Our copy has no URLs.",
+   "decisions": ["B2"]
+  },
+  {
+   "name": "English web, synthetic: Diverse-QA",
+   "status": "in",
+   "tokens": {"datasets": ["nemotron-cc-v2-diverse-qa"]},
+   "note": "Question-answer pairs generated from web pages. The share of synthetic text in a run is open.",
+   "decisions": ["B3"]
+  },
+  {
+   "name": "English web, synthetic: High-Quality-Synthetic",
+   "status": "candidate",
+   "tokens": {"datasets": ["nemotron-cc-v2-high-quality-synthetic"]},
+   "note": "Web pages rephrased by a language model. The use and the share are open.",
+   "decisions": ["B3"]
+  },
+  {
+   "name": "English PDFs and academic text",
+   "status": "in",
+   "tokens": {"group": "pdf"},
+   "note": "All sources of the group.",
+   "decisions": []
+  },
+  {
+   "name": "Code",
+   "status": "candidate",
+   "tokens": {"group": "code"},
+   "note": "The supply is {code_ratio} times the need at {goal_t} T, so a selection is necessary. The choice of the sources and the quality score are open.",
+   "decisions": ["B5"]
+  },
+  {
+   "name": "Maths",
+   "status": "in",
+   "tokens": {"group": "maths"},
+   "note": "The group is short of text at {goal_t} T. Which sources a run uses is open.",
+   "decisions": ["B6"]
+  },
+  {
+   "name": "Formatted and instruction-style data",
+   "status": "in",
+   "tokens": {"group": "fmt"},
+   "note": "The amount in the first phase of a run is open.",
+   "decisions": ["B7"]
+  },
+  {
+   "name": "Target languages: native text (web, PDF, curated and partner text)",
+   "status": "in",
+   "tokens": {"datasets": ["hplt-4-0-cleaned-web-text", "finepdfs", "finepdfs-edu", "fineweb-2-data-v6-streams", "hplt-3-0-data-v6-streams", "partner-data-data-v6", "curated-dutch-and-swedish-text-data-v6", "faroese-collection-data-v6", "common-corpus-data-v4", "danish-dynaword", "spr-kbanken-norwegian-collection"]},
+   "note": "In four quality bands for each language (decided on 28 November 2026, B1). Which bands a run uses and the number of passes are open.",
+   "decisions": ["B8", "B9"]
+  },
+  {
+   "name": "Target languages: synthetic text (MultiSynt, synthetic Faroese)",
+   "status": "in",
+   "tokens": {"datasets": ["multisynt-synthetic-text-data-v4", "synthetic-faroese"]},
+   "note": "Licence class \"unclear\" until the terms are known. The final mix decides the use.",
+   "decisions": [],
+   "rule": "licence"
+  },
+  {
+   "name": "Target languages: German Commons and the Norwegian Colossal Corpus",
+   "status": "in_after",
+   "tokens": {"datasets": ["german-commons", "norwegian-colossal-corpus-open-part"]},
+   "note": "In, after the near-duplicate check against the older target-language text.",
+   "decisions": [],
+   "rule": "duplicates"
+  },
+  {
+   "name": "Target languages: translated text (HPLT-MT)",
+   "status": "candidate",
+   "tokens": {"datasets": ["hplt-mt-translations-of-nemotron-cc-six-language-forms", "hplt-mt-translations-of-nemotron-cc-icelandic"]},
+   "note": "The share for each language is open. The labels are in progress.",
+   "decisions": ["B4"]
+  },
+  {
+   "name": "Held, not in the plan: Translated-Diverse-QA; other Germanic and mixed text",
+   "status": "held",
+   "tokens": {"group": "other"},
+   "note": "Not counted in the supply of the plan. Translated-Diverse-QA stays out of the first experiments.",
+   "decisions": ["B3"]
+  }
+ ],
+ "new_rows": [
+  {
+   "name": "Dynaword: new text without forum posts and blogs (five collections)",
+   "status": "in_after",
+   "tokens": {"dynaword": "new_other"},
+   "note": "Proposed: in, after the labels, with the 50 % rule for held text.",
+   "decisions": ["N2"]
+  },
+  {
+   "name": "Dynaword: forum posts and blogs (Swedish and Icelandic)",
+   "status": "candidate",
+   "tokens": {"dynaword": "new_forum"},
+   "note": "Swedish {swe_forum}, Icelandic {isl_forum}.",
+   "decisions": ["N1"]
+  },
+  {
+   "name": "Dynaword: text that the pool already holds",
+   "status": "out",
+   "tokens": {"dynaword": "held"},
+   "note": "Out by the 50 % rule, which is a proposal.",
+   "decisions": ["N2"]
+  }
+ ],
+ "new_rows_note": "The Dynaword collections are new sources. Their tokens are not in the pool numbers and not in the bar.",
+ "cross": [
+  {
+   "name": "Documents with a personal-data flag",
+   "status": "in_after",
+   "text": "In, after the replacement of the detected values, in separate streams (decided on 28 November 2026). Sources of October: 550 M of the 9.65 B kept documents (5.7 %).",
+   "rule": "personal"
+  },
+  {
+   "name": "Kept documents without a Propella label",
+   "status": "wait",
+   "text": "They wait for their labels; then the rules apply. Sources of October: 7.40 M documents. Sources of November: labels exist for 49 % of the parts.",
+   "rule": "unsafe"
+  },
+  {
+   "name": "Duplicates",
+   "status": "out",
+   "text": "Decided. Exact copies: 707 M English documents of the October sources and 759 M documents of the November sources.",
+   "rule": "duplicates"
+  },
+  {
+   "name": "Documents of web publishers in the opt-out registry",
+   "status": "out",
+   "text": "Decided. 29.2 M documents of the October sources and 24.6 M of the November sources.",
+   "rule": "optout"
+  },
+  {
+   "name": "Documents with benchmark text",
+   "status": "out",
+   "text": "Decided. 4.83 M documents of the October sources and 11.51 M of the November sources.",
+   "rule": "benchmark"
+  },
+  {
+   "name": "Documents with an unsafe label",
+   "status": "out",
+   "text": "Decided.",
+   "rule": "unsafe"
+  },
+  {
+   "name": "Documents with the Propella quality level \"unacceptable\"",
+   "status": "out",
+   "text": "Decided.",
+   "rule": "quality"
+  },
+  {
+   "name": "Documents with a hit of the term scan",
+   "status": "wait",
+   "text": "The scan is complete. The removal rule follows after the judged sample of the hits.",
+   "rule": "unsafe"
+  }
+ ],
+ "reading": "Of the {sel_pool_t} T unique tokens of the pool, {sel_in_t} T are settled as \"In\", {sel_in_after_t} T go in after one more step, {sel_candidate_t} T are candidates that wait for a decision, and {sel_held_t} T are held but not in the plan.",
+ "caveat": "The rules of Table 5 remove documents from each row, so data_v8 has fewer tokens than these numbers. The Dynaword collections are not in these numbers; Table 4 lists them."
+}

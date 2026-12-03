@@ -350,7 +350,7 @@
    "tokens_unique_b": 362.339,
    "licence": "public domain or open licences",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Papers, books, patents, law, government text, Stack Exchange. Its code parts count as code.",
    "counted_in": {
     "pdf": 354.854,
@@ -370,7 +370,7 @@
    "tokens_unique_b": 59.024,
    "licence": "ODC-BY",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "peS2o papers and Wikipedia; FLAN and Stack Exchange count as formatted, maths as maths.",
    "counted_in": {
     "pdf": 42.917,
@@ -391,7 +391,7 @@
    "tokens_unique_b": 15.748,
    "licence": "arXiv licences; permissive code licences",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "50 % of the arXiv part are copies of arXiv-Wikipedia.",
    "counted_in": {
     "pdf": 14.18,
@@ -428,7 +428,7 @@
    "tokens_unique_b": 2039.318,
    "licence": "permissive licences per file",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },
@@ -445,7 +445,7 @@
    "tokens_unique_b": 495.029,
    "licence": "permissive licences per file; terms of use",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "43 % of its tokens are copies of Stack v2 or Stack-Edu.",
    "counted_in": null
   },
@@ -462,7 +462,7 @@
    "tokens_unique_b": 397.346,
    "licence": "NVIDIA data agreement",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Common Crawl pages with code; no URLs.",
    "counted_in": null
   },
@@ -479,7 +479,7 @@
    "tokens_unique_b": 169.786,
    "licence": "NVIDIA data agreement",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },
@@ -496,7 +496,7 @@
    "tokens_unique_b": 261.946,
    "licence": "NVIDIA data agreement",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Holds all of code v1; 40 % of its tokens are copies.",
    "counted_in": null
   },
@@ -513,7 +513,7 @@
    "tokens_unique_b": 49.204,
    "licence": "MIT",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },
@@ -547,7 +547,7 @@
    "tokens_unique_b": 201.648,
    "licence": "NVIDIA data agreement",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Quality 3 and 4+, and MIND rewrites (synthetic).",
    "counted_in": null
   },
@@ -564,7 +564,7 @@
    "tokens_unique_b": 152.426,
    "licence": "ODC-BY",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Web, web-pro, QA; the code blocks count as code. 49 % of the web part are copies.",
    "counted_in": {
     "maths": 119.432,
@@ -584,7 +584,7 @@
    "tokens_unique_b": 14.378,
    "licence": "ODC-BY",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "30 % are copies of FineMath.",
    "counted_in": null
   },
@@ -601,7 +601,7 @@
    "tokens_unique_b": 298.504,
    "licence": "NVIDIA data agreement",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Instruction-style code, general and maths data.",
    "counted_in": null
   },
@@ -652,7 +652,7 @@
    "tokens_unique_b": 0.699,
    "licence": "ODC-BY; licences per subset",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },
@@ -856,7 +856,7 @@
    "tokens_unique_b": 112.143,
    "licence": "open licences per document",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },
@@ -873,7 +873,7 @@
    "tokens_unique_b": 8.727,
    "licence": "CC licences per document type",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },
@@ -924,7 +924,7 @@
    "tokens_unique_b": 806.574,
    "licence": "CC0; translation models CC BY 4.0",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "Admitted on 24 November 2026; share in the mix open.",
    "counted_in": null
   },
@@ -941,7 +941,7 @@
    "tokens_unique_b": 124.197,
    "licence": "CC0; translation model CC BY 4.0",
    "batch": "November",
-   "labels": "propella_runs",
+   "labels": "labels_in_progress",
    "note": "",
    "counted_in": null
   },

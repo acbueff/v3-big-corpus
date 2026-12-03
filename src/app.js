@@ -172,7 +172,7 @@
       var x = Math.round(X(t)) + 0.5;
       if (!top || i === 0) s('line', { x1: x, x2: x, y1: 4, y2: plotBottom, class: i === 0 ? 'base' : 'grid' }, gAxis);
       else bands.forEach(function (b) { s('line', { x1: x, x2: x, y1: b[0], y2: b[1], class: 'grid' }, gAxis); });
-      var lab = s('text', { x: x, y: plotBottom + 14, class: 't-tick', 'text-anchor': i === 0 ? 'start' : (X(t) > W - 24 ? 'end' : 'middle'), text: spec.tickFmt ? spec.tickFmt(t) : fmt(t) }, gAxis);
+      var lab = s('text', { x: x, y: plotBottom + 14, class: 't-tick', 'text-anchor': i === 0 ? 'start' : (X(t) > W - 24 ? 'end' : 'middle'), text: spec.tickFmt ? spec.tickFmt(t) : (t === Math.round(t) ? group3(String(t)) : fmt(t)) }, gAxis);
       if (i === 0) lab.setAttribute('x', left);
     });
     if (spec.axisTitle) s('text', { x: left, y: plotBottom + 31, class: 't-axis', text: spec.axisTitle }, gAxis);
@@ -244,6 +244,42 @@
     svg.removeChild(meas);
   }
 
+  /* ---------- tall segmented bar: one whole, split into parts ----------
+     spec: { label, parts: [{ name, v, cls, inside, tip: [{cls,label,value}], aria }] } */
+  function drawSeg(host, spec) {
+    host.textContent = '';
+    var W = Math.max(200, Math.floor(host.clientWidth)), BAR = 28, PAD = 8, H = BAR + 2 * PAD;
+    var svg = s('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'list', 'aria-label': spec.label }, host);
+    var meas = s('text', { x: -9999, y: -9999, class: 't-in', 'aria-hidden': 'true' }, svg);
+    var parts = spec.parts.filter(function (p) { return p.v > 0; });
+    var total = sum(parts, function (p) { return p.v; });
+    var gaps = 2 * (parts.length - 1), x = 0, els = [];
+    parts.forEach(function (p, i) {
+      var w = Math.max(2, (p.v / total) * (W - gaps));
+      if (i === parts.length - 1) w = Math.max(2, W - x);
+      var g = s('g', { class: 'row', role: 'listitem', tabindex: i === 0 ? 0 : -1, 'aria-label': p.aria }, svg);
+      s('rect', { class: 'hit', x: x - 1, y: 0, width: w + 2, height: H, rx: 6 }, g);
+      s('rect', { class: p.cls, x: x, y: PAD, width: w, height: BAR, rx: Math.min(4, w / 2) }, g);
+      meas.textContent = p.inside || '';
+      if (p.inside && meas.getComputedTextLength() + 14 <= w) s('text', { x: x + 7, y: PAD + BAR / 2 + 4, class: 't-in in-light', text: p.inside }, g);
+      g.addEventListener('pointermove', function (e) { showTip(p.name, p.tip, e.clientX, e.clientY); });
+      g.addEventListener('pointerleave', hideTip);
+      g.addEventListener('focus', function () { var b = g.getBoundingClientRect(); showTip(p.name, p.tip, b.left + Math.min(b.width / 2, 120), b.top + b.height - 6); });
+      g.addEventListener('blur', hideTip);
+      g.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? els.length - 1 : null;
+        if (j === null || j < 0 || j >= els.length) return;
+        e.preventDefault();
+        els[i].setAttribute('tabindex', -1);
+        els[j].setAttribute('tabindex', 0);
+        els[j].focus();
+      });
+      els.push(g);
+      x += w + 2;
+    });
+    svg.removeChild(meas);
+  }
+
   function setLegend(el, items) {
     el.textContent = '';
     items.forEach(function (it) {
@@ -281,7 +317,7 @@
     var alt = fig.querySelector('.alt'), tbtn = fig.querySelector('.alt-btn');
     function render() {
       var spec = build(state);
-      drawBars(plot, spec);
+      if (spec.parts) drawSeg(plot, spec); else drawBars(plot, spec);
       setLegend(legend, spec.legend || []);
       if (note) note.textContent = spec.note || '';
       setTable(alt, spec.table);
@@ -532,6 +568,75 @@
         caption: 'Propella content quality: share of the labelled tokens at each level, sources collected in October.',
         cols: ['Group'].concat(Q.map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1); })),
         rows: G.map(function (g) { return [g.name].concat(Q.map(function (k) { return pct(g.quality_pct_of_tokens[k]); })); })
+      }
+    };
+  });
+
+  /* ---------- chart 6: Dynaword collections, held text against new text ---------- */
+  /* Measured tokens: below 0.1 B in M, else in B with three decimals. Same rule as dw_tok() in build.py. */
+  function dwTok(b) { return b < 0.1 ? Math.round(b * 1000) + ' M' : b.toFixed(3) + ' B'; }
+  chart('chart-dynaword', { mode: 'tokens' }, function (st) {
+    var share = st.mode === 'share';
+    var K = [{ k: 'held', cls: 'f-other', label: 'Held text: the pool already has it' }, { k: 'other', cls: 'f-s1', label: 'New text' }, { k: 'forum', cls: 'f-s2', label: 'New text: forum posts and blogs' }];
+    var rows = D.dynaword.map(function (c) {
+      var v = { held: c.held_b, other: c.new_b - c.new_forum_b, forum: c.new_forum_b };
+      var newPct = 100 * c.new_b / c.measured_b;
+      return {
+        name: c.name, total: share ? 100 : c.measured_b,
+        segs: K.map(function (k) {
+          var p = 100 * v[k.k] / c.measured_b;
+          return { v: share ? p : v[k.k], cls: k.cls, inside: share && p >= 4 ? Math.round(p) + ' %' : null, inCls: 'in-light' };
+        }),
+        valueText: share ? Math.round(newPct) + ' % new' : dwTok(c.new_b) + ' new',
+        tip: [
+          { cls: 'f-other', value: dwTok(c.held_b) + ' (' + Math.round(100 - newPct) + ' %)', label: 'held text' },
+          { cls: 'f-s1', value: dwTok(v.other), label: 'new text without forum posts and blogs' },
+          { cls: 'f-s2', value: dwTok(v.forum), label: 'new text: forum posts and blogs' },
+          { cls: '', value: dwTok(c.measured_b), label: 'tokens measured' }
+        ],
+        aria: c.name + ': ' + dwTok(c.measured_b) + ' tokens measured. Held text ' + dwTok(c.held_b) + ' (' + Math.round(100 - newPct) + ' %). New text ' + dwTok(c.new_b) + ', of which forum posts and blogs ' + dwTok(v.forum) + '.'
+      };
+    });
+    function tot(f) { return sum(D.dynaword, f); }
+    var T = { m: tot(function (c) { return c.measured_b; }), h: tot(function (c) { return c.held_b; }), n: tot(function (c) { return c.new_b; }), f: tot(function (c) { return c.new_forum_b; }) };
+    return {
+      label: 'Dynaword collections: held text and new text' + (share ? ', as shares of each collection' : ', in tokens'),
+      rows: rows, max: share ? 100 : niceMax(Math.max.apply(null, rows.map(function (r) { return r.total; }))),
+      axisTitle: share ? 'Share of the measured tokens, %' : 'Tokens of the project tokenizer, B (billion)',
+      tickFmt: share ? function (t) { return t + ' %'; } : null,
+      legend: K.map(function (k) { return { cls: k.cls, label: k.label }; }),
+      note: share ? 'The number at each row is the share of new text in the collection.' : 'The number at each row is the new text. The bars of Faroese, Icelandic and Norwegian are small at this scale: the view "Share of each collection" shows their split.',
+      table: {
+        caption: 'Dynaword collections: tokens of the project tokenizer, measured overlap with the text of the pool.',
+        cols: ['Collection', 'Tokens measured', 'Held text', 'Share held', 'New text', 'Of it: forum posts and blogs', 'New text without forum posts and blogs'],
+        rows: D.dynaword.map(function (c) {
+          return [c.name, dwTok(c.measured_b), dwTok(c.held_b), Math.round(100 * c.held_b / c.measured_b) + ' %', dwTok(c.new_b), c.new_forum_b ? dwTok(c.new_forum_b) : '0', dwTok(c.new_b - c.new_forum_b)];
+        }).concat([['All five collections', T.m.toFixed(1) + ' B', T.h.toFixed(1) + ' B', Math.round(100 * T.h / T.m) + ' %', T.n.toFixed(1) + ' B', T.f.toFixed(1) + ' B', (T.n - T.f).toFixed(1) + ' B']])
+      }
+    };
+  });
+
+  /* ---------- chart 7: the pool by proposed status in data_v8 (one segmented bar) ---------- */
+  chart('chart-selection', {}, function () {
+    var P = D.selection, total = sum(P, function (p) { return p.tokens_b; });
+    function t(v) { return fixed(v / 1000, 2) + ' T'; }
+    return {
+      label: 'Unique tokens of the pool by proposed status in data_v8',
+      parts: P.map(function (p) {
+        var sh = pct(100 * p.tokens_b / total);
+        return {
+          name: p.label, v: p.tokens_b, cls: p.cls, inside: t(p.tokens_b),
+          tip: [{ cls: p.cls, value: t(p.tokens_b) + ' · ' + sh, label: 'of the unique tokens of the pool' }],
+          aria: p.label + ': ' + t(p.tokens_b) + ' unique tokens, ' + sh + ' of the pool.'
+        };
+      }),
+      legend: P.map(function (p) { return { cls: p.cls, label: p.label }; }),
+      note: 'One bar for the ' + t(total) + ' unique tokens of the pool. A part that is too narrow for its number has the number in the table.',
+      table: {
+        caption: 'The pool by proposed status in data_v8: unique tokens, before the rules that remove documents.',
+        cols: ['Proposed status', 'Unique tokens (B)', 'Unique tokens (T)', 'Share of the pool'],
+        rows: P.map(function (p) { return [p.label, fmt(p.tokens_b), fixed(p.tokens_b / 1000, 2), pct(100 * p.tokens_b / total)]; })
+          .concat([['The pool', fmt(total), fixed(total / 1000, 2), '100 %']])
       }
     };
   });

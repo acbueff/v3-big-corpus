@@ -3,11 +3,11 @@
 This repository holds one web page, `index.html`. The page reports the data status of the pretraining corpus for
 V3-BIG, the next language model of the TrustLLM project. Work package 2 of TrustLLM collects and prepares this
 corpus. The page is for the project partners: it shows what is collected, what is processed, which filter rules
-are decided, and which decisions are open. The lead of work package 2 asks the partners for feedback on the open
-decisions.
+are decided, what goes into the training corpus data_v8, and which decisions are open. The lead of work package 2
+asks the partners for feedback on the open decisions.
 
-**State of the page: 2 December 2026.** The catalogue numbers (data sets, documents, text size, tokens) are the
-state of 25 November 2026.
+**State of the page: 3 December 2026, 08:30 UTC.** The catalogue numbers (data sets, documents, text size, tokens)
+are the state of 25 November 2026.
 
 ## How to read the page
 
@@ -23,11 +23,12 @@ Sections of the page:
 4. Table of the 45 data sets, in groups, with subtotals (sort, filter, fold)
 5. Charts: data sets ranked, target languages by kind of text, composition against the two earlier corpora,
    labels of the sources collected in October
-6. New candidate sources: the Dynaword collections
+6. New candidate sources: the Dynaword collections, with the measured overlap with the text of the pool (chart)
 7. Processing state: steps against batches of sources
 8. Filtering pipeline: the rules in order, each with its state
-9. Decisions where feedback is wanted
-10. Sources of the numbers
+9. What goes into data_v8: each part of the pool with its proposed status (bar and two tables)
+10. Decisions where feedback is wanted
+11. Sources of the numbers
 
 ## How to give feedback
 
@@ -46,9 +47,10 @@ such an issue. Do not put personal data or text from the corpus into an issue: t
 | `src/app.js` | The charts (inline SVG), the table functions and the theme buttons. Plain JavaScript. |
 | `data/meta.json` | Title, dates, summary text, terms, sources, notes, texts of the sections. |
 | `data/catalogue.json` | The 45 data sets, the seven groups of the plan, the target languages, the comparison with the two earlier corpora, and the label counts. |
-| `data/dynaword.json` | The Dynaword collections. |
+| `data/dynaword.json` | The Dynaword collections: the numbers of the data set cards and the measured overlap with the text of the pool. |
 | `data/processing.json` | The processing steps and their state for each batch of sources. |
 | `data/pipeline.json` | The filter rules in order, each with its state. |
+| `data/selection.json` | The section "What goes into data_v8": the rows, their status, and which data sets each row counts. |
 | `data/decisions.json` | The open decisions (question, options, recommendation, what it changes). |
 
 The files in `data/` are the one place of truth for the numbers and the texts of the page.
@@ -80,9 +82,15 @@ build, or when a total does not agree. The build always gives the same file for 
 
 Notes for changes:
 
-- Texts in `data/meta.json` can use placeholders such as `{datasets}` or `{unique_plan_groups_t}`. The build
-  fills them with the computed totals, so a number is not typed two times. The function `compute` in `build.py`
-  has the list of the placeholders.
+- Texts in the data files can use placeholders such as `{datasets}`, `{unique_plan_groups_t}` or `{dw_new_b}`.
+  The build fills them with the computed totals, so a number is not typed two times. The function `compute` in
+  `build.py` has the list of the placeholders.
+- The token numbers of the section "What goes into data_v8" are not typed. Each row of `data/selection.json`
+  names its data sets by `id` (`"datasets": [...]`), or one group of the plan (`"group": "code"`), or one part
+  of the Dynaword numbers (`"dynaword": "new_other"`, `"new_forum"` or `"held"`). The build adds the unique
+  tokens from `data/catalogue.json` and `data/dynaword.json`. It stops with an error when the rows do not cover
+  each data set of the pool exactly one time.
+- The status of a row in `data/selection.json` is one of `in`, `in_after`, `candidate`, `held`, `out`, `wait`.
 - A data set that feeds two groups has the key `counted_in` with its unique tokens for each group. The supply of
   a group is the sum of these parts.
 - The state of a cell in `data/processing.json` is one of `done`, `running`, `waiting`, `not_needed`.
@@ -104,16 +112,20 @@ them. Do not write that a step is complete when it runs or waits.
   (a PDF report for the partners). An internal script of the work package exported the numbers from the builder
   of that report; the numbers on the page are the numbers of the report. Checked totals: 45 data sets, 15.04 B
   documents, 58.5 TB of text, 14.75 T tokens as collected, 12.08 T unique tokens in the seven groups of the plan.
-- **Dynaword collections** (`data/dynaword.json`): the record of the work package of 2 December 2026 and the
+- **Dynaword collections** (`data/dynaword.json`): the record of the work package of 2 December 2026, the
   public data set cards of `danish-foundation-models/<language>-dynaword` on the Hugging Face Hub, read on
-  2 December 2026.
+  2 December 2026, and the overlap measured by the work package on 3 December 2026.
 - **Processing state, filter rules, decisions** (`data/processing.json`, `data/pipeline.json`,
   `data/decisions.json`): the decision record for the training corpus of 25 November 2026 with the decisions of
-  the lead of work package 2 of 28 November and 2 December 2026, the processing notes of 2 December 2026, and the
-  response to an independent review of 29 November 2026.
+  the lead of work package 2 of 28 November and 2 December 2026, the processing notes of 2 December 2026, the
+  response to an independent review of 29 November 2026, and the measurements of 3 December 2026 (audit of the
+  first build, term scan, count of the label inputs, state of the GPU labels).
+- **What goes into data_v8** (`data/selection.json`): the status of each row follows the decision record and the
+  open decisions; the token numbers are computed from the catalogue and from the Dynaword numbers.
 
 Units: M = million, B = billion, T = trillion. Token counts are counts of the project tokenizer (the tokenizer of
-the NOLMA-8B model) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens.
+the NOLMA-8B model) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens; the measured
+Dynaword numbers are tokens of the project tokenizer.
 
 Licences and terms are given as the publishers state them. The page makes no legal assessment.
 

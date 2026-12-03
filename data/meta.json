@@ -2,7 +2,7 @@
  "title": "V3-BIG pretraining corpus",
  "short_title": "V3-BIG corpus status",
  "eyebrow": "TrustLLM · Work package 2 · Data status for the project partners",
- "state_date": "2 December 2026",
+ "state_date": "3 December 2026",
  "catalogue_date": "25 November 2026",
  "repository_url": "https://github.com/acbueff/v3-big-corpus",
  "issues_url": "https://github.com/acbueff/v3-big-corpus/issues",
@@ -11,16 +11,19 @@
  "intro": [
   "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
   "The pool of candidate sources holds {datasets} data sets with {documents_b} B documents and {tokens_collected_t} T tokens as collected. After the removal of duplicates, {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan. This number is before the quality selection and before the safety filter.",
-  "For the sources collected in October, the labels are almost complete: one GLiNER round and one small Propella run are open. A first provisional build of training streams from these sources is in progress. For the sources collected in November, the label jobs run. Five Dynaword collections are new candidate sources since 2 December.",
-  "The lead of work package 2 asks the partners for feedback on the open decisions at the end of this page."
+  "Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026. The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected, except one part of the Dutch collection, and their overlap with the text of the pool is measured. A part of the GPU labels is open: these jobs are in the queue of the GPU system.",
+  "The last points are decisions: what stays in data_v8, the training corpus. data_v8 will be the primary source for the selection of the V3-BIG pretraining corpus. The section \"What goes into data_v8\" shows what is settled and what waits for a decision. The lead of work package 2 asks the partners for feedback on the open decisions."
  ],
- "date_note": "State of the page: {state_date}. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 08:30 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
- "provisional_build": {
-  "tokens_t": 5.83,
+ "first_build": {
+  "accepted": "2 December 2026",
   "streams": 89,
-  "documents_b": 8.96,
-  "note": "First provisional build of training streams: sources collected in October, only documents without a personal-data flag. In progress; not accepted yet."
+  "documents": 8958326979,
+  "tokens": 5831107169619,
+  "files": 58360,
+  "identifiers_checked": 139973250,
+  "note": "First build of training streams, accepted on {build_accepted}: the sources collected in October, the documents without a personal-data flag, and the rules decided on 28 November 2026. The audit found no difference: each of the {build_files} files holds exactly the documents that the rules select, and {build_ids_checked} document identifiers were checked for a second occurrence, with no hit. Not in this build yet: the documents with a personal-data flag (they come in a second build, after the replacement of personal data), the rule for the hits of the term scan, and the minimum file count for small streams (decision D2)."
  },
  "terms": [
   [
@@ -37,7 +40,7 @@
   ],
   [
    "data_v7 and data_v8",
-   "data_v7 is the pool of all candidate sources for V3-BIG. data_v8 is the training corpus: data_v7 after the compliance rules, written as training streams. data_v4 and data_v6 are earlier corpus versions of the project. A data set name with such a tag is the processed copy of that version."
+   "data_v7 is the pool of all candidate sources for V3-BIG. data_v8 is the training corpus: data_v7 after the compliance rules, written as training streams. data_v8 will be the primary source for the selection of the V3-BIG pretraining corpus. data_v4 and data_v6 are earlier corpus versions of the project. A data set name with such a tag is the processed copy of that version."
   ],
   [
    "V2-8B and NOLMA-8B",
@@ -62,6 +65,10 @@
   [
    "MinHash",
    "A method that finds near duplicates: documents with almost the same text."
+  ],
+  [
+   "Held text and new text",
+   "For a new source: \"held text\" is text that the pool already holds, also when the pool holds it cut into other pieces. \"New text\" is the rest."
   ],
   [
    "Opt-out registry",
@@ -95,10 +102,11 @@
  "sources": [
   "V3-BIG data report of TrustLLM work package 2, 25 November 2026 (PDF report for the partners): the catalogue of the 45 data sets, supply and need, target languages, labels, and the comparison with the two earlier corpora.",
   "Decision record for the training corpus of 25 November 2026, with the decisions of the lead of work package 2 of 28 November and 2 December 2026.",
+  "Measurements of work package 2 of 3 December 2026: the audit of the first build, the term scan, the count of the label inputs, the state of the GPU labels, and the overlap of the Dynaword collections with the text of the pool.",
   "Record of the Dynaword collections of 2 December 2026, and the public data set cards of danish-foundation-models on the Hugging Face Hub, read on 2 December 2026.",
   "Processing notes of 2 December 2026 and the response to an independent review of 29 November 2026."
  ],
- "tokenizer_note": "Token counts are counts of the project tokenizer (the tokenizer of NOLMA-8B) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens. Estimates are marked as estimates.",
+ "tokenizer_note": "Token counts are counts of the project tokenizer (the tokenizer of NOLMA-8B) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens; the page shows them in their own column. Estimates are marked as estimates.",
  "licence_note": "Licences and terms are given as the publishers state them. This page makes no legal assessment.",
  "feedback": {
   "lead": "Give feedback as a GitHub issue in the repository of this page.",
@@ -109,7 +117,7 @@
    "Do not put personal data or text from the corpus into an issue. The repository is public."
   ]
  },
- "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline and open decisions. State of 2 December 2026.",
+ "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the open decisions. State of 3 December 2026.",
  "dclm_dataset_id": "dolma-3-dclm-web-text-deduplicated",
  "texts": {
   "supply_lead": [
@@ -126,11 +134,12 @@
   ],
   "datasets_notes": [
    "{unique_plan_groups_b} B of the {unique_all_b} B unique tokens are in the seven groups of the plan.",
-   "Labels. \"Complete\": regex flags, opt-out match, duplicate checks, benchmark scan, Propella labels and GLiNER spans exist. \"Small rest open\": the same, but a last part is open: GLiNER has not read the documents that only the labels of the publisher flag (HPLT 4.0, FinePDFs, Danish Dynaword), or a small number of documents waits for a Propella label (HPLT 3.0). \"Propella runs\": regex flags, opt-out match, exact-duplicate check and benchmark scan exist; Propella runs; GLiNER and the near-duplicate check follow."
+   "Labels, state of {state_date}. \"Complete\": regex flags, opt-out match, duplicate checks, benchmark scan, term scan, Propella labels and GLiNER spans exist. \"Small rest open\": the same, but a last part is open: the last GLiNER round, for the documents that only the labels of the publisher flag (HPLT 4.0, FinePDFs, Danish Dynaword), is 71 % complete; or documents wait for a Propella label (HPLT 3.0). \"Labels in progress\": regex flags, opt-out match, exact-duplicate check, benchmark scan and term scan exist; Propella labels exist for 49 % of the parts of these sources, and the other Propella jobs are in the queue; GLiNER and the near-duplicate check follow.",
+   "In all sources collected in October together, 7.40 M kept documents wait for a Propella label (5.87 M in the target languages, 1.53 M in the other groups). The table does not show these documents row by row."
   ],
   "language_note": [
    "Inside the 26 % for the target languages, the plan gives Norwegian 5.4 % (540 B tokens at 10 T), Icelandic 3.0 % (300 B) and Faroese 0.33 % (33 B). Norwegian and Icelandic reach these numbers only with the translations. Faroese is short: five passes over its 0.53 B unique tokens give 2.7 B. See the decisions B4, B9 and C2."
   ],
-  "labels_sub": "Documents kept after the removal of duplicates and the opt-out match: {labels_kept_b} B; {labels_labelled_pct} of them have a Propella label."
+  "labels_sub": "State of {catalogue_date}. Documents kept after the removal of duplicates and the opt-out match: {labels_kept_b} B; {labels_labelled_pct} of them have a Propella label."
  }
 }

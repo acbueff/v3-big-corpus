@@ -1,6 +1,6 @@
 {
- "state": "2 December 2026",
- "lead": "These decisions are open. Each card gives the question, the options, the recommendation at this time, and what the decision changes. The identifiers are the numbers of the decision record (B: quality and mix, C: new text, D: build and run) and N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline.",
+ "state": "3 December 2026",
+ "lead": "These decisions are open. They decide what a training run takes from data_v8. Each card gives the question, the options, the recommendation at this time, and what the decision changes. The identifiers are the numbers of the decision record (B: quality and mix, C: new text, D: build and run) and N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline. C5 (JQL scores for the target-language sources of November) is closed: the scores are complete.",
  "areas": [
   {
    "key": "mix",
@@ -20,7 +20,7 @@
   {
    "key": "sources",
    "name": "New sources",
-   "detail": "The Dynaword collections of 2 December."
+   "detail": "The Dynaword collections. Their overlap with the text of the pool is measured (3 December)."
   }
  ],
  "cards": [
@@ -121,7 +121,7 @@
     "Faroese: make more than 1 B synthetic tokens"
    ],
    "recommendation": "No recommendation yet. The first proposal of 25 November: a search over mixes decides the split inside the 26 % for the target languages, with a floor for each language.",
-   "effect": "The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. With the caps of B8, native Icelandic text gives about 41 to 49 B tokens, and the translations can add about 370 B. All Faroese text at 5 passes gives about 8 B tokens, about one quarter of the target."
+   "effect": "The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. With the caps of B8, native Icelandic text gives about 41 to 49 B tokens, and the translations can add about 370 B. All Faroese text at 5 passes gives about 8 B tokens, about one quarter of the target. The Dynaword collections add 24 M Faroese tokens and 0.107 B Icelandic tokens without forum posts and blogs, so the supply problem of these two languages stays."
   },
   {
    "id": "C2",
@@ -157,17 +157,6 @@
    "effect": "A language model can rewrite low-band German, Dutch, Swedish and Danish text as synthetic text of higher quality. This needs GPU time and a check of the result."
   },
   {
-   "id": "C5",
-   "area": "text",
-   "question": "JQL scores for the target-language sources of November?",
-   "options": [
-    "Compute the scores (about 230 GPU node-hours)",
-    "no scores: these sources get no quality bands"
-   ],
-   "recommendation": "Compute the scores. In progress: the first round is complete on 2 December, the second round is in the queue.",
-   "effect": "German Commons, the Norwegian Colossal Corpus and the HPLT-MT translations have no JQL scores. Without scores, the quality bands of B1 cannot cover them."
-  },
-  {
    "id": "D1",
    "area": "build",
    "question": "For which run size do we build the corpus?",
@@ -187,7 +176,7 @@
     "another number that the training teams give"
    ],
    "recommendation": "Proposal: each stream gets at least 1,024 files. Use the reader that accepts each file count if its rehearsal passes.",
-   "effect": "Each parallel process (rank) must get a file of each stream, so a stream needs at least as many files as there are processes. With 1,024, at least 34 of the 89 streams of the provisional build get more files, about 60,000 more small files. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
+   "effect": "Each parallel process (rank) must get a file of each stream, so a stream needs at least as many files as there are processes. The first build does not have this minimum yet. With 1,024, at least 34 of its 89 streams get more files, about 60,000 more small files. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
   },
   {
    "id": "D3",
@@ -214,14 +203,14 @@
   {
    "id": "N1",
    "area": "sources",
-   "question": "Do we use the forum posts of the Dynaword collections?",
+   "question": "Do we use the forum posts and blogs of the Dynaword collections?",
    "options": [
-    "Use all subsets",
-    "leave out the two Swedish forum subsets (14.7 B tokens)",
-    "leave out the Icelandic forum subsets too (1.36 B tokens)"
+    "Use all new text",
+    "leave out the Swedish forum posts and blogs (12.886 B new tokens)",
+    "leave out the Icelandic forum posts and blogs too (0.943 B new tokens)"
    ],
-   "recommendation": "Leave out the two Swedish forum subsets. Decide on the Swedish blogs (0.88 B tokens) and on the Icelandic forum posts when the numbers of the collection step exist, because Icelandic text is scarce.",
-   "effect": "Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. They are 36 % of the tokens and 90 % of the documents of the Swedish collection, which has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision."
+   "recommendation": "Leave out the Swedish forum posts. No recommendation yet for the Swedish blogs and for the Icelandic forum posts and blogs: feedback is wanted, because Icelandic text is scarce.",
+   "effect": "Forum posts and blogs are 12.886 B of the 32.177 B new Swedish tokens. For Icelandic they are 0.943 B of the 1.050 B new tokens, nine tenths of the new text: without them, the Icelandic collection adds 0.107 B tokens. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision."
   },
   {
    "id": "N2",
@@ -232,8 +221,8 @@
     "another threshold",
     "a decision for each subset"
    ],
-   "recommendation": "Confirm the 50 % rule when the overlap numbers exist.",
-   "effect": "A first test on the first 1,500 documents of two Faroese subsets: in the web-sentence subset, 83 % of the tokens are in documents with at least 50 % held text; in the speech-transcript subset, 0 %. The unique gain of the collections is not known before the measure is complete."
+   "recommendation": "Confirm the 50 % rule. The overlap numbers exist now; feedback on the threshold is wanted.",
+   "effect": "Measured on 3 December with this rule: held text is 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens (Dutch: about 95 % measured). The measure samples sequences of 12 words, so it also finds a text that the pool holds cut into other pieces. With the rule, {dw_new_b} B of the {dw_measured_b} B measured tokens are new text."
   },
   {
    "id": "N3",
