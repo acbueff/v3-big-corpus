@@ -11,8 +11,9 @@ are the state of 25 November 2026.
 
 ## How to read the page
 
-Open `index.html` in a browser. The file is self-contained: it has no external scripts, fonts or images, and it
-works from the file system and on GitHub Pages. It follows the light or dark setting of the system; the buttons at
+Open the page at <https://acbueff.github.io/v3-big-corpus/>, or open `index.html` from a copy of this repository
+in a browser. The file is self-contained: it has no external scripts, fonts or images, and it works from the file
+system and on GitHub Pages. It follows the light or dark setting of the system; the buttons at
 the top right change the theme by hand.
 
 Sections of the page:
@@ -131,5 +132,6 @@ Licences and terms are given as the publishers state them. The page makes no leg
 
 ## GitHub Pages
 
-To publish the page, turn on GitHub Pages for the branch `main` and the folder `/` (root) in the settings of the
-repository. No build step is necessary: `index.html` is in the repository.
+GitHub Pages serves the page at <https://acbueff.github.io/v3-big-corpus/> from the branch `main` and the folder
+`/` (root). No build step is necessary: `index.html` is in the repository, and the empty file `.nojekyll` tells
+GitHub Pages to serve the files as they are. A push to `main` updates the page after about one minute.
