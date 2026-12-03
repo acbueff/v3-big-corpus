@@ -14,7 +14,7 @@
   "Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026: its files are equal to the plan, but it is not ready for training yet (decision D2). The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected. Their overlap with the text of the pool is measured with a provisional method, which is not reliable for short text (decision N2). A part of the GPU labels is open: these jobs are in the queue of the GPU system.",
   "The last points are decisions: what stays in data_v8, the training corpus. data_v8 will be the primary source for the selection of the V3-BIG pretraining corpus. The section \"What goes into data_v8\" shows what is settled and what waits for a decision. The lead of work package 2 asks the partners for feedback on the open decisions."
  ],
- "date_note": "State of the page: {state_date}, 13:35 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 15:50 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
  "first_build": {
   "accepted": "2 December 2026",
