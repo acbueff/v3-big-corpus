@@ -110,24 +110,24 @@
  ],
  "new_rows": [
   {
-   "name": "Dynaword: new text without forum posts and blogs (five collections)",
-   "status": "in_after",
+   "name": "Dynaword: text not found in the pool, without forum posts and blogs (five collections)",
+   "status": "wait",
    "tokens": {"dynaword": "new_other"},
-   "note": "Proposed: in, after the labels, with the 50 % rule for held text.",
+   "note": "Proposed: in, after the labels and the filters. The number is the result of the provisional overlap rule and is an upper limit of the new text.",
    "decisions": ["N2"]
   },
   {
    "name": "Dynaword: forum posts and blogs (Swedish and Icelandic)",
    "status": "candidate",
    "tokens": {"dynaword": "new_forum"},
-   "note": "Swedish {swe_forum}, Icelandic {isl_forum}.",
+   "note": "Swedish {swe_forum}: proposed, not in the first training mix. Icelandic {isl_forum}: proposed, a separate stream for one experiment. How much of this text the pool already holds is not established.",
    "decisions": ["N1"]
   },
   {
-   "name": "Dynaword: text that the pool already holds",
-   "status": "out",
+   "name": "Dynaword: text flagged as held by the provisional rule",
+   "status": "wait",
    "tokens": {"dynaword": "held"},
-   "note": "Out by the 50 % rule, which is a proposal.",
+   "note": "No text is removed by the 50 % rule before the measure is corrected.",
    "decisions": ["N2"]
   }
  ],

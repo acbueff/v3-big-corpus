@@ -572,12 +572,12 @@
     };
   });
 
-  /* ---------- chart 6: Dynaword collections, held text against new text ---------- */
+  /* ---------- chart 6: Dynaword collections, text flagged as held against text not found in the pool ---------- */
   /* Measured tokens: below 0.1 B in M, else in B with three decimals. Same rule as dw_tok() in build.py. */
   function dwTok(b) { return b < 0.1 ? Math.round(b * 1000) + ' M' : b.toFixed(3) + ' B'; }
   chart('chart-dynaword', { mode: 'tokens' }, function (st) {
     var share = st.mode === 'share';
-    var K = [{ k: 'held', cls: 'f-other', label: 'Held text: the pool already has it' }, { k: 'other', cls: 'f-s1', label: 'New text' }, { k: 'forum', cls: 'f-s2', label: 'New text: forum posts and blogs' }];
+    var K = [{ k: 'held', cls: 'f-other', label: 'Flagged as held text' }, { k: 'other', cls: 'f-s1', label: 'Not found in the pool' }, { k: 'forum', cls: 'f-s2', label: 'Not found in the pool: forum posts and blogs (not established)' }];
     var rows = D.dynaword.map(function (c) {
       var v = { held: c.held_b, other: c.new_b - c.new_forum_b, forum: c.new_forum_b };
       var newPct = 100 * c.new_b / c.measured_b;
@@ -587,28 +587,28 @@
           var p = 100 * v[k.k] / c.measured_b;
           return { v: share ? p : v[k.k], cls: k.cls, inside: share && p >= 4 ? Math.round(p) + ' %' : null, inCls: 'in-light' };
         }),
-        valueText: share ? Math.round(newPct) + ' % new' : dwTok(c.new_b) + ' new',
+        valueText: share ? Math.round(newPct) + ' % not found' : dwTok(c.new_b) + ' not found',
         tip: [
-          { cls: 'f-other', value: dwTok(c.held_b) + ' (' + Math.round(100 - newPct) + ' %)', label: 'held text' },
-          { cls: 'f-s1', value: dwTok(v.other), label: 'new text without forum posts and blogs' },
-          { cls: 'f-s2', value: dwTok(v.forum), label: 'new text: forum posts and blogs' },
+          { cls: 'f-other', value: dwTok(c.held_b) + ' (' + Math.round(100 - newPct) + ' %)', label: 'flagged as held text' },
+          { cls: 'f-s1', value: dwTok(v.other), label: 'not found in the pool, without forum posts and blogs' },
+          { cls: 'f-s2', value: dwTok(v.forum), label: 'not found in the pool: forum posts and blogs' },
           { cls: '', value: dwTok(c.measured_b), label: 'tokens measured' }
         ],
-        aria: c.name + ': ' + dwTok(c.measured_b) + ' tokens measured. Held text ' + dwTok(c.held_b) + ' (' + Math.round(100 - newPct) + ' %). New text ' + dwTok(c.new_b) + ', of which forum posts and blogs ' + dwTok(v.forum) + '.'
+        aria: c.name + ': ' + dwTok(c.measured_b) + ' tokens measured. Flagged as held text ' + dwTok(c.held_b) + ' (' + Math.round(100 - newPct) + ' %). Not found in the pool ' + dwTok(c.new_b) + ', of which forum posts and blogs ' + dwTok(v.forum) + '.'
       };
     });
     function tot(f) { return sum(D.dynaword, f); }
     var T = { m: tot(function (c) { return c.measured_b; }), h: tot(function (c) { return c.held_b; }), n: tot(function (c) { return c.new_b; }), f: tot(function (c) { return c.new_forum_b; }) };
     return {
-      label: 'Dynaword collections: held text and new text' + (share ? ', as shares of each collection' : ', in tokens'),
+      label: 'Dynaword collections: text flagged as held and text not found in the pool' + (share ? ', as shares of each collection' : ', in tokens'),
       rows: rows, max: share ? 100 : niceMax(Math.max.apply(null, rows.map(function (r) { return r.total; }))),
       axisTitle: share ? 'Share of the measured tokens, %' : 'Tokens of the project tokenizer, B (billion)',
       tickFmt: share ? function (t) { return t + ' %'; } : null,
       legend: K.map(function (k) { return { cls: k.cls, label: k.label }; }),
-      note: share ? 'The number at each row is the share of new text in the collection.' : 'The number at each row is the new text. The bars of Faroese, Icelandic and Norwegian are small at this scale: the view "Share of each collection" shows their split.',
+      note: share ? 'The number at each row is the share of the collection that is not found in the pool (provisional measure).' : 'The number at each row is the text not found in the pool (provisional measure). The bars of Faroese, Icelandic and Norwegian are small at this scale: the view "Share of each collection" shows their split.',
       table: {
-        caption: 'Dynaword collections: tokens of the project tokenizer, measured overlap with the text of the pool.',
-        cols: ['Collection', 'Tokens measured', 'Held text', 'Share held', 'New text', 'Of it: forum posts and blogs', 'New text without forum posts and blogs'],
+        caption: 'Dynaword collections: tokens of the project tokenizer, provisional measure of the overlap with the text of the pool.',
+        cols: ['Collection', 'Tokens measured', 'Flagged as held text', 'Share flagged as held', 'Not found in the pool', 'Of it: forum posts and blogs', 'Not found in the pool, without forum posts and blogs'],
         rows: D.dynaword.map(function (c) {
           return [c.name, dwTok(c.measured_b), dwTok(c.held_b), Math.round(100 * c.held_b / c.measured_b) + ' %', dwTok(c.new_b), c.new_forum_b ? dwTok(c.new_forum_b) : '0', dwTok(c.new_b - c.new_forum_b)];
         }).concat([['All five collections', T.m.toFixed(1) + ' B', T.h.toFixed(1) + ' B', Math.round(100 * T.h / T.m) + ' %', T.n.toFixed(1) + ' B', T.f.toFixed(1) + ' B', (T.n - T.f).toFixed(1) + ' B']])

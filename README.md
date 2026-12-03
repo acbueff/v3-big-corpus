@@ -6,7 +6,7 @@ corpus. The page is for the project partners: it shows what is collected, what i
 are decided, what goes into the training corpus data_v8, and which decisions are open. The lead of work package 2
 asks the partners for feedback on the open decisions.
 
-**State of the page: 3 December 2026, 11:50 UTC.** The catalogue numbers (data sets, documents, text size, tokens)
+**State of the page: 3 December 2026, 12:30 UTC.** The catalogue numbers (data sets, documents, text size, tokens)
 are the state of 25 November 2026.
 
 ## How to read the page
@@ -119,7 +119,7 @@ them. Do not write that a step is complete when it runs or waits.
 - **Processing state, filter rules, decisions** (`data/processing.json`, `data/pipeline.json`,
   `data/decisions.json`): the decision record for the training corpus of 25 November 2026 with the decisions of
   the lead of work package 2 of 28 November and 2 December 2026, the processing notes of 2 December 2026, the
-  response to an independent review of 29 November 2026, and the measurements of 3 December 2026 (audit of the
+  responses to two independent reviews (29 November and 3 December 2026), and the measurements of 3 December 2026 (audit of the
   first build, term scan, count of the label inputs, state of the GPU labels).
 - **What goes into data_v8** (`data/selection.json`): the status of each row follows the decision record and the
   open decisions; the token numbers are computed from the catalogue and from the Dynaword numbers.

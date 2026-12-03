@@ -2,10 +2,17 @@
  "state": "3 December 2026",
  "publisher": "Danish Foundation Models, on the Hugging Face Hub (danish-foundation-models/<language>-dynaword)",
  "lead": "The Dynaword collections are public collections of text with a licence for each subset. The Danish collection is in the pool since October. On 2 December 2026, five more collections were downloaded: Faroese, Icelandic, Norwegian, Swedish and Dutch. Each target language except German is short of native text.",
- "state_text": "All five collections are downloaded and collected into the layout of the pool, and the overlap with the text of the pool is measured for each of them.",
- "method": "The overlap with the native text of the pool is measured. A document counts as held text when at least 50 % of its sampled sequences of 12 words are in the held text of the same language. This measure also finds a text that the pool holds cut into other pieces. The 50 % rule is a proposal (decision N2).",
- "reading": "Dynaword adds much Swedish and Dutch text ({swe_new} and {nld_new} of new text), but little for the two languages that are shortest: Faroese +{fao_new}, and Icelandic +{isl_new_other} without forum posts and blogs (+{isl_new} with them). The Norwegian collection is {nor_held_pct} % text that the pool already holds.",
- "totals_text": "All five collections: {dw_measured_b} B tokens measured, {dw_held_b} B held text, {dw_new_b} B new text. {dw_forum_b} B of the new text are forum posts and blogs; {dw_new_other_b} B are new text without them.",
+ "state_text": "All five collections are downloaded and collected into the layout of the pool. A provisional measure of the overlap with the text of the pool exists for each of them.",
+ "method": "The measure takes 1 in 64 of the sequences of 12 words of a document. A document counts as held text when at least 50 % of these samples are in the collected text of the same language. This measure also finds a text that the pool holds cut into other pieces. The 50 % rule is a provisional flag, not a decided rule (decision N2).",
+ "limits_title": "Limits of the measure (independent review of 3 December 2026)",
+ "limits": [
+  "Short documents: a document with fewer than about 140 words often has fewer than two samples. Then only a comparison of the whole document counts, and a short text that the pool holds inside a longer document is counted as not found. For these documents the result is not established; the table has a column for them. Together they hold {dw_undecided_b} B of the {dw_new_b} B tokens that are counted as not found, and 0.969 B of the 1.050 B Icelandic tokens. Almost all forum posts are in this class: 99 % of the 38.6 M Icelandic forum posts.",
+  "Reference text: the measure compares with all collected text of the pool, also with text that the rules remove later, and with some synthetic text. A copy that the rules remove must not take out a usable copy from a new source.",
+  "Whole documents: \"not found\" counts all tokens of a document below the threshold. A part of such a document can be held text, and a document above the threshold can hold almost one half text that the pool does not have.",
+  "A corrected measure is in work: all sequences for short documents, the eligible text as a second reference, and the class \"unknown\" where nothing can be decided. Icelandic and Faroese come first. Until it exists, no text is removed by the 50 % rule, and the numbers of this section are upper limits of the new text."
+ ],
+ "reading": "By a provisional measure, {swe_new} of the Swedish and {nld_new} of the Dutch collection are not found in the pool, but little of the two languages that are shortest: Faroese {fao_new}, and Icelandic {isl_new_other} without forum posts and blogs ({isl_new} with them, a number that is not established). The Norwegian collection is {nor_held_pct} % text that the pool already holds.",
+ "totals_text": "All five collections: {dw_measured_b} B tokens measured, {dw_held_b} B flagged as held text, {dw_new_b} B not found in the pool. {dw_forum_b} B of these are forum posts and blogs; {dw_new_other_b} B are other text. \"Not found\" is the result of the provisional rule before the filters: it is not a count of new, usable text.",
  "token_note": "The measured token counts are tokens of the project tokenizer. They are lower than the Llama 3 token counts of the data set cards, which have their own column. No Dynaword token is in the pool numbers of the other sections.",
  "collections": [
   {
@@ -17,6 +24,7 @@
    "measured_b": 0.047,
    "held_b": 0.023,
    "new_b": 0.024,
+   "undecided_b": 0.008,
    "new_forum_b": 0,
    "coverage": "",
    "new_parts": "Speech transcripts 13 M, laws 5 M, web sentences 4 M, Wikipedia 2 M.",
@@ -32,6 +40,7 @@
    "measured_b": 1.911,
    "held_b": 0.861,
    "new_b": 1.050,
+   "undecided_b": 0.969,
    "new_forum_b": 0.943,
    "coverage": "",
    "new_parts": "Forum posts and blogs 0.943 B; all other text 0.107 B. Parliament, laws and court decisions are 88 to 99 % held text.",
@@ -47,6 +56,7 @@
    "measured_b": 9.382,
    "held_b": 8.878,
    "new_b": 0.504,
+   "undecided_b": 0.005,
    "new_forum_b": 0,
    "coverage": "",
    "new_parts": "Research reports 0.481 B.",
@@ -62,6 +72,7 @@
    "measured_b": 37.509,
    "held_b": 5.332,
    "new_b": 32.177,
+   "undecided_b": 14.102,
    "new_forum_b": 12.886,
    "coverage": "",
    "new_parts": "Forum posts and blogs 12.886 B; newspapers of 1740 to 1900 11.722 B; government reports 2.595 B; law 2.356 B; books 1.853 B; other 0.765 B.",
@@ -77,6 +88,7 @@
    "measured_b": 30.398,
    "held_b": 8.529,
    "new_b": 21.869,
+   "undecided_b": 0.447,
    "new_forum_b": 0,
    "coverage": "",
    "new_parts": "Documents of municipal councils 11.127 B; other legal and administrative text 6.873 B; newspapers and books 2.396 B; archives and other text 1.473 B.",
@@ -105,10 +117,10 @@
   }
  ],
  "licence_note": "Licence names are the names on the data set cards and data sheets of the publisher. In the licence classes of the pipeline, a licence name that the rules do not know is in the class \"unclear\" until the terms are read.",
- "open_steps": "Open steps for the Dynaword collections: the benchmark-text scan, the term scan, the label tables, GLiNER and JQL. Four collections have Propella labels of the publisher; the Swedish collection has none.",
+ "open_steps": "Open steps for the Dynaword collections: the corrected overlap measure, the join of the labels of the publisher with the documents (not done yet), the benchmark-text scan, the term scan, the label tables, GLiNER and JQL. Four collections have Propella labels of the publisher; the Swedish collection has none. Labels of the publisher do not take the place of the other steps.",
  "open": [
   "The use of the forum posts and blogs (decision N1).",
-  "The 50 % rule for held text (decision N2).",
+  "The overlap measure and the rule for held text (decision N2).",
   "German Dynaword: comparison with German Commons (decision N3)."
  ]
 }

@@ -11,10 +11,10 @@
  "intro": [
   "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
   "The pool of candidate sources holds {datasets} data sets with {documents_b} B documents and {tokens_collected_t} T tokens as collected. After the removal of duplicates, {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan. This number is before the quality selection and before the safety filter.",
-  "Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026. The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected, and their overlap with the text of the pool is measured. A part of the GPU labels is open: these jobs are in the queue of the GPU system.",
+  "Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026: its files are equal to the plan, but it is not ready for training yet (decision D2). The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected. Their overlap with the text of the pool is measured with a provisional method, which is not reliable for short text (decision N2). A part of the GPU labels is open: these jobs are in the queue of the GPU system.",
   "The last points are decisions: what stays in data_v8, the training corpus. data_v8 will be the primary source for the selection of the V3-BIG pretraining corpus. The section \"What goes into data_v8\" shows what is settled and what waits for a decision. The lead of work package 2 asks the partners for feedback on the open decisions."
  ],
- "date_note": "State of the page: {state_date}, 11:50 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 12:30 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
  "first_build": {
   "accepted": "2 December 2026",
@@ -23,7 +23,7 @@
   "tokens": 5831107169619,
   "files": 58360,
   "identifiers_checked": 139973250,
-  "note": "First build of training streams, accepted on {build_accepted}: the sources collected in October, the documents without a personal-data flag, and the rules decided on 28 November 2026. The audit found no difference: each of the {build_files} files holds exactly the documents that the rules select, and {build_ids_checked} document identifiers were checked for a second occurrence, with no hit. Not in this build yet: the documents with a personal-data flag (they come in a second build, after the replacement of personal data), the rule for the hits of the term scan, and the minimum file count for small streams (decision D2)."
+  "note": "First build of training streams, accepted on {build_accepted}: the sources collected in October, the documents without a personal-data flag, and the rules decided on 28 November 2026. The audit found no difference: each of the {build_files} files holds exactly the documents that the rules select, and {build_ids_checked} document identifiers were checked for a second occurrence, with no hit. Not in this build yet: the documents with a personal-data flag (they come in a second build, after the replacement of personal data), the rule for the hits of the term scan, and the layout for small streams together with a corrected reader of the training code (decision D2). \"Accepted\" means that each file is equal to the plan. It does not mean that the build is ready for training."
  },
  "terms": [
   [
@@ -67,8 +67,8 @@
    "A method that finds near duplicates: documents with almost the same text."
   ],
   [
-   "Held text and new text",
-   "For a new source: \"held text\" is text that the pool already holds, also when the pool holds it cut into other pieces. \"New text\" is the rest."
+   "Held text and text not found in the pool",
+   "For a new source: \"held text\" is text that the measure finds in the text of the pool, also when the pool holds it cut into other pieces. \"Not found in the pool\" is the rest. The measure is provisional. \"Not found\" does not mean new, unique or usable: for short documents the measure finds less held text than there is, and the filters have not run on this text."
   ],
   [
    "Opt-out registry",
@@ -104,7 +104,7 @@
   "Decision record for the training corpus of 25 November 2026, with the decisions of the lead of work package 2 of 28 November and 2 December 2026.",
   "Measurements of work package 2 of 3 December 2026: the audit of the first build, the term scan, the count of the label inputs, the state of the GPU labels, and the overlap of the Dynaword collections with the text of the pool.",
   "Record of the Dynaword collections of 2 December 2026, and the public data set cards of danish-foundation-models on the Hugging Face Hub, read on 2 December 2026.",
-  "Processing notes of 2 December 2026 and the response to an independent review of 29 November 2026."
+  "Processing notes of 2 December 2026 and the responses to two independent reviews, of 29 November and of 3 December 2026."
  ],
  "tokenizer_note": "Token counts are counts of the project tokenizer (the tokenizer of NOLMA-8B) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens; the page shows them in their own column. Estimates are marked as estimates.",
  "licence_note": "Licences and terms are given as the publishers state them. This page makes no legal assessment.",

@@ -68,8 +68,8 @@
      "note": "759 M copies (18.5 % of the documents), 879 B tokens."
     },
     "dynaword": {
-     "state": "waiting",
-     "note": "A measure of the overlap with held text takes the place of this step. The measure is complete for the five collections: {dw_held_b} B of the {dw_measured_b} B measured tokens are held text. The rule that uses the measure is a proposal (decision N2), and the removal of the held text waits for this decision."
+     "state": "running",
+     "note": "A provisional measure of the overlap with held text takes the place of this step: {dw_held_b} B of the {dw_measured_b} B measured tokens are flagged as held text. The measure is not reliable for short text. A corrected measure is in work, and no text is removed by the 50 % rule before it exists (decision N2)."
     }
    }
   },
@@ -223,7 +223,7 @@
    "cells": {
     "october": {
      "state": "done",
-     "note": "First build, accepted on 2 December 2026: 89 streams, 8,958,326,979 documents, 5.83 T tokens, 58,360 files. It has the documents without a personal-data flag and the rules decided on 28 November. Not in it yet: the flagged documents (row 12), the rule for the hits of the term scan, and the minimum file count for small streams (decision D2)."
+     "note": "First build, accepted on 2 December 2026: 89 streams, 8,958,326,979 documents, 5.83 T tokens, 58,360 files. It has the documents without a personal-data flag and the rules decided on 28 November. Not in it yet: the flagged documents (row 12), the rule for the hits of the term scan, and the layout for small streams together with a corrected reader of the training code (decision D2). \"Accepted\" means that each file is equal to the plan; it does not mean ready for training."
     },
     "november": {
      "state": "waiting",

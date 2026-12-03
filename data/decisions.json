@@ -1,6 +1,6 @@
 {
  "state": "3 December 2026",
- "lead": "These decisions are open. They decide what a training run takes from data_v8. Each card gives the question, the options, the recommendation at this time, and what the decision changes. The identifiers are the numbers of the decision record (B: quality and mix, C: new text, D: build and run) and N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline. C5 (JQL scores for the target-language sources of November) is closed: the scores are complete.",
+ "lead": "These decisions are open: the lead of work package 2 has not decided them. They decide what a training run takes from data_v8. Each card gives the question, the options, the proposal of work package 2 at this time, and what the decision changes. A proposal is not a decision. An independent review of 3 December 2026 changed the proposals for D2, N1, N2, B5, B8, B9, C2 and C3. The identifiers are the numbers of the decision record (B: quality and mix, C: new text, D: build and run) and N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline. C5 (JQL scores for the target-language sources of November) is closed: the scores are complete.",
  "areas": [
   {
    "key": "mix",
@@ -20,7 +20,7 @@
   {
    "key": "sources",
    "name": "New sources",
-   "detail": "The Dynaword collections. Their overlap with the text of the pool is measured (3 December)."
+   "detail": "The Dynaword collections. Their overlap with the text of the pool is measured with a provisional method (3 December); a corrected measure is in work."
   }
  ],
  "cards": [
@@ -34,7 +34,7 @@
     "plus v2.1 Medium-Quality (51 B new tokens)",
     "plus Dolma 3 DCLM (1,135 B)"
    ],
-   "recommendation": "Build all four as separate streams. The experiments decide.",
+   "recommendation": "Build all four as separate streams. The experiments decide. The plan of the experiments must say which text takes the place of a family that a run leaves out, at equal compute.",
    "effect": "At 10 T, organic English web text needs 2,600 B tokens. The pool covers 0.9 of this need with DCLM and 0.44 without it. Our copy of DCLM has no URLs: an earlier build matched it against the opt-out registry of March 2026, and a new match is not possible with our copy."
   },
   {
@@ -58,7 +58,7 @@
     "native text plus one third translated text",
     "native text plus one half translated text"
    ],
-   "recommendation": "Test these three arms, with Icelandic and Norwegian first, because they depend most on the translations. Measure on native text that the model did not see, and on EuroEval.",
+   "recommendation": "Test these three arms, with Icelandic and Norwegian first, because they depend most on the translations. If the Icelandic share of 3.0 % stays a scenario (decision B9), add an arm with about 85 % translated text: the three arms do not test that mix. Measure on native text that the model did not see, and on EuroEval.",
    "effect": "The translations are 931 B of the 2,413 B unique target-language tokens. They more than double the text for Swedish, Danish and Norwegian, and they are almost all of the Icelandic text."
   },
   {
@@ -71,7 +71,7 @@
     "plus Nemotron-CC-Code",
     "plus the synthetic code of Nemotron"
    ],
-   "recommendation": "Use the educational-value label of Propella for the first quality bands of code. Test a classifier made for code later.",
+   "recommendation": "Use the educational-value label of Propella as one provisional signal for the first quality bands of code, not as the only cut-off. Before it decides the selection, compare it with a score made for code (for example the scores of Stack-Edu), for each programming language and kind of file, and with a small coding evaluation. Keep the text that a first selection leaves out.",
    "effect": "The pool holds 3,588 B unique code tokens. The need at 10 T is 1,000 B, so a selection is necessary."
   },
   {
@@ -84,7 +84,7 @@
     "plus MegaMath",
     "plus OpenMathInstruct-2"
    ],
-   "recommendation": "Process OpenMathInstruct-2 (downloaded, not processed) so that it can be an arm of the experiment.",
+   "recommendation": "Process OpenMathInstruct-2 (downloaded, not processed) as a separate candidate, so that it can be an arm of the experiment. Before it gets weight: check the quality of the solutions and the overlap with the evaluation sets.",
    "effect": "The pool holds 375 B unique maths tokens. The need at 10 T is 500 B: maths needs repeats or more data."
   },
   {
@@ -95,7 +95,7 @@
     "3 % in phase 1 (the plan: 3, 5 and 22 % in the three phases)",
     "8 % in phase 1"
    ],
-   "recommendation": "Process the tool-use data sets (downloaded, not processed). One experiment compares 3 % with 8 % in phase 1.",
+   "recommendation": "Process the tool-use data sets (downloaded, not processed) as separate candidates. Check the format of the tool calls on a sample first. One experiment compares 3 % with 8 % in phase 1.",
    "effect": "The pool holds 471 B unique tokens of this kind. The need at 10 T is 700 B."
   },
   {
@@ -106,7 +106,7 @@
     "The caps of NOLMA-8B: 2 passes, Icelandic 3, Faroese 5",
     "higher caps, for example 4 passes"
    ],
-   "recommendation": "Keep the caps as hard limits in the tool that makes the mix. One experiment measures the cost of 2 passes against 4 passes for one language.",
+   "recommendation": "Use the caps of NOLMA-8B (2 passes, Icelandic 3, Faroese 5) as enforced starting values in the tool that makes the mix. They prevent repeats by accident; they are not measured optima for this model. Count repeats across sources, restarts of the run, and synthetic text made from the same source text. Experiments can change the caps.",
    "effect": "At 10 T, organic English web text, maths, formatted data and the target languages need more than one pass. An independent review of 29 November 2026 asks for one cap policy before the token schedule for 10 T is made."
   },
   {
@@ -120,19 +120,19 @@
     "Faroese: accept more than 5 passes",
     "Faroese: make more than 1 B synthetic tokens"
    ],
-   "recommendation": "No recommendation yet. The first proposal of 25 November: a search over mixes decides the split inside the 26 % for the target languages, with a floor for each language.",
-   "effect": "The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. With the caps of B8, native Icelandic text gives about 41 to 49 B tokens, and the translations can add about 370 B. All Faroese text at 5 passes gives about 8 B tokens, about one quarter of the target. The Dynaword collections add 24 M Faroese tokens and 0.107 B Icelandic tokens without forum posts and blogs, so the supply problem of these two languages stays."
+   "recommendation": "Faroese: withdraw the share of 0.33 %. About 0.08 % is possible only when 1 B tokens of synthetic Faroese exist and pass the review; set the share from the text that is eligible then. Icelandic: 3.0 % is an upper scenario, not the standard mix, because it needs about 85 % translated text. Set the Icelandic share after the translation experiment (B4).",
+   "effect": "The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. Faroese: the accepted first build holds 0.20 B Faroese tokens (0.15 B native, 0.05 B synthetic); at 5 passes that is about 1 B tokens, 0.01 % of the run. All Faroese text of the pool before the rules is 0.53 B tokens (0.05 B of them synthetic); at 5 passes that is at most 2.7 B tokens, 0.03 %. Only with 1 B tokens of reviewed synthetic Faroese is it about 7.5 B tokens, 0.075 % of the run and about one quarter of the target. Icelandic: with the caps of B8, native text gives about 41 to 49 B tokens, and the translations can add about 370 B. The Dynaword collections do not change this: the Faroese collection has at most 24 M tokens that the pool does not hold, and the number for Icelandic is not established (decision N2)."
   },
   {
    "id": "C2",
    "area": "text",
    "question": "Do we translate text into Faroese?",
    "options": [
-    "Check if the HPLT-MT or OPUS-MT models cover Faroese; then a pilot of 1 B tokens",
+    "A small quality pilot with the OPUS-MT model for English to the Nordic languages (Helsinki-NLP/opus-mt-tc-big-en-gmq), which lists Faroese as a target language",
     "no Faroese translations"
    ],
-   "recommendation": "Check the model coverage. Run a pilot of 1 B tokens if a model exists.",
-   "effect": "Faroese has 0.53 B unique tokens in the pool and no translated text. Already decided on 28 November 2026: the synthetic Faroese text grows from 0.05 B to about 1 B tokens. The pilot has not run, and a native reviewer is not named yet."
+   "recommendation": "Start small. A native speaker reviews a few hundred translated examples from several domains. If the quality is acceptable, a trial of 1 to 5 M tokens goes through the whole pipeline. A pilot of 1 B tokens comes only after these steps.",
+   "effect": "Faroese has 0.53 B unique tokens in the pool and no translated text. A candidate model exists: its model card lists Faroese as a target language, states the licence CC-BY 4.0, and gives one English-to-Faroese score (BLEU 18.3 on 294 test sentences). Its quality on the text of this corpus is not known. Already decided on 28 November 2026: the synthetic Faroese text grows from 0.05 B to about 1 B tokens. The pilot has not run, and a native reviewer is not named yet."
   },
   {
    "id": "C3",
@@ -140,9 +140,10 @@
    "question": "Do we make synthetic Icelandic text?",
    "options": [
     "Wait for the result of the translation experiment (B4)",
+    "prepare a small candidate made from native Icelandic text, with its evaluation",
     "make 5 to 10 B tokens of rephrased Icelandic text now"
    ],
-   "recommendation": "Wait for the translation experiment. Make rephrased Icelandic text only if the translations do not help.",
+   "recommendation": "Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, and its evaluation. The translation experiment does not answer if text made from native text helps: these are two questions.",
    "effect": "The HPLT-MT translations give 124 B unique Icelandic tokens. Rephrased text costs 75 to 600 GPU node-hours."
   },
   {
@@ -153,7 +154,7 @@
     "A pilot for one language",
     "no rephrasing"
    ],
-   "recommendation": "A pilot for one language, after the experiments show the value of the low bands.",
+   "recommendation": "No bulk generation before the experiments show the value of the low bands. A later pilot for one language must check the facts of the rewritten text and count repeats of the same source text.",
    "effect": "A language model can rewrite low-band German, Dutch, Swedish and Danish text as synthetic text of higher quality. This needs GPU time and a check of the result."
   },
   {
@@ -164,7 +165,7 @@
     "For 10 T tokens: all quality bands",
     "for 5 T tokens (the floor): the upper bands only"
    ],
-   "recommendation": "Build for 10 T with all bands, and let the mix choose.",
+   "recommendation": "Build a pool of eligible text for 10 T with all quality bands as separate streams, and let the mix choose. A band in the pool does not get training weight by itself, and a run of 10 T tokens does not need 10 T different tokens.",
    "effect": "Plan of 24 November 2026: MareNostrum 5 gives about 1 to 1.4 T tokens, and the run continues on JUPITER. The run size decides how far the run goes into the lower quality bands."
   },
   {
@@ -172,11 +173,11 @@
    "area": "build",
    "question": "How many parallel training processes must one build serve?",
    "options": [
-    "1,024 processes (proposal)",
+    "1,024 processes as a provisional capacity",
     "another number that the training teams give"
    ],
-   "recommendation": "Proposal: each stream gets at least 1,024 files. Use the reader that accepts each file count if its rehearsal passes.",
-   "effect": "Each parallel process (rank) must get a file of each stream, so a stream needs at least as many files as there are processes. The first build does not have this minimum yet. With 1,024, at least 34 of its 89 streams get more files, about 60,000 more small files. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
+   "recommendation": "First correct the reader of the training code and the split of small streams; then set the file count. A count of 1,024 files is a provisional capacity, not the fix. The corrected build is a new build version; the accepted first build stays as it is.",
+   "effect": "Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects. With 1,024 files, one Faroese stream of 1,099 documents gets 344 empty files, and one Icelandic stream of 508 documents gets 508 files of which 192 are empty. And the reader drops a stream on a rank after a pass without a document, so the Faroese share of a run can fall without a visible error. The correction is in work: a reader that works at each file count, a split without empty files, and tests with 400, 512 and 1,024 processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
   },
   {
    "id": "D3",
@@ -186,7 +187,7 @@
     "Revision 2 of the plan (28 November): 10 runs of 100 B tokens each: 3 baseline runs, 6 runs with one family of data sets removed, 1 lean run",
     "revision 3 (not written yet), with runs for the Icelandic translation share and for Faroese repeats against synthetic text, and with held-out Icelandic and Faroese test sets that native speakers review"
    ],
-   "recommendation": "Write revision 3. Decided on 28 November 2026: the partners run the experiments on JUPITER, at most 10 runs, with evaluation on the comparison list of benchmarks of the project.",
+   "recommendation": "Write revision 3 together with a token schedule for each language. It fixes the held-out Icelandic and Faroese test sets first, names the runs (at most 10), their budgets and the text that takes the place of a removed family, and says which questions 10 runs cannot answer. Decided on 28 November 2026: the partners run the experiments on JUPITER, at most 10 runs, with evaluation on the comparison list of benchmarks of the project.",
    "effect": "The experiments decide B2 to B9. Open: which partner runs which experiment, the training code, and a native Faroese reviewer."
   },
   {
@@ -197,7 +198,7 @@
     "Instruction data of Danish Foundation Models (dfm-dyna-instruct, 2.85 B Llama 3 tokens): post-training only",
     "the same data: also its Danish subsets in the instruction-style share of pretraining"
    ],
-   "recommendation": "Move the gated instruction data sets to the plan for post-training. Do not download the English part of FinePDFs.",
+   "recommendation": "Move the gated instruction data sets to the plan for post-training, and check their licences and their overlap with the evaluation sets before use. Do not download the English part of FinePDFs now.",
    "effect": "The section \"Downloaded, not processed\" under the data set table lists these sources."
   },
   {
@@ -205,24 +206,24 @@
    "area": "sources",
    "question": "Do we use the forum posts and blogs of the Dynaword collections?",
    "options": [
-    "Use all new text",
-    "leave out the Swedish forum posts and blogs (12.886 B new tokens)",
-    "leave out the Icelandic forum posts and blogs too (0.943 B new tokens)"
+    "Use all of this text",
+    "leave the Swedish forum posts and blogs out of the first training mix (at most 12.886 B tokens)",
+    "leave out the Icelandic forum posts and blogs too (at most 0.943 B tokens)"
    ],
-   "recommendation": "Leave out the Swedish forum posts. No recommendation yet for the Swedish blogs and for the Icelandic forum posts and blogs: feedback is wanted, because Icelandic text is scarce.",
-   "effect": "Forum posts and blogs are 12.886 B of the 32.177 B new Swedish tokens. For Icelandic they are 0.943 B of the 1.050 B new tokens, nine tenths of the new text: without them, the Icelandic collection adds 0.107 B tokens. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision."
+   "recommendation": "Swedish: leave the forum posts and blogs out of the first training mix and keep the collected text as a candidate; keep blogs apart from forum posts. Icelandic: prepare the forum posts and blogs as a separate stream for one experiment. Conditions before any use: a corrected overlap measure (decision N2), the labels of the publisher joined with the documents and checked, the same filters and the same replacement of personal data as for each source, and a review by a native speaker. Feedback is wanted, because Icelandic text is scarce.",
+   "effect": "By the provisional measure, forum posts and blogs are 12.886 B of the 32.177 B Swedish tokens that are not found in the pool, and 0.943 B of the 1.050 B Icelandic tokens. These numbers are upper limits: the measure cannot decide short posts (decision N2), so the share of new text in the forum posts is not known yet. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. Informal text can add everyday language that legal and translated text does not have. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision."
   },
   {
    "id": "N2",
    "area": "sources",
    "question": "When is a Dynaword document a duplicate of text that we hold?",
    "options": [
-    "At least 50 % of the document is held text (proposal)",
+    "Keep 50 % as a provisional flag; no removal before the measure is calibrated (proposal)",
     "another threshold",
     "a decision for each subset"
    ],
-   "recommendation": "Confirm the 50 % rule. The overlap numbers exist now; feedback on the threshold is wanted.",
-   "effect": "Measured on 3 December with this rule: held text is 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens. The measure samples sequences of 12 words, so it also finds a text that the pool holds cut into other pieces. With the rule, {dw_new_b} B of the {dw_measured_b} B measured tokens are new text."
+   "recommendation": "Keep the 50 % rule as a provisional flag and do not remove text by it yet. First correct the measure for short text, compare with the eligible text of the pool and not only with all collected text, and report the result for several thresholds and document lengths. Then set the rule.",
+   "effect": "Measured on 3 December with the provisional rule: flagged as held are 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens; {dw_new_b} B of the {dw_measured_b} B measured tokens are not found in the pool. An independent review of 3 December 2026 showed the limits of the measure. It takes 1 in 64 of the sequences of 12 words, so it cannot decide a short post that the pool holds inside a longer document: in a test it counted 973 of 1,000 such posts as not found. It compares with all collected text, also with text that the rules remove. And it counts whole documents, not passages. The numbers for long documents (reports, laws, books) depend less on these limits. A corrected measure is in work, with Icelandic and Faroese first."
   },
   {
    "id": "N3",
@@ -232,7 +233,7 @@
     "Compare its list of sources with German Commons first",
     "download all of it now (139.78 B Llama 3 tokens, 198 GB)"
    ],
-   "recommendation": "Compare first. Only subsets that German Commons does not have are worth the download and the labels.",
+   "recommendation": "Compare first: the lists of sources, and also versions, date ranges, the quality of the text extraction and the licences. Download only the subsets that add text.",
    "effect": "German is the only target language that is not short of text. English Dynaword (380.20 B tokens) is not downloaded: its sources are the sources of Common Pile, which the pool holds as Comma v0.1."
   }
  ]

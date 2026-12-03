@@ -132,12 +132,12 @@ def compute(D):
 
     # Dynaword collections (data/dynaword.json): totals of the measured overlap.
     W = D['dynaword']['collections']
-    dw = {k: sum(c[k] for c in W) for k in ('measured_b', 'held_b', 'new_b', 'new_forum_b')}
+    dw = {k: sum(c[k] for c in W) for k in ('measured_b', 'held_b', 'new_b', 'new_forum_b', 'undecided_b')}
     dw['new_other_b'] = dw['new_b'] - dw['new_forum_b']
     col = {c['key']: c for c in W}
     values.update({
         'dw_measured_b': f"{dw['measured_b']:.1f}", 'dw_held_b': f"{dw['held_b']:.1f}", 'dw_new_b': f"{dw['new_b']:.1f}",
-        'dw_forum_b': f"{dw['new_forum_b']:.1f}", 'dw_new_other_b': f"{dw['new_other_b']:.1f}",
+        'dw_forum_b': f"{dw['new_forum_b']:.1f}", 'dw_new_other_b': f"{dw['new_other_b']:.1f}", 'dw_undecided_b': f"{dw['undecided_b']:.1f}",
         'fao_new': dw_tok(col['faroese']['new_b']), 'isl_new': dw_tok(col['icelandic']['new_b']),
         'isl_new_other': dw_tok(col['icelandic']['new_b'] - col['icelandic']['new_forum_b']),
         'isl_forum': dw_tok(col['icelandic']['new_forum_b']), 'swe_forum': dw_tok(col['swedish']['new_forum_b']),
@@ -221,7 +221,7 @@ def check_selection(D, tot):
             print('selection: unknown status, decision or rule in the row', r['name'])
             bad.append('selection row')
     for c in D['dynaword']['collections']:
-        if abs(c['held_b'] + c['new_b'] - c['measured_b']) > 0.0015 or c['new_forum_b'] > c['new_b']:
+        if abs(c['held_b'] + c['new_b'] - c['measured_b']) > 0.0015 or c['new_forum_b'] > c['new_b'] or c['undecided_b'] > c['new_b']:
             print(f"dynaword: {c['language']}: held + new is not the measured number  MISMATCH")
             bad.append('dynaword ' + c['key'])
     return bad
@@ -421,14 +421,17 @@ def render_dynaword(D, tot, values):
            f'  <div class="callout"><p><strong>{esc(W["reading"].format_map(values))}</strong></p>'
            f'<p>{esc(W["totals_text"].format_map(values))}</p></div>',
            f'  <p class="lead">{esc(W["state_text"])} {esc(W["method"])}</p>',
-           chart_figure('chart-dynaword', 'Dynaword collections: text that the pool holds against new text',
-                        f'Tokens of the project tokenizer, measured on {W["state"]}. Forum posts and blogs are a separate part of the new text.', controls),
-           f'  <p class="tcap" id="dw-caption">Table 2. Dynaword collections: measured overlap with the text of the pool, state of {esc(W["state"])}. '
+           f'  <div class="callout"><p><strong>{esc(W["limits_title"])}</strong></p>'
+           '<ul>' + ''.join(f'<li>{esc(x.format_map(values))}</li>' for x in W['limits']) + '</ul></div>',
+           chart_figure('chart-dynaword', 'Dynaword collections: text flagged as held against text not found in the pool',
+                        f'Tokens of the project tokenizer, provisional measure of {W["state"]}. Forum posts and blogs are shown apart: the measure cannot decide short posts.', controls),
+           f'  <p class="tcap" id="dw-caption">Table 2. Dynaword collections: provisional measure of the overlap with the text of the pool, state of {esc(W["state"])}. '
            f'Publisher: {esc(W["publisher"])}.</p>',
            '  <div class="tablewrap" role="region" aria-labelledby="dw-caption" tabindex="0"><table class="plain dwt" aria-labelledby="dw-caption">',
            '    <thead><tr><th scope="col">Collection</th><th scope="col" class="num">Documents</th>'
-           '<th scope="col" class="num">Tokens measured (project tokenizer)</th><th scope="col" class="num">Held text</th>'
-           '<th scope="col" class="num">New text</th><th scope="col">Of the new text</th>'
+           '<th scope="col" class="num">Tokens measured (project tokenizer)</th><th scope="col" class="num">Flagged as held text</th>'
+           '<th scope="col" class="num">Not found in the pool (upper limit of the new text)</th>'
+           '<th scope="col" class="num">Of it: in short documents, not decided</th><th scope="col">Of the text not found</th>'
            '<th scope="col" class="num">Card of the publisher: tokens (Llama 3)</th><th scope="col">Propella labels of the publisher</th></tr></thead>',
            '    <tbody>']
     for c in W['collections']:
@@ -436,11 +439,11 @@ def render_dynaword(D, tot, values):
         out.append(f'      <tr><th scope="row">{esc(c["language"])}{cov}</th><td class="num">{dw_docs(c["documents_m"])}</td>'
                    f'<td class="num">{dw_tok(c["measured_b"])}</td>'
                    f'<td class="num">{dw_tok(c["held_b"])} ({100 * c["held_b"] / c["measured_b"]:.0f} %)</td>'
-                   f'<td class="num">{dw_tok(c["new_b"])}</td><td class="why">{esc(c["new_parts"])}</td>'
+                   f'<td class="num">{dw_tok(c["new_b"])}</td><td class="num">{dw_tok(c["undecided_b"])}</td><td class="why">{esc(c["new_parts"])}</td>'
                    f'<td class="num">{dw_card(c["card_tokens_b"])}</td><td>{esc(c["publisher_labels"])}</td></tr>')
     out.append(f'      <tr class="sum"><th scope="row">All five collections</th><td></td><td class="num">{values["dw_measured_b"]} B</td>'
-               f'<td class="num">{values["dw_held_b"]} B ({100 * dw["held_b"] / dw["measured_b"]:.0f} %)</td><td class="num">{values["dw_new_b"]} B</td>'
-               f'<td class="why">Forum posts and blogs {values["dw_forum_b"]} B; new text without them {values["dw_new_other_b"]} B.</td><td></td><td></td></tr>')
+               f'<td class="num">{values["dw_held_b"]} B ({100 * dw["held_b"] / dw["measured_b"]:.0f} %)</td><td class="num">{values["dw_new_b"]} B</td><td class="num">{values["dw_undecided_b"]} B</td>'
+               f'<td class="why">Forum posts and blogs {values["dw_forum_b"]} B; other text {values["dw_new_other_b"]} B.</td><td></td><td></td></tr>')
     out.append('    </tbody></table></div>')
     out.append(f'  <p class="note">{esc(W["token_note"])}</p>')
     out.append('  <p class="note">Other Dynaword collections of the publisher: ' + ' '.join(
@@ -597,7 +600,7 @@ def render_decisions(D, values):
         out.append(f'      <div class="ch"><span class="cid">{esc(c["id"])}</span><h3>{esc(c["question"])}</h3></div>')
         out.append('      <dl>')
         out.append('        <dt>Options</dt><dd><ul>' + ''.join(f'<li>{esc(o)}</li>' for o in c['options']) + '</ul></dd>')
-        out.append(f'        <dt>Recommendation at this time</dt><dd>{esc(c["recommendation"].format_map(values))}</dd>')
+        out.append(f'        <dt>Proposal at this time (not decided)</dt><dd>{esc(c["recommendation"].format_map(values))}</dd>')
         out.append(f'        <dt>What it changes</dt><dd>{esc(c["effect"].format_map(values))}</dd>')
         out.append('      </dl>')
         out.append(f'      <p class="fb"><a href="{esc(url)}">Give feedback on {esc(c["id"])}</a> <span class="small">({esc(aname[c["area"]])})</span></p>')
