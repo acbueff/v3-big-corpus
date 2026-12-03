@@ -222,7 +222,7 @@
     "a decision for each subset"
    ],
    "recommendation": "Confirm the 50 % rule. The overlap numbers exist now; feedback on the threshold is wanted.",
-   "effect": "Measured on 3 December with this rule: held text is 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens (Dutch: about 95 % measured). The measure samples sequences of 12 words, so it also finds a text that the pool holds cut into other pieces. With the rule, {dw_new_b} B of the {dw_measured_b} B measured tokens are new text."
+   "effect": "Measured on 3 December with this rule: held text is 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens. The measure samples sequences of 12 words, so it also finds a text that the pool holds cut into other pieces. With the rule, {dw_new_b} B of the {dw_measured_b} B measured tokens are new text."
   },
   {
    "id": "N3",

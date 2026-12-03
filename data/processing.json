@@ -50,8 +50,8 @@
      "note": "4.10 B documents. The regex rules have a hit in 150 M documents (3.7 %)."
     },
     "dynaword": {
-     "state": "running",
-     "note": "All five collections are downloaded and collected, except the last part of one Dutch subset (documents of municipal councils), which runs."
+     "state": "done",
+     "note": "All five collections are downloaded and collected."
     }
    }
   },
@@ -68,8 +68,8 @@
      "note": "759 M copies (18.5 % of the documents), 879 B tokens."
     },
     "dynaword": {
-     "state": "running",
-     "note": "A measure of the overlap with held text takes the place of this step. It is complete for four collections and for about 95 % of the Dutch collection: {dw_held_b} B of the {dw_measured_b} B measured tokens are held text. The rule that uses the measure is a proposal (decision N2)."
+     "state": "waiting",
+     "note": "A measure of the overlap with held text takes the place of this step. The measure is complete for the five collections: {dw_held_b} B of the {dw_measured_b} B measured tokens are held text. The rule that uses the measure is a proposal (decision N2), and the removal of the held text waits for this decision."
     }
    }
   },

@@ -11,10 +11,10 @@
  "intro": [
   "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
   "The pool of candidate sources holds {datasets} data sets with {documents_b} B documents and {tokens_collected_t} T tokens as collected. After the removal of duplicates, {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan. This number is before the quality selection and before the safety filter.",
-  "Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026. The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected, except one part of the Dutch collection, and their overlap with the text of the pool is measured. A part of the GPU labels is open: these jobs are in the queue of the GPU system.",
+  "Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026. The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected, and their overlap with the text of the pool is measured. A part of the GPU labels is open: these jobs are in the queue of the GPU system.",
   "The last points are decisions: what stays in data_v8, the training corpus. data_v8 will be the primary source for the selection of the V3-BIG pretraining corpus. The section \"What goes into data_v8\" shows what is settled and what waits for a decision. The lead of work package 2 asks the partners for feedback on the open decisions."
  ],
- "date_note": "State of the page: {state_date}, 08:30 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 11:50 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
  "first_build": {
   "accepted": "2 December 2026",
