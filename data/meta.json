@@ -12,7 +12,7 @@
   "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
   "This page shows what is collected, how far the processing is, what goes into the training corpus data_v8, and which decisions are open. The pool of candidate sources holds {datasets} data sets with {tokens_collected_t} T tokens as collected; {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan, before the quality selection and the safety filter. The lead of work package 2 asks the partners for feedback on the open decisions."
  ],
- "date_note": "State of the page: {state_date}, 15:40 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 16:23 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
  "first_build": {
   "accepted": "2 December 2026",

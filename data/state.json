@@ -39,7 +39,7 @@
   {
    "state": "waiting",
    "name": "Reader of the training code",
-   "text": "A corrected reader exists and is tested on one machine. A rehearsal with the final settings on the two computing sites is necessary (decisions B8 and D2)."
+   "text": "A corrected reader exists and is tested on one machine: it keeps small streams, stops a run with a worker count that is not verified, and corrects the share of very small streams. A rehearsal with the final settings on the two computing sites is necessary (decisions B8 and D2)."
   },
   {
    "state": "waiting",
@@ -57,8 +57,8 @@
  "news": [
   "The GPU nodes are in service again, and the Propella labels for the translated text started.",
   "Count of the code text: of the 2.06 T code tokens with labels, 0.93 T can be written today, and 0.13 T of them are program code. Program code is short, not in surplus (decision D5; the proposal changed).",
+  "Reader of the training code: the cause of the share error of very small streams is found, and a local version corrects it (+45 % becomes about +1 % in the test). It is not installed on a training site (decision B8).",
   "Icelandic Dynaword collection, complete comparison: 0.884 B of 1.911 B tokens are not held by the pool; 0.815 B of them are forum posts and blogs (decisions N1 and N2).",
-  "Tests of the reader of the training code: a pass limit is an average, not a limit for each document (decision B8).",
   "The order of the GPU work changed: text of the groups that lack supply goes first, and the open code text waits for decision D5.",
   "Two new decisions: D5 (which code text gets Propella labels) and N4 (use of the labels of the publisher)."
  ],
