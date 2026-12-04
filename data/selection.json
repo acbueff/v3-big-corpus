@@ -53,8 +53,8 @@
    "name": "Code",
    "status": "candidate",
    "tokens": {"group": "code"},
-   "note": "The supply is {code_ratio} times the need at {goal_t} T, so a selection is necessary. The choice of the sources and the quality score are open.",
-   "decisions": ["B5"]
+   "note": "The catalogue counts {code_ratio} times the need at {goal_t} T, but most of these tokens are data files, documentation and web pages about code. Program code is short: about 0.24 T can be written today. The choice of the sources and the quality score are open.",
+   "decisions": ["B5", "D5"]
   },
   {
    "name": "Maths",
