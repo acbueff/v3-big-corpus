@@ -1,8 +1,8 @@
 {
- "state": "3 December 2026",
+ "state": "4 December 2026",
  "publisher": "Danish Foundation Models, on the Hugging Face Hub (danish-foundation-models/<language>-dynaword)",
  "lead": "The Dynaword collections are public collections of text with a licence for each subset. The Danish collection is in the pool since October. On 2 December 2026, five more collections were downloaded: Faroese, Icelandic, Norwegian, Swedish and Dutch. Each target language except German is short of native text.",
- "state_text": "All five collections are downloaded and collected into the layout of the pool. A provisional measure of the overlap with the text of the pool exists for each of them.",
+ "state_text": "All five collections are downloaded and collected into the layout of the pool. A provisional measure of the overlap with the text of the pool exists for each of them. A complete comparison (all word sequences, no sampling) exists for Faroese and Icelandic since 3 December 2026: the table shows the provisional measure, and the notes of the two collections give the complete result.",
  "method": "The measure takes 1 in 64 of the sequences of 12 words of a document. A document counts as held text when at least 50 % of these samples are in the collected text of the same language. This measure also finds a text that the pool holds cut into other pieces. The 50 % rule is a provisional flag, not a decided rule (decision N2).",
  "limits_title": "Limits of the measure (independent review of 3 December 2026)",
  "limits": [
@@ -27,7 +27,7 @@
    "undecided_b": 0.008,
    "new_forum_b": 0,
    "coverage": "",
-   "new_parts": "Speech transcripts 13 M, laws 5 M, web sentences 4 M, Wikipedia 2 M.",
+   "new_parts": "Speech transcripts 13 M, laws 5 M, web sentences 4 M, Wikipedia 2 M. Complete comparison of 3 December 2026: 24.6 M tokens are retained against the pool text that passes the rules (19.8 M against all collected text).",
    "publisher_labels": "yes",
    "licences": "CC-BY 4.0: 40.0 M tokens; CC0: 14.4 M; CC-BY-SA 4.0: 5.4 M"
   },
@@ -43,7 +43,7 @@
    "undecided_b": 0.969,
    "new_forum_b": 0.943,
    "coverage": "",
-   "new_parts": "Forum posts and blogs 0.943 B; all other text 0.107 B. Parliament, laws and court decisions are 88 to 99 % held text.",
+   "new_parts": "Forum posts and blogs 0.943 B; all other text 0.107 B. Parliament, laws and court decisions are 88 to 99 % held text. Complete comparison of 3 December 2026: 0.815 B tokens of the forum posts and blogs and 0.069 B tokens of the other text are retained; 0.050 B are in documents under 6 words (not decided).",
    "publisher_labels": "yes",
    "licences": "CC-BY 4.0: 2,518 M tokens; \"Icelandic Copyright Law\": 103 M; CC-BY-SA 4.0: 48 M"
   },
@@ -117,10 +117,10 @@
   }
  ],
  "licence_note": "Licence names are the names on the data set cards and data sheets of the publisher. In the licence classes of the pipeline, a licence name that the rules do not know is in the class \"unclear\" until the terms are read.",
- "open_steps": "Open steps for the Dynaword collections: the corrected overlap measure, the join of the labels of the publisher with the documents (not done yet), the benchmark-text scan, the term scan, the label tables, GLiNER and JQL. Four collections have Propella labels of the publisher; the Swedish collection has none. Labels of the publisher do not take the place of the other steps.",
+ "open_steps": "Open steps for the Dynaword collections: the corrected overlap measure, the use of the labels of the publisher (they are joined with the documents since 3 December 2026; decision N4), the benchmark-text scan, the term scan, the label tables, GLiNER and JQL. Four collections have Propella labels of the publisher; the Swedish collection has none. Labels of the publisher do not take the place of the other steps.",
  "open": [
   "The use of the forum posts and blogs (decision N1).",
   "The overlap measure and the rule for held text (decision N2).",
-  "German Dynaword: comparison with German Commons (decision N3)."
+  "German Dynaword: comparison with German Commons (decision N3).", "The use of the Propella labels of the publisher (decision N4)."
  ]
 }

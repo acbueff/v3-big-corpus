@@ -1,5 +1,5 @@
 {
- "state": "3 December 2026",
+ "state": "4 December 2026",
  "states": {
   "done": {
    "label": "Done",
@@ -35,7 +35,7 @@
    "detail": "5 collections, downloaded on 2 December"
   }
  ],
- "gpu_note": "GPU labels (Propella, GLiNER): no GPU job of the project has started since 2 December 2026, because most nodes of the GPU system are not available at this time. The jobs of the project are first in the queue.",
+ "gpu_note": "GPU labels (Propella, GLiNER): the GPU nodes are in service again since 4 December 2026, and the jobs of the project run. On 4 December the work list for the Propella labels of the November sources got a new order: text of the groups that lack supply goes first, and most of the open code text is deferred (decision D5).",
  "steps": [
   {
    "name": "Collection",
@@ -133,15 +133,15 @@
    "cells": {
     "october": {
      "state": "running",
-     "note": "7.40 M kept documents have no label: 5.87 M in the target languages and 1.53 M in the other groups. One Propella run for them is in the queue. All other kept documents have a label, from our runs or from the publishers."
+     "note": "7.40 M kept documents have no label: 5.87 M in the target languages and 1.53 M in the other groups. Two Propella runs for them have started: 6,180 of 24,719 parts and 22,583 of 23,432 parts are complete; the rest is in the queue. All other kept documents have a label, from our runs or from the publishers."
     },
     "november": {
      "state": "running",
-     "note": "Propella labels exist for 9,022 of 18,300 parts (49 %). For the translations, Propella reads one language form of each translated page (307.3 M of the 1,169.9 M kept translated documents), and the other forms take its labels; this job is in the queue."
+     "note": "Propella labels exist for 9,022 of 18,300 parts (49 %). About 2.1 T tokens of the code text of these sources have labels; a run of 10 T needs 1 T code tokens, so 6,143 open code parts are deferred (decision D5) and 3,135 open parts stay in the work list. The Propella run for the translations started on 4 December: it reads one language form of each translated page (307.3 M of the 1,169.9 M kept translated documents), and the other forms take its labels."
     },
     "dynaword": {
      "state": "waiting",
-     "note": "Four collections have Propella labels of the publisher (the same model); the label step will read them. The Swedish collection has none: a GPU run only for the subsets that are kept."
+     "note": "Four collections have Propella labels of the publisher (the same model). They are joined with the documents: Icelandic and Norwegian for all tokens, Dutch for 98.5 %, Faroese for 74.8 %. They are not used in a build yet (decision N4). The Swedish collection has none: a GPU run only for the subsets that are kept."
     }
    }
   },
@@ -187,7 +187,7 @@
    "cells": {
     "october": {
      "state": "done",
-     "note": "Complete for all sources collected in October and November: 15,043,226,127 documents, 58.5 TB of text. Next: a judged sample of the hits, then the removal rule, which the lead of work package 2 approves."
+     "note": "Complete for all sources collected in October and November: 15,043,226,127 documents, 58.5 TB of text. The samples for the judging are drawn: hits, and documents without a hit. The judging has not started. The removal rule comes after it; the lead of work package 2 approves it."
     },
     "november": {
      "state": "done",
@@ -272,5 +272,5 @@
    }
   }
  ],
- "note": "Counts for the sources collected in October are over the documents kept after the removal of duplicates and the opt-out match, unless the cell says otherwise. Sources: data report of 25 November 2026 and measurements of 3 December 2026."
+ "note": "Counts for the sources collected in October are over the documents kept after the removal of duplicates and the opt-out match, unless the cell says otherwise. Sources: data report of 25 November 2026 and measurements of 3 and 4 December 2026."
 }
