@@ -430,6 +430,65 @@ footer h2 { font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
 footer ul { margin: 0 0 12px; padding-left: 18px; }
 footer p { max-width: 90ch; }
 
+/* State of the data: status cards, check list, news, track of each batch */
+.scards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; padding: 0; margin: 12px 0 12px; list-style: none; }
+.scard { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--axis); border-radius: 10px; padding: 12px 16px; box-shadow: var(--shadow); }
+.scard.s-done { border-top-color: var(--good); }
+.scard.s-running { border-top-color: var(--run); }
+.scard.s-waiting { border-top-color: var(--ink-2); }
+.scard .v { font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; margin-top: 10px; }
+.scard .v .u { font-size: 1.15rem; font-weight: 600; margin-left: 3px; }
+.scard .l { font-size: 0.98rem; font-weight: 600; margin-top: 4px; }
+.scard .d { font-size: 0.875rem; color: var(--ink-2); margin: 6px 0 0; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 4px; }
+@media (min-width: 900px) { .two-col { grid-template-columns: 3fr 2fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.panel h3 { font-size: 1rem; margin-bottom: 6px; }
+.panel .note { margin: 8px 0 0; }
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { display: grid; grid-template-columns: 96px 1fr; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--line); align-items: start; }
+.checks li:first-child { border-top: 0; }
+.checks .cn { display: block; font-weight: 600; font-size: 0.94rem; }
+.checks .ct { display: block; font-size: 0.875rem; color: var(--ink-2); }
+.news { margin: 0; padding-left: 18px; font-size: 0.92rem; }
+.news li { margin-bottom: 7px; }
+.h-sub { font-size: 1.05rem; margin: 22px 0 4px; }
+.dot { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 2px solid var(--ink-2); box-sizing: border-box; vertical-align: -2px; background: transparent; }
+.dot.done { background: var(--good); border-color: var(--good); }
+.dot.running { border-color: var(--run); background: linear-gradient(90deg, var(--run) 50%, transparent 50%); }
+.dot.not_needed { border-color: transparent; background: linear-gradient(var(--ink-2), var(--ink-2)) center / 9px 2px no-repeat; }
+.keylist .dot { margin-right: -2px; }
+table.track { min-width: 900px; }
+table.track th[scope="row"] { min-width: 170px; }
+table.track th[scope="row"] .bd { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8rem; margin-top: 2px; }
+table.track .dots { display: flex; gap: 4px; margin: 8px 0 5px; }
+table.track .tr-count, table.track .tr-open { display: block; font-size: 0.8rem; color: var(--ink-2); }
+table.track .tr-res { font-weight: 600; min-width: 140px; }
+#state figure.chart { margin-top: 16px; }
+@media (max-width: 700px) {
+  /* stacked: one block for each batch, the phase name before each state */
+  table.track { min-width: 0; display: block; }
+  table.track thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.track tbody, table.track tr, table.track th, table.track td { display: block; }
+  table.track th[scope="row"] { background: var(--surface-2); }
+  table.track td { border-top: 1px solid var(--line); min-width: 0; }
+  table.track td::before { content: attr(data-phase); display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+  table.track .dots { display: inline-flex; margin: 0 0 0 8px; vertical-align: middle; }
+}
+
+/* Decision cards that fold: the question and the short proposal are always visible */
+.card details > summary { display: flex; gap: 8px; align-items: baseline; cursor: pointer; list-style: none; }
+.card details > summary::-webkit-details-marker { display: none; }
+.card details > summary::after { content: "Details"; margin-left: 8px; font-size: 0.78rem; color: var(--accent); white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+.card details[open] > summary::after { content: "Close"; }
+.card details > summary h3 { flex: 1 1 auto; }
+.card details > summary .ca { margin-left: 0; }
+.card .cshort { margin: 8px 0 0; font-size: 0.9rem; }
+.card details[open] ~ .cshort { display: none; }
+.card:has(details[open]) { grid-column: 1 / -1; }
+.card details[open] dl { max-width: 100ch; }
+@media print { .card details > summary::after { content: ""; } }
+
 @media print {
   .toc, .theme, .tools, .ctl, .tip, .skip { display: none !important; }
   body { background: #fff; }

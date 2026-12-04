@@ -641,6 +641,87 @@
     };
   });
 
+  /* ---------- chart 8: the text of each group by state of the processing ---------- */
+  chart('chart-state', { mode: 'tokens' }, function (st) {
+    var share = st.mode === 'share';
+    var K = [{ k: 'build_b', cls: 'f-s1', label: 'In the first accepted build' },
+      { k: 'october_rest_b', cls: 'f-other', label: 'Collected in October, not in the first build' },
+      { k: 'november_b', cls: 'f-s2', label: 'Collected in November: labels in work, no build yet' }];
+    var G = D.state_groups;
+    function tot(g) { return g.build_b + g.october_rest_b + g.november_b; }
+    var rows = G.map(function (g) {
+      var t = tot(g), pb = 100 * g.build_b / t;
+      return {
+        name: g.name, total: share ? 100 : t,
+        segs: K.map(function (k) {
+          var p = 100 * g[k.k] / t;
+          return { v: share ? p : g[k.k], cls: k.cls, inside: share && p >= 6 ? Math.round(p) + ' %' : null, inCls: 'in-light' };
+        }),
+        valueText: share ? fmt(g.build_b) + ' of ' + fmt(t) + ' B in the build' : fmt(t) + ' B · ' + Math.round(pb) + ' % in the build',
+        tip: K.map(function (k) { return { cls: k.cls, value: fmt(g[k.k]) + ' B (' + pct(100 * g[k.k] / t) + ')', label: k.label.toLowerCase() }; })
+          .concat([{ cls: '', value: fmt(t) + ' B', label: 'unique tokens of the group' }]),
+        aria: g.name + ': ' + fmt(t) + ' billion unique tokens. In the first accepted build ' + fmt(g.build_b) + ' billion (' + pct(pb) + '), collected in October and not in the build ' + fmt(g.october_rest_b) + ' billion, collected in November ' + fmt(g.november_b) + ' billion.'
+      };
+    });
+    var sums = K.map(function (k) { return sum(G, function (g) { return g[k.k]; }); }), all = sum(sums);
+    return {
+      label: 'Unique tokens of each group by state of the processing' + (share ? ', as shares' : ''),
+      rows: rows, max: share ? 100 : niceMax(Math.max.apply(null, rows.map(function (r) { return r.total; }))),
+      axisTitle: share ? 'Share of the unique tokens of the group, %' : 'Unique tokens, B (billion)',
+      tickFmt: share ? function (t) { return t + ' %'; } : null,
+      legend: K.map(function (k) { return { cls: k.cls, label: k.label }; }),
+      note: D.state_note,
+      table: {
+        caption: 'Unique tokens of each group by state of the processing, in B (billion).',
+        cols: ['Group'].concat(K.map(function (k) { return k.label; })).concat(['Total', 'Share in the build']),
+        rows: G.map(function (g) { return [g.name, fmt(g.build_b), fmt(g.october_rest_b), fmt(g.november_b), fmt(tot(g)), pct(100 * g.build_b / tot(g))]; })
+          .concat([['The pool'].concat(sums.map(fmt)).concat([fmt(all), pct(100 * sums[0] / all)])])
+      }
+    };
+  });
+
+  /* ---------- chart 9: target languages, the part of the need that native text can carry ---------- */
+  chart('chart-native', {}, function () {
+    var K = [{ cls: 'f-s1', label: 'Native text in the first accepted build' },
+      { cls: 'f-s3', label: 'Native text collected, not in a build yet' },
+      { cls: 'f-other', label: 'Not covered by native text' }];
+    var L = D.native_need.map(function (l) {
+      var a = Math.min(100, 100 * l.native_build_b * l.pass_limit / l.need_b);
+      var b = Math.min(100, 100 * (l.native_build_b + l.native_other_b) * l.pass_limit / l.need_b);
+      return { l: l, a: a, b: b - a, c: 100 - b };
+    });
+    var rows = L.map(function (x) {
+      var l = x.l, v = [x.a, x.b, x.c];
+      return {
+        name: l.name, total: 100,
+        segs: v.map(function (p, i) { return { v: p, cls: K[i].cls, inside: p >= 6 ? Math.round(p) + ' %' : null, inCls: 'in-light' }; }),
+        valueText: 'need ' + fmt(l.need_b) + ' B',
+        tip: [
+          { cls: '', value: fmt(l.need_b) + ' B', label: 'tokens to read: ' + l.share_pct + ' % of ' + D.goal_t + ' T' },
+          { cls: '', value: l.pass_limit + ' passes', label: 'pass limit (proposal)' },
+          { cls: 'f-s1', value: fmt(l.native_build_b) + ' B unique · ' + pct(x.a), label: 'native text in the first accepted build' },
+          { cls: 'f-s3', value: fmt(l.native_other_b) + ' B unique · ' + pct(x.b), label: 'native text collected, not in a build yet' },
+          { cls: 'f-other', value: fmt(l.need_b * x.c / 100) + ' B · ' + pct(x.c), label: 'not covered by native text' }
+        ],
+        aria: l.name + ': need ' + fmt(l.need_b) + ' billion tokens. Native text in the first accepted build covers ' + pct(x.a) + ', native text that is not in a build yet ' + pct(x.b) + ', not covered by native text ' + pct(x.c) + '.'
+      };
+    });
+    return {
+      label: 'Part of the need of each target language that native text can carry',
+      rows: rows, max: 100, axisTitle: 'Share of the need of the language, %', tickFmt: function (t) { return t + ' %'; },
+      legend: K.map(function (k) { return { cls: k.cls, label: k.label }; }),
+      note: D.native_note,
+      table: {
+        caption: 'Need and native text for each target language. Tokens in B (billion). A covered share is the unique tokens times the pass limit, divided by the need.',
+        cols: ['Language', 'Share in the plan', 'Need (tokens to read)', 'Pass limit', 'Native text in the first accepted build (unique)', 'Native text not in a build yet (unique)', 'Covered by the build', 'Covered by all native text', 'Not covered by native text'],
+        rows: L.map(function (x) {
+          var l = x.l;
+          return [l.name, l.share_pct + ' %', fmt(l.need_b), String(l.pass_limit), fmt(l.native_build_b), fmt(l.native_other_b), pct(x.a), pct(x.a + x.b), pct(x.c)];
+        })
+      }
+    };
+  });
+
   /* redraw on width change */
   if (window.ResizeObserver) {
     var pending = false;
@@ -702,6 +783,7 @@
         if (ok) n++;
       });
       table.classList.toggle('filtered', terms.length > 0);
+      if (terms.length) bodies.forEach(function (tb) { fold(tb, false); });
       bodies.forEach(function (tb) {
         var any = rows.some(function (r) { return r.dataset.group === tb.dataset.group && !r.hidden; });
         tb.hidden = !any && st.view !== 'flat';
@@ -735,11 +817,15 @@
     bodies.forEach(function (tb) {
       tb.querySelector('tr.group-row button').addEventListener('click', function () { fold(tb, !tb.classList.contains('folded')); });
     });
-    document.getElementById('ds-fold').addEventListener('click', function () {
+    var foldBtn = document.getElementById('ds-fold');
+    foldBtn.addEventListener('click', function () {
       var allFolded = bodies.every(function (tb) { return tb.classList.contains('folded'); });
       bodies.forEach(function (tb) { fold(tb, !allFolded); });
-      this.textContent = allFolded ? 'Fold all groups' : 'Open all groups';
+      foldBtn.textContent = allFolded ? 'Fold all groups' : 'Open all groups';
     });
+    /* At the start the groups are folded: the group lines give the overview. */
+    bodies.forEach(function (tb) { fold(tb, true); });
+    foldBtn.textContent = 'Open all groups';
   })();
 
   /* ---------- decision cards: filter by area ---------- */
@@ -756,6 +842,23 @@
         status.textContent = n + ' of ' + cards.length + ' decisions shown';
       });
     });
+    /* open or close all cards; a link to a card opens it */
+    var all = document.getElementById('dec-open');
+    if (all) all.addEventListener('click', function () {
+      var open = all.getAttribute('aria-pressed') !== 'true';
+      cards.forEach(function (c) { var d = c.querySelector('details'); if (d) d.open = open; });
+      all.setAttribute('aria-pressed', open ? 'true' : 'false');
+      all.textContent = open ? 'Close all cards' : 'Open all cards';
+    });
+    function openTarget() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      var el = document.getElementById(id);
+      var d = el && el.querySelector && el.matches('.card') ? el.querySelector('details') : null;
+      if (d) d.open = true;
+    }
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
   })();
 
   /* ---------- colour theme: follows the system; the buttons set it by hand ---------- */

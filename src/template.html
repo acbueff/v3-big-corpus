@@ -41,6 +41,7 @@
 <nav class="toc" aria-label="Sections of the page">
   <div class="wrap">
     <ul>
+      <li><a href="#state">State</a></li>
       <li><a href="#numbers">Key numbers</a></li>
       <li><a href="#supply">Supply and need</a></li>
       <li><a href="#datasets">Data sets</a></li>
@@ -59,7 +60,7 @@
 
 <section id="summary" class="intro" aria-label="Summary">
 {{INTRO}}
-  <p class="jump"><a class="btn" href="#selection">What goes into data_v8</a> <a class="btn" href="#decisions">The open decisions</a></p>
+  <p class="jump"><a class="btn" href="#state">State of the data</a> <a class="btn" href="#selection">What goes into data_v8</a> <a class="btn" href="#decisions">The open decisions</a></p>
   <p class="note">{{UNITS_NOTE}}</p>
   <details class="fold">
     <summary>Terms on this page</summary>
@@ -67,6 +68,11 @@
 {{TERMS}}
     </div>
   </details>
+</section>
+
+<section id="state">
+  <h2>State of the data on {{STATE_DATE}}</h2>
+{{STATE}}
 </section>
 
 <section id="numbers">
@@ -105,6 +111,9 @@
     <div class="alt" id="alt-supply" hidden></div>
   </figure>
 {{SUPPLY_NOTES}}
+  <div class="charts" style="margin-top:14px">
+{{NATIVE_CHART}}
+  </div>
 </section>
 
 <section id="datasets">

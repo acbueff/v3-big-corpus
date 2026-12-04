@@ -1,0 +1,201 @@
+{
+ "state": "4 December 2026",
+ "lead": "The picture in short: one build of training streams is accepted, the labels for the newer sources are in work, and a training run cannot start yet.",
+ "cards": [
+  {
+   "state": "done",
+   "value": "{build_tokens_t}",
+   "unit": "T",
+   "label": "tokens are in the first accepted build of training streams",
+   "text": "Sources collected in October, documents without a personal-data flag, rules of 28 November 2026: {build_streams} streams, {build_documents_b} B documents. Each file is equal to the plan."
+  },
+  {
+   "state": "running",
+   "value": "49",
+   "unit": "%",
+   "label": "of the parts of the sources collected in November have Propella labels",
+   "text": "9,022 of 18,300 parts. The GPU jobs run again since 4 December 2026. The labels for the translated text started on the same day."
+  },
+  {
+   "state": "waiting",
+   "value": "Not yet",
+   "unit": "",
+   "label": "ready for a training run of {goal_t} T tokens",
+   "text": "The first build is the baseline. The points of the list below must be complete before a long run starts."
+  }
+ ],
+ "ready_title": "Before a training run of {goal_t} T tokens can start",
+ "ready": [
+  {
+   "state": "running",
+   "name": "Labels for the newer sources",
+   "text": "Propella and GLiNER labels for the sources collected in November and for the translated text. The GPU jobs run."
+  },
+  {
+   "state": "waiting",
+   "name": "Replacement of personal data",
+   "text": "Documents with a personal-data flag wait for this step: about 342 B tokens in the target languages. A second build follows."
+  },
+  {
+   "state": "waiting",
+   "name": "Reader of the training code",
+   "text": "A corrected reader exists and is tested on one machine. A rehearsal with the final settings on the two computing sites is necessary (decisions B8 and D2)."
+  },
+  {
+   "state": "waiting",
+   "name": "Rule for the hits of the term scan",
+   "text": "The samples for the judging are drawn. The judging has not started, and the removal rule comes after it."
+  },
+  {
+   "state": "open",
+   "name": "Decisions on the mix",
+   "text": "B2 to B9, D5 and N1 to N4. The experiments of the partners and your feedback go into these decisions."
+  }
+ ],
+ "ready_note": "An independent review of 4 December 2026 checked the accepted build and the corrected numbers. It asks for these points before a long training run starts.",
+ "news_title": "New since 3 December 2026",
+ "news": [
+  "The GPU nodes are in service again, and the Propella labels for the translated text started.",
+  "Icelandic Dynaword collection, complete comparison: 0.884 B of 1.911 B tokens are not held by the pool; 0.815 B of them are forum posts and blogs (decisions N1 and N2).",
+  "Two new decisions: D5 (which code text gets Propella labels) and N4 (use of the labels of the publisher).",
+  "Tests of the reader of the training code: a pass limit is an average, not a limit for each document (decision B8).",
+  "The order of the GPU work changed: text of the groups that lack supply goes first, and most of the open code text waits for decision D5."
+ ],
+ "track_title": "How far each batch of sources is",
+ "track_lead": "Each row is one batch of sources. Each column is one phase of the processing; a small square is one step of Table 3 in the section \"Processing state\".",
+ "phases": [
+  {
+   "key": "collect",
+   "name": "Collection",
+   "steps": [
+    "Collection"
+   ]
+  },
+  {
+   "key": "dedup",
+   "name": "Duplicates and opt-out",
+   "steps": [
+    "Exact duplicates",
+    "Near duplicates",
+    "Opt-out match"
+   ]
+  },
+  {
+   "key": "labels",
+   "name": "Labels and scans",
+   "steps": [
+    "Benchmark-text scan",
+    "Propella labels",
+    "GLiNER for flagged documents",
+    "JQL quality score",
+    "Term scan"
+   ]
+  },
+  {
+   "key": "streams",
+   "name": "Training streams",
+   "steps": [
+    "Label tables",
+    "Build of training streams",
+    "Audit"
+   ]
+  },
+  {
+   "key": "replace",
+   "name": "Replacement of personal data",
+   "steps": [
+    "Replacement of personal data"
+   ]
+  }
+ ],
+ "track_result": {
+  "october": "{build_tokens_t} T tokens are in the accepted build",
+  "november": "Not in a build yet",
+  "dynaword": "Not in a build yet; candidates"
+ },
+ "build_by_group_b": {
+  "code": 108.661,
+  "target": 939.96,
+  "pdf": 280.079,
+  "synth": 1815.963,
+  "web": 2006.266,
+  "fmt": 153.476,
+  "maths": 27.483,
+  "other": 499.219
+ },
+ "state_chart": {
+  "title": "Where the text of each group stands",
+  "sub": "Unique tokens of the pool for each group of the training plan, by state of the processing. State of {state_date}.",
+  "note": "Not in the first build: documents that a rule removes, documents with a personal-data flag (they wait for the replacement), and a small rest without labels. The Dynaword collections are not in these numbers."
+ },
+ "native_chart": {
+  "title": "Target languages: how much of the need can native text carry?",
+  "sub": "For a run of {goal_t} T tokens, with the shares of the plan of 6 November 2026 and the pass limits 2, Icelandic 3 and Faroese 5. Shares and pass limits are proposals (decisions B8 and B9).",
+  "note": "The rest of a bar is the part of the need that native text cannot carry at these pass limits. It needs translated or synthetic text, more passes, or a smaller share (decisions B4, B8, B9). Native text that is not in a build yet waits for labels, for the replacement of personal data, or for a decision; a part of it will not pass the rules. For Dutch, Swedish and Norwegian this part holds Dynaword text counted with the provisional overlap measure.",
+  "rows": [
+   {
+    "key": "deu",
+    "name": "German",
+    "share_pct": 6.7,
+    "need_b": 670.0,
+    "pass_limit": 2,
+    "native_build_b": 528.904,
+    "native_other_b": 320.159
+   },
+   {
+    "key": "nld",
+    "name": "Dutch",
+    "share_pct": 3.8,
+    "need_b": 380.0,
+    "pass_limit": 2,
+    "native_build_b": 136.922,
+    "native_other_b": 70.203
+   },
+   {
+    "key": "swe",
+    "name": "Swedish",
+    "share_pct": 3.8,
+    "need_b": 380.0,
+    "pass_limit": 2,
+    "native_build_b": 84.511,
+    "native_other_b": 58.887
+   },
+   {
+    "key": "dan",
+    "name": "Danish",
+    "share_pct": 2.9,
+    "need_b": 290.0,
+    "pass_limit": 2,
+    "native_build_b": 53.648,
+    "native_other_b": 26.384
+   },
+   {
+    "key": "nor",
+    "name": "Norwegian",
+    "share_pct": 5.4,
+    "need_b": 540.0,
+    "pass_limit": 2,
+    "native_build_b": 39.591,
+    "native_other_b": 33.486
+   },
+   {
+    "key": "isl",
+    "name": "Icelandic",
+    "share_pct": 3.0,
+    "need_b": 300.0,
+    "pass_limit": 3,
+    "native_build_b": 8.624,
+    "native_other_b": 4.631
+   },
+   {
+    "key": "fao",
+    "name": "Faroese",
+    "share_pct": 0.33,
+    "need_b": 33.0,
+    "pass_limit": 5,
+    "native_build_b": 0.151,
+    "native_other_b": 0.346
+   }
+  ]
+ }
+}

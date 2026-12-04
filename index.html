@@ -449,6 +449,65 @@ footer h2 { font-size: 1rem; color: var(--ink); margin-bottom: 8px; }
 footer ul { margin: 0 0 12px; padding-left: 18px; }
 footer p { max-width: 90ch; }
 
+/* State of the data: status cards, check list, news, track of each batch */
+.scards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; padding: 0; margin: 12px 0 12px; list-style: none; }
+.scard { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--axis); border-radius: 10px; padding: 12px 16px; box-shadow: var(--shadow); }
+.scard.s-done { border-top-color: var(--good); }
+.scard.s-running { border-top-color: var(--run); }
+.scard.s-waiting { border-top-color: var(--ink-2); }
+.scard .v { font-size: 2.1rem; font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; margin-top: 10px; }
+.scard .v .u { font-size: 1.15rem; font-weight: 600; margin-left: 3px; }
+.scard .l { font-size: 0.98rem; font-weight: 600; margin-top: 4px; }
+.scard .d { font-size: 0.875rem; color: var(--ink-2); margin: 6px 0 0; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 4px; }
+@media (min-width: 900px) { .two-col { grid-template-columns: 3fr 2fr; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.panel h3 { font-size: 1rem; margin-bottom: 6px; }
+.panel .note { margin: 8px 0 0; }
+.checks { list-style: none; padding: 0; margin: 0; }
+.checks li { display: grid; grid-template-columns: 96px 1fr; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--line); align-items: start; }
+.checks li:first-child { border-top: 0; }
+.checks .cn { display: block; font-weight: 600; font-size: 0.94rem; }
+.checks .ct { display: block; font-size: 0.875rem; color: var(--ink-2); }
+.news { margin: 0; padding-left: 18px; font-size: 0.92rem; }
+.news li { margin-bottom: 7px; }
+.h-sub { font-size: 1.05rem; margin: 22px 0 4px; }
+.dot { display: inline-block; width: 13px; height: 13px; border-radius: 3px; border: 2px solid var(--ink-2); box-sizing: border-box; vertical-align: -2px; background: transparent; }
+.dot.done { background: var(--good); border-color: var(--good); }
+.dot.running { border-color: var(--run); background: linear-gradient(90deg, var(--run) 50%, transparent 50%); }
+.dot.not_needed { border-color: transparent; background: linear-gradient(var(--ink-2), var(--ink-2)) center / 9px 2px no-repeat; }
+.keylist .dot { margin-right: -2px; }
+table.track { min-width: 900px; }
+table.track th[scope="row"] { min-width: 170px; }
+table.track th[scope="row"] .bd { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.8rem; margin-top: 2px; }
+table.track .dots { display: flex; gap: 4px; margin: 8px 0 5px; }
+table.track .tr-count, table.track .tr-open { display: block; font-size: 0.8rem; color: var(--ink-2); }
+table.track .tr-res { font-weight: 600; min-width: 140px; }
+#state figure.chart { margin-top: 16px; }
+@media (max-width: 700px) {
+  /* stacked: one block for each batch, the phase name before each state */
+  table.track { min-width: 0; display: block; }
+  table.track thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.track tbody, table.track tr, table.track th, table.track td { display: block; }
+  table.track th[scope="row"] { background: var(--surface-2); }
+  table.track td { border-top: 1px solid var(--line); min-width: 0; }
+  table.track td::before { content: attr(data-phase); display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+  table.track .dots { display: inline-flex; margin: 0 0 0 8px; vertical-align: middle; }
+}
+
+/* Decision cards that fold: the question and the short proposal are always visible */
+.card details > summary { display: flex; gap: 8px; align-items: baseline; cursor: pointer; list-style: none; }
+.card details > summary::-webkit-details-marker { display: none; }
+.card details > summary::after { content: "Details"; margin-left: 8px; font-size: 0.78rem; color: var(--accent); white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+.card details[open] > summary::after { content: "Close"; }
+.card details > summary h3 { flex: 1 1 auto; }
+.card details > summary .ca { margin-left: 0; }
+.card .cshort { margin: 8px 0 0; font-size: 0.9rem; }
+.card details[open] ~ .cshort { display: none; }
+.card:has(details[open]) { grid-column: 1 / -1; }
+.card details[open] dl { max-width: 100ch; }
+@media print { .card details > summary::after { content: ""; } }
+
 @media print {
   .toc, .theme, .tools, .ctl, .tip, .skip { display: none !important; }
   body { background: #fff; }
@@ -463,7 +522,7 @@ footer p { max-width: 90ch; }
   <div class="wrap">
     <p class="eyebrow">TrustLLM · Work package 2 · Data status for the project partners</p>
     <h1>V3-BIG pretraining corpus</h1>
-    <p class="dates">State of the page: 4 December 2026, 13:40 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of 25 November 2026.</p>
+    <p class="dates">State of the page: 4 December 2026, 14:54 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of 25 November 2026.</p>
     <div class="theme">
       <div class="seg" id="theme" role="group" aria-label="Colour theme">
         <button type="button" data-v="auto" aria-pressed="true">Auto</button>
@@ -477,6 +536,7 @@ footer p { max-width: 90ch; }
 <nav class="toc" aria-label="Sections of the page">
   <div class="wrap">
     <ul>
+      <li><a href="#state">State</a></li>
       <li><a href="#numbers">Key numbers</a></li>
       <li><a href="#supply">Supply and need</a></li>
       <li><a href="#datasets">Data sets</a></li>
@@ -495,10 +555,8 @@ footer p { max-width: 90ch; }
 
 <section id="summary" class="intro" aria-label="Summary">
   <p>Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of 10 T tokens.</p>
-  <p>The pool of candidate sources holds 45 data sets with 15.04 B documents and 14.75 T tokens as collected. After the removal of duplicates, 12.08 T tokens are unique in the seven data groups of the training plan. This number is before the quality selection and before the safety filter.</p>
-  <p>Most steps of the sourcing and the processing have run. The first build of training streams was accepted on 2 December 2026: its files are equal to the plan, but it is not ready for training yet (decision D2). The term scan is complete for the sources collected in October and November. The five new Dynaword collections are collected. Their overlap with the text of the pool is measured with a provisional method, which is not reliable for short text (decision N2). A part of the GPU labels is open: these jobs are in the queue of the GPU system.</p>
-  <p>The last points are decisions: what stays in data_v8, the training corpus. data_v8 will be the primary source for the selection of the V3-BIG pretraining corpus. The section &quot;What goes into data_v8&quot; shows what is settled and what waits for a decision. The lead of work package 2 asks the partners for feedback on the open decisions.</p>
-  <p class="jump"><a class="btn" href="#selection">What goes into data_v8</a> <a class="btn" href="#decisions">The open decisions</a></p>
+  <p>This page shows what is collected, how far the processing is, what goes into the training corpus data_v8, and which decisions are open. The pool of candidate sources holds 45 data sets with 14.75 T tokens as collected; 12.08 T tokens are unique in the seven data groups of the training plan, before the quality selection and the safety filter. The lead of work package 2 asks the partners for feedback on the open decisions.</p>
+  <p class="jump"><a class="btn" href="#state">State of the data</a> <a class="btn" href="#selection">What goes into data_v8</a> <a class="btn" href="#decisions">The open decisions</a></p>
   <p class="note">Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.</p>
   <details class="fold">
     <summary>Terms on this page</summary>
@@ -525,6 +583,48 @@ footer p { max-width: 90ch; }
       </dl>
     </div>
   </details>
+</section>
+
+<section id="state">
+  <h2>State of the data on 4 December 2026</h2>
+  <p class="lead">The picture in short: one build of training streams is accepted, the labels for the newer sources are in work, and a training run cannot start yet.</p>
+  <ul class="scards">
+    <li class="scard s-done"><span class="chip done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><div class="v">5.83<span class="u">T</span></div><div class="l">tokens are in the first accepted build of training streams</div><p class="d">Sources collected in October, documents without a personal-data flag, rules of 28 November 2026: 89 streams, 8.96 B documents. Each file is equal to the plan.</p></li>
+    <li class="scard s-running"><span class="chip running"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Running</span><div class="v">49<span class="u">%</span></div><div class="l">of the parts of the sources collected in November have Propella labels</div><p class="d">9,022 of 18,300 parts. The GPU jobs run again since 4 December 2026. The labels for the translated text started on the same day.</p></li>
+    <li class="scard s-waiting"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><div class="v">Not yet</div><div class="l">ready for a training run of 10 T tokens</div><p class="d">The first build is the baseline. The points of the list below must be complete before a long run starts.</p></li>
+  </ul>
+  <div class="two-col">
+    <div class="panel"><h3>Before a training run of 10 T tokens can start</h3><ul class="checks">
+      <li><span class="chip running"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Running</span><span><span class="cn">Labels for the newer sources</span><span class="ct">Propella and GLiNER labels for the sources collected in November and for the translated text. The GPU jobs run.</span></span></li>
+      <li><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span><span class="cn">Replacement of personal data</span><span class="ct">Documents with a personal-data flag wait for this step: about 342 B tokens in the target languages. A second build follows.</span></span></li>
+      <li><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span><span class="cn">Reader of the training code</span><span class="ct">A corrected reader exists and is tested on one machine. A rehearsal with the final settings on the two computing sites is necessary (decisions B8 and D2).</span></span></li>
+      <li><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span><span class="cn">Rule for the hits of the term scan</span><span class="ct">The samples for the judging are drawn. The judging has not started, and the removal rule comes after it.</span></span></li>
+      <li><span class="chip open"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></svg>Open</span><span><span class="cn">Decisions on the mix</span><span class="ct">B2 to B9, D5 and N1 to N4. The experiments of the partners and your feedback go into these decisions.</span></span></li>
+    </ul><p class="note">An independent review of 4 December 2026 checked the accepted build and the corrected numbers. It asks for these points before a long training run starts.</p></div>
+    <div class="panel"><h3>New since 3 December 2026</h3><ul class="news"><li>The GPU nodes are in service again, and the Propella labels for the translated text started.</li><li>Icelandic Dynaword collection, complete comparison: 0.884 B of 1.911 B tokens are not held by the pool; 0.815 B of them are forum posts and blogs (decisions N1 and N2).</li><li>Two new decisions: D5 (which code text gets Propella labels) and N4 (use of the labels of the publisher).</li><li>Tests of the reader of the training code: a pass limit is an average, not a limit for each document (decision B8).</li><li>The order of the GPU work changed: text of the groups that lack supply goes first, and most of the open code text waits for decision D5.</li></ul></div>
+  </div>
+  <h3 class="h-sub" id="track-h">How far each batch of sources is</h3>
+  <p class="note">Each row is one batch of sources. Each column is one phase of the processing; a small square is one step of Table 3 in the section &quot;Processing state&quot;.</p>
+  <ul class="keylist"><li><span class="dot done" aria-hidden="true"></span>Done</li><li><span class="dot running" aria-hidden="true"></span>Running</li><li><span class="dot waiting" aria-hidden="true"></span>Waiting</li><li><span class="dot not_needed" aria-hidden="true"></span>Not needed</li></ul>
+  <div class="tablewrap" role="region" aria-labelledby="track-h" tabindex="0"><table class="plain track" role="table" aria-labelledby="track-h">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Batch of sources</th><th scope="col" role="columnheader">1. Collection</th><th scope="col" role="columnheader">2. Duplicates and opt-out</th><th scope="col" role="columnheader">3. Labels and scans</th><th scope="col" role="columnheader">4. Training streams</th><th scope="col" role="columnheader">5. Replacement of personal data</th><th scope="col" role="columnheader">Result</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">Sources collected in October<span class="bd">27 data sets, 10.94 B documents</span></th><td role="cell" data-phase="1. Collection"><span class="chip done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><span class="dots" aria-hidden="true"><span class="dot done" title="Collection: Done"></span></span></td><td role="cell" data-phase="2. Duplicates and opt-out"><span class="chip done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><span class="dots" aria-hidden="true"><span class="dot done" title="Exact duplicates: Done"></span><span class="dot done" title="Near duplicates: Done"></span><span class="dot done" title="Opt-out match: Done"></span></span><span class="tr-count">3 of 3 steps complete</span></td><td role="cell" data-phase="3. Labels and scans"><span class="chip running"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Running</span><span class="dots" aria-hidden="true"><span class="dot done" title="Benchmark-text scan: Done"></span><span class="dot running" title="Propella labels: Running"></span><span class="dot running" title="GLiNER for flagged documents: Running"></span><span class="dot done" title="JQL quality score: Done"></span><span class="dot done" title="Term scan: Done"></span></span><span class="tr-count">3 of 5 steps complete</span><span class="tr-open">Open: Propella labels, GLiNER for flagged documents</span></td><td role="cell" data-phase="4. Training streams"><span class="chip done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><span class="dots" aria-hidden="true"><span class="dot done" title="Label tables: Done"></span><span class="dot done" title="Build of training streams: Done"></span><span class="dot done" title="Audit: Done"></span></span><span class="tr-count">3 of 3 steps complete</span></td><td role="cell" data-phase="5. Replacement of personal data"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span class="dots" aria-hidden="true"><span class="dot waiting" title="Replacement of personal data: Waiting"></span></span></td><td role="cell" class="tr-res" data-phase="Result">5.83 T tokens are in the accepted build</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Sources collected in November<span class="bd">18 data sets, 4.10 B documents</span></th><td role="cell" data-phase="1. Collection"><span class="chip done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><span class="dots" aria-hidden="true"><span class="dot done" title="Collection: Done"></span></span></td><td role="cell" data-phase="2. Duplicates and opt-out"><span class="chip running"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Running</span><span class="dots" aria-hidden="true"><span class="dot done" title="Exact duplicates: Done"></span><span class="dot waiting" title="Near duplicates: Waiting"></span><span class="dot done" title="Opt-out match: Done"></span></span><span class="tr-count">2 of 3 steps complete</span><span class="tr-open">Open: Near duplicates</span></td><td role="cell" data-phase="3. Labels and scans"><span class="chip running"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Running</span><span class="dots" aria-hidden="true"><span class="dot done" title="Benchmark-text scan: Done"></span><span class="dot running" title="Propella labels: Running"></span><span class="dot waiting" title="GLiNER for flagged documents: Waiting"></span><span class="dot done" title="JQL quality score: Done"></span><span class="dot done" title="Term scan: Done"></span></span><span class="tr-count">3 of 5 steps complete</span><span class="tr-open">Open: Propella labels, GLiNER for flagged documents</span></td><td role="cell" data-phase="4. Training streams"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span class="dots" aria-hidden="true"><span class="dot waiting" title="Label tables: Waiting"></span><span class="dot waiting" title="Build of training streams: Waiting"></span><span class="dot waiting" title="Audit: Waiting"></span></span><span class="tr-count">0 of 3 steps complete</span></td><td role="cell" data-phase="5. Replacement of personal data"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span class="dots" aria-hidden="true"><span class="dot waiting" title="Replacement of personal data: Waiting"></span></span></td><td role="cell" class="tr-res" data-phase="Result">Not in a build yet</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Dynaword collections<span class="bd">5 collections, downloaded on 2 December</span></th><td role="cell" data-phase="1. Collection"><span class="chip done"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span><span class="dots" aria-hidden="true"><span class="dot done" title="Collection: Done"></span></span></td><td role="cell" data-phase="2. Duplicates and opt-out"><span class="chip running"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>Running</span><span class="dots" aria-hidden="true"><span class="dot running" title="Exact duplicates: Running"></span><span class="dot running" title="Near duplicates: Running"></span><span class="dot not_needed" title="Opt-out match: Not needed"></span></span><span class="tr-count">0 of 2 steps complete</span><span class="tr-open">Open: Exact duplicates, Near duplicates</span></td><td role="cell" data-phase="3. Labels and scans"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span class="dots" aria-hidden="true"><span class="dot waiting" title="Benchmark-text scan: Waiting"></span><span class="dot waiting" title="Propella labels: Waiting"></span><span class="dot waiting" title="GLiNER for flagged documents: Waiting"></span><span class="dot waiting" title="JQL quality score: Waiting"></span><span class="dot waiting" title="Term scan: Waiting"></span></span><span class="tr-count">0 of 5 steps complete</span></td><td role="cell" data-phase="4. Training streams"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span class="dots" aria-hidden="true"><span class="dot waiting" title="Label tables: Waiting"></span><span class="dot waiting" title="Build of training streams: Waiting"></span><span class="dot waiting" title="Audit: Waiting"></span></span><span class="tr-count">0 of 3 steps complete</span></td><td role="cell" data-phase="5. Replacement of personal data"><span class="chip waiting"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Waiting</span><span class="dots" aria-hidden="true"><span class="dot waiting" title="Replacement of personal data: Waiting"></span></span></td><td role="cell" class="tr-res" data-phase="Result">Not in a build yet; candidates</td></tr>
+    </tbody></table></div>
+  <p class="note">The notes for each step are in Table 3, in the section <a href="#processing">Processing state</a>.</p>
+  <figure class="chart" id="chart-state">
+    <figcaption><h3>Where the text of each group stands</h3><p>Unique tokens of the pool for each group of the training plan, by state of the processing. State of 4 December 2026.</p></figcaption>
+    <div class="ctl"><div class="ctl-item"><span class="ctl-label" id="l-chart-state-mode">Show</span><div class="seg" data-ctl="mode" role="group" aria-labelledby="l-chart-state-mode"><button type="button" data-v="tokens" aria-pressed="true">Tokens</button><button type="button" data-v="share" aria-pressed="false">Share of each group</button></div></div></div>
+    <ul class="legend"></ul>
+    <div class="plot"></div>
+    <div class="chart-foot">
+      <p class="note chart-note"></p>
+      <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-chart-state">Show the numbers as a table</button>
+    </div>
+    <div class="alt" id="alt-chart-state" hidden></div>
+  </figure>
 </section>
 
 <section id="numbers">
@@ -573,6 +673,19 @@ footer p { max-width: 90ch; }
   <p class="note">At the goal of 10 T tokens, code, synthetic English web text and English PDFs are sufficient. Organic English web text, maths, formatted data and the target languages need repeats or more data.</p>
   <p class="note">Without the DCLM web text, which is a candidate (decision B2), the seven groups hold 10.9 T unique tokens. Held, but not counted in the seven groups: Nemotron-CC v2, Translated-Diverse-QA (511 B) and Other Germanic and mixed text (data_v4) (5.21 B).</p>
   <p class="note">The unique counts of the sources collected in November are after the exact-duplicate check. Their opt-out hits (24.6 M documents) are not subtracted yet, and the near-duplicate check of their target-language text is not done.</p>
+  <div class="charts" style="margin-top:14px">
+  <figure class="chart" id="chart-native">
+    <figcaption><h3>Target languages: how much of the need can native text carry?</h3><p>For a run of 10 T tokens, with the shares of the plan of 6 November 2026 and the pass limits 2, Icelandic 3 and Faroese 5. Shares and pass limits are proposals (decisions B8 and B9).</p></figcaption>
+
+    <ul class="legend"></ul>
+    <div class="plot"></div>
+    <div class="chart-foot">
+      <p class="note chart-note"></p>
+      <button type="button" class="btn alt-btn" aria-expanded="false" aria-controls="alt-chart-native">Show the numbers as a table</button>
+    </div>
+    <div class="alt" id="alt-chart-native" hidden></div>
+  </figure>
+  </div>
 </section>
 
 <section id="datasets">
@@ -1274,7 +1387,7 @@ footer p { max-width: 90ch; }
 
 <section id="decisions">
   <h2>Decisions: feedback from the partners</h2>
-  <p class="lead">These decisions are open: the lead of work package 2 has not decided them. They decide what a training run takes from data_v8. Each card gives the question, the options, the proposal of work package 2 at this time, and what the decision changes. A proposal is not a decision. An independent review of 3 December 2026 changed the proposals for D2, N1, N2, B5, B8, B9, C2 and C3. A second review of the same day found further limits in the corrected overlap measure and in the reader; the cards D2, B8, B9, N1 and N2 name them. The identifiers are the numbers of the decision record (B: quality and mix, C: new text, D: build and run) and N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline. C5 (JQL scores for the target-language sources of November) is closed: the scores are complete. New on 4 December 2026: decision D5 (which code text gets Propella labels) and decision N4 (use of the labels of the publisher).</p>
+  <p class="lead">These decisions are open: the lead of work package 2 has not decided them. They decide what a training run takes from data_v8. Each card gives the question and the proposal of work package 2 at this time. &quot;Details&quot; opens the options and what the decision changes. A proposal is not a decision. The identifiers are the numbers of the decision record: B for quality and mix, C for new text, D for build and run, N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline. Independent reviews of 3 and 4 December 2026 changed several proposals; the cards name the changes. New on 4 December 2026: D5 and N4.</p>
   <div class="callout">
     <p><strong>Give feedback as a GitHub issue in the repository of this page.</strong> <a href="https://github.com/acbueff/v3-big-corpus/issues">https://github.com/acbueff/v3-big-corpus/issues</a></p>
     <ul><li>Open one issue for each decision. Each card below has a link that starts an issue with the identifier of the decision in the title.</li><li>Write the option that you prefer and the reason. Evidence helps: a paper, an experiment, a number from your own data.</li><li>Proposals for sources that the table does not have are welcome, most of all for Icelandic, Faroese and Norwegian.</li><li>Do not put personal data or text from the corpus into an issue. The repository is public.</li></ul>
@@ -1290,187 +1403,248 @@ footer p { max-width: 90ch; }
         <button type="button" data-v="sources" aria-pressed="false">New sources (4)</button>
       </div>
     </div>
+    <button type="button" class="btn" id="dec-open" aria-pressed="false">Open all cards</button>
     <p class="count small" id="dec-count" role="status" aria-live="polite">20 of 20 decisions shown</p>
   </div>
   <ul class="cards">
     <li class="card" id="decision-B2" data-area="mix">
-      <div class="ch"><span class="cid">B2</span><h3>Which English web text goes into the mix?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Nemotron-CC v2 High-Quality only (609 B unique tokens)</li><li>plus Medium-High-Quality (488 B)</li><li>plus v2.1 Medium-Quality (51 B new tokens)</li><li>plus Dolma 3 DCLM (1,135 B)</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Build all four as separate streams. The experiments decide. The plan of the experiments must say which text takes the place of a family that a run leaves out, at equal compute.</dd>
-        <dt>What it changes</dt><dd>At 10 T, organic English web text needs 2,600 B tokens. The pool covers 0.9 of this need with DCLM and 0.44 without it. Our copy of DCLM has no URLs: an earlier build matched it against the opt-out registry of March 2026, and a new match is not possible with our copy.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B2</span><h3>Which English web text goes into the mix?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Nemotron-CC v2 High-Quality only (609 B unique tokens)</li><li>plus Medium-High-Quality (488 B)</li><li>plus v2.1 Medium-Quality (51 B new tokens)</li><li>plus Dolma 3 DCLM (1,135 B)</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Build all four as separate streams. The experiments decide. The plan of the experiments must say which text takes the place of a family that a run leaves out, at equal compute.</dd>
+          <dt>What it changes</dt><dd>At 10 T, organic English web text needs 2,600 B tokens. The pool covers 0.9 of this need with DCLM and 0.44 without it. Our copy of DCLM has no URLs: an earlier build matched it against the opt-out registry of March 2026, and a new match is not possible with our copy.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Build all four as separate streams; the experiments decide which of them a run uses.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B2%3A%20Which%20English%20web%20text%20goes%20into%20the%20mix%3F">Give feedback on B2</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B3" data-area="mix">
-      <div class="ch"><span class="cid">B3</span><h3>How much synthetic English text?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>0 % of the run</li><li>18 % of the run (the plan)</li><li>30 % of the run</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Keep High-Quality-Synthetic and Diverse-QA as separate streams and compare the three shares with equal organic text. Translated-Diverse-QA stays out of the first experiments, because it has many languages that are not target languages.</dd>
-        <dt>What it changes</dt><dd>V2-8B read 46 % synthetic text and NOLMA-8B read none. The pool holds 1,914 B unique synthetic tokens; 18 % of 10 T is 1,800 B.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B3</span><h3>How much synthetic English text?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>0 % of the run</li><li>18 % of the run (the plan)</li><li>30 % of the run</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Keep High-Quality-Synthetic and Diverse-QA as separate streams and compare the three shares with equal organic text. Translated-Diverse-QA stays out of the first experiments, because it has many languages that are not target languages.</dd>
+          <dt>What it changes</dt><dd>V2-8B read 46 % synthetic text and NOLMA-8B read none. The pool holds 1,914 B unique synthetic tokens; 18 % of 10 T is 1,800 B.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Keep High-Quality-Synthetic and Diverse-QA as separate streams and compare the three shares with equal organic text.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B3%3A%20How%20much%20synthetic%20English%20text%3F">Give feedback on B3</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B4" data-area="mix">
-      <div class="ch"><span class="cid">B4</span><h3>How much translated text for each target language?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>native text only</li><li>native text plus one third translated text</li><li>native text plus one half translated text</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Test these three arms, with Icelandic and Norwegian first, because they depend most on the translations. If the Icelandic share of 3.0 % stays a scenario (decision B9), add an arm with about 88 % translated text: the three arms do not test that mix. Measure on native text that the model did not see, and on EuroEval.</dd>
-        <dt>What it changes</dt><dd>The translations are 931 B of the 2,413 B unique target-language tokens. They more than double the text for Swedish, Danish and Norwegian, and they are almost all of the Icelandic text.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B4</span><h3>How much translated text for each target language?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>native text only</li><li>native text plus one third translated text</li><li>native text plus one half translated text</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Test these three arms, with Icelandic and Norwegian first, because they depend most on the translations. If the Icelandic share of 3.0 % stays a scenario (decision B9), add an arm with about 88 % translated text: the three arms do not test that mix. Measure on native text that the model did not see, and on EuroEval.</dd>
+          <dt>What it changes</dt><dd>The translations are 931 B of the 2,413 B unique target-language tokens. They more than double the text for Swedish, Danish and Norwegian, and they are almost all of the Icelandic text.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Test these three arms, with Icelandic and Norwegian first, because they depend most on the translations.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B4%3A%20How%20much%20translated%20text%20for%20each%20target%20language%3F">Give feedback on B4</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B5" data-area="mix">
-      <div class="ch"><span class="cid">B5</span><h3>Which code, and which quality score for code?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Stack-Edu only (as in V2-8B)</li><li>plus the top band of Common Pile Stack v2</li><li>plus Nemotron-CC-Code</li><li>plus the synthetic code of Nemotron</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Use the educational-value label of Propella as one provisional signal for the first quality bands of code, not as the only cut-off. Before it decides the selection, compare it with a score made for code (for example the scores of Stack-Edu), for each programming language and kind of file, and with a small coding evaluation. Keep the text that a first selection leaves out.</dd>
-        <dt>What it changes</dt><dd>The pool holds 3,588 B unique code tokens. The need at 10 T is 1,000 B, so a selection is necessary.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B5</span><h3>Which code, and which quality score for code?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Stack-Edu only (as in V2-8B)</li><li>plus the top band of Common Pile Stack v2</li><li>plus Nemotron-CC-Code</li><li>plus the synthetic code of Nemotron</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Use the educational-value label of Propella as one provisional signal for the first quality bands of code, not as the only cut-off. Before it decides the selection, compare it with a score made for code (for example the scores of Stack-Edu), for each programming language and kind of file, and with a small coding evaluation. Keep the text that a first selection leaves out.</dd>
+          <dt>What it changes</dt><dd>The pool holds 3,588 B unique code tokens. The need at 10 T is 1,000 B, so a selection is necessary.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Use the educational-value label of Propella as one provisional signal for the first quality bands of code, not as the only cut-off.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B5%3A%20Which%20code%2C%20and%20which%20quality%20score%20for%20code%3F">Give feedback on B5</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B6" data-area="mix">
-      <div class="ch"><span class="cid">B6</span><h3>Which maths sources?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>FineMath only (as before)</li><li>plus Nemotron-CC-Math</li><li>plus MegaMath</li><li>plus OpenMathInstruct-2</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Process OpenMathInstruct-2 (downloaded, not processed) as a separate candidate, so that it can be an arm of the experiment. Before it gets weight: check the quality of the solutions and the overlap with the evaluation sets.</dd>
-        <dt>What it changes</dt><dd>The pool holds 375 B unique maths tokens. The need at 10 T is 500 B: maths needs repeats or more data.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B6</span><h3>Which maths sources?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>FineMath only (as before)</li><li>plus Nemotron-CC-Math</li><li>plus MegaMath</li><li>plus OpenMathInstruct-2</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Process OpenMathInstruct-2 (downloaded, not processed) as a separate candidate, so that it can be an arm of the experiment. Before it gets weight: check the quality of the solutions and the overlap with the evaluation sets.</dd>
+          <dt>What it changes</dt><dd>The pool holds 375 B unique maths tokens. The need at 10 T is 500 B: maths needs repeats or more data.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Process OpenMathInstruct-2 (downloaded, not processed) as a separate candidate, so that it can be an arm of the experiment.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B6%3A%20Which%20maths%20sources%3F">Give feedback on B6</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B7" data-area="mix">
-      <div class="ch"><span class="cid">B7</span><h3>How much formatted and instruction-style data in the first phase?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>3 % in phase 1 (the plan: 3, 5 and 22 % in the three phases)</li><li>8 % in phase 1</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Process the tool-use data sets (downloaded, not processed) as separate candidates. Check the format of the tool calls on a sample first. One experiment compares 3 % with 8 % in phase 1.</dd>
-        <dt>What it changes</dt><dd>The pool holds 471 B unique tokens of this kind. The need at 10 T is 700 B.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B7</span><h3>How much formatted and instruction-style data in the first phase?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>3 % in phase 1 (the plan: 3, 5 and 22 % in the three phases)</li><li>8 % in phase 1</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Process the tool-use data sets (downloaded, not processed) as separate candidates. Check the format of the tool calls on a sample first. One experiment compares 3 % with 8 % in phase 1.</dd>
+          <dt>What it changes</dt><dd>The pool holds 471 B unique tokens of this kind. The need at 10 T is 700 B.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Process the tool-use data sets (downloaded, not processed) as separate candidates.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B7%3A%20How%20much%20formatted%20and%20instruction-style%20data%20in%20the%20first%20phase%3F">Give feedback on B7</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B8" data-area="mix">
-      <div class="ch"><span class="cid">B8</span><h3>How many passes over the same text are acceptable?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>The caps of NOLMA-8B: 2 passes, Icelandic 3, Faroese 5</li><li>higher caps, for example 4 passes</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Use the caps of NOLMA-8B (2 passes, Icelandic 3, Faroese 5) as enforced starting values in the tool that makes the mix. They prevent repeats by accident; they are not measured optima for this model. Count repeats across sources, restarts of the run, and synthetic text made from the same source text. Experiments can change the caps. A second independent review of 3 December 2026 showed a limit: a cap in the mix tool sets the average number of passes over a stream. At a fixed token budget some documents are read more often and some less often than the average. A hard limit for each document needs a change in the reader. Which of the two a cap means is an open part of this decision. Tests of 3 December 2026: at an average of 5 passes, single documents were read 4 to 7 times, and a very small stream was read more often than its weight says.</dd>
-        <dt>What it changes</dt><dd>At 10 T, organic English web text, maths, formatted data and the target languages need more than one pass. An independent review of 29 November 2026 asks for one cap policy before the token schedule for 10 T is made.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B8</span><h3>How many passes over the same text are acceptable?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>The caps of NOLMA-8B: 2 passes, Icelandic 3, Faroese 5</li><li>higher caps, for example 4 passes</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Use the caps of NOLMA-8B (2 passes, Icelandic 3, Faroese 5) as enforced starting values in the tool that makes the mix. They prevent repeats by accident; they are not measured optima for this model. Count repeats across sources, restarts of the run, and synthetic text made from the same source text. Experiments can change the caps. A second independent review of 3 December 2026 showed a limit: a cap in the mix tool sets the average number of passes over a stream. At a fixed token budget some documents are read more often and some less often than the average. A hard limit for each document needs a change in the reader. Which of the two a cap means is an open part of this decision. Tests of 3 December 2026: at an average of 5 passes, single documents were read 4 to 7 times, and a very small stream was read more often than its weight says.</dd>
+          <dt>What it changes</dt><dd>At 10 T, organic English web text, maths, formatted data and the target languages need more than one pass. An independent review of 29 November 2026 asks for one cap policy before the token schedule for 10 T is made.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Use the caps of NOLMA-8B (2 passes, Icelandic 3, Faroese 5) as enforced starting values in the tool that makes the mix.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B8%3A%20How%20many%20passes%20over%20the%20same%20text%20are%20acceptable%3F">Give feedback on B8</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-B9" data-area="mix">
-      <div class="ch"><span class="cid">B9</span><h3>Which shares for Icelandic and Faroese, against the supply?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Icelandic: keep 3.0 %, mostly with translated text</li><li>Icelandic: a lower share that native text can carry</li><li>Faroese: lower the share to about 0.08 %</li><li>Faroese: accept more than 5 passes</li><li>Faroese: make more than 1 B synthetic tokens</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Faroese: withdraw the share of 0.33 %. About 0.08 % is possible only when 1 B tokens of synthetic Faroese exist and pass the review; set the share from the text that is eligible then. Icelandic: 3.0 % is an upper scenario, not the standard mix, because it needs about 88 % translated text. Set the Icelandic share after the translation experiment (B4).</dd>
-        <dt>What it changes</dt><dd>The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. Faroese: the accepted first build holds 0.20 B Faroese tokens (0.15 B native, 0.05 B synthetic); at 5 passes that is about 1 B tokens, 0.01 % of the run. All Faroese text of the pool before the rules is 0.53 B tokens (0.05 B of them synthetic); at 5 passes that is at most 2.7 B tokens, 0.03 %. Only with 1 B tokens of reviewed synthetic Faroese is it about 7.5 B tokens, 0.075 % of the run and about one quarter of the target. Icelandic: with the caps of B8, native text gives about 37 B tokens (corrected on 3 December 2026; the earlier 41 to 49 B was too high), and the translations can add about 370 B. The pass numbers are averages over the documents of a stream. The Dynaword collections do not change this. Faroese collection, corrected measure: documents with 20.7 M tokens are below the overlap threshold against all text of the pool, and documents with 26.4 M tokens against the pool text that passes the rules. These are documents below a provisional threshold, not counts of new tokens, and they have not passed the rules yet. Icelandic collection, complete comparison: 0.069 B tokens outside the forum posts and blogs are retained, and 0.815 B tokens of forum posts and blogs (decision N1).</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">B9</span><h3>Which shares for Icelandic and Faroese, against the supply?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Icelandic: keep 3.0 %, mostly with translated text</li><li>Icelandic: a lower share that native text can carry</li><li>Faroese: lower the share to about 0.08 %</li><li>Faroese: accept more than 5 passes</li><li>Faroese: make more than 1 B synthetic tokens</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Faroese: withdraw the share of 0.33 %. About 0.08 % is possible only when 1 B tokens of synthetic Faroese exist and pass the review; set the share from the text that is eligible then. Icelandic: 3.0 % is an upper scenario, not the standard mix, because it needs about 88 % translated text. Set the Icelandic share after the translation experiment (B4).</dd>
+          <dt>What it changes</dt><dd>The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. Faroese: the accepted first build holds 0.20 B Faroese tokens (0.15 B native, 0.05 B synthetic); at 5 passes that is about 1 B tokens, 0.01 % of the run. All Faroese text of the pool before the rules is 0.53 B tokens (0.05 B of them synthetic); at 5 passes that is at most 2.7 B tokens, 0.03 %. Only with 1 B tokens of reviewed synthetic Faroese is it about 7.5 B tokens, 0.075 % of the run and about one quarter of the target. Icelandic: with the caps of B8, native text gives about 37 B tokens (corrected on 3 December 2026; the earlier 41 to 49 B was too high), and the translations can add about 370 B. The pass numbers are averages over the documents of a stream. The Dynaword collections do not change this. Faroese collection, corrected measure: documents with 20.7 M tokens are below the overlap threshold against all text of the pool, and documents with 26.4 M tokens against the pool text that passes the rules. These are documents below a provisional threshold, not counts of new tokens, and they have not passed the rules yet. Icelandic collection, complete comparison: 0.069 B tokens outside the forum posts and blogs are retained, and 0.815 B tokens of forum posts and blogs (decision N1).</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Faroese: withdraw the share of 0.33 % and set it from the text that is eligible. Icelandic: 3.0 % is an upper scenario that needs mostly translated text.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=B9%3A%20Which%20shares%20for%20Icelandic%20and%20Faroese%2C%20against%20the%20supply%3F">Give feedback on B9</a> <span class="small">(Mix)</span></p>
     </li>
     <li class="card" id="decision-C2" data-area="text">
-      <div class="ch"><span class="cid">C2</span><h3>Do we translate text into Faroese?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>A small quality pilot with the OPUS-MT model for English to the Nordic languages (Helsinki-NLP/opus-mt-tc-big-en-gmq), which lists Faroese as a target language</li><li>no Faroese translations</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Start small. A native speaker reviews a few hundred translated examples from several domains. If the quality is acceptable, a trial of 1 to 5 M tokens goes through the whole pipeline. A pilot of 1 B tokens comes only after these steps.</dd>
-        <dt>What it changes</dt><dd>Faroese has 0.53 B unique tokens in the pool and no translated text. A candidate model exists: its model card lists Faroese as a target language, states the licence CC-BY 4.0, and gives one English-to-Faroese score (BLEU 18.3 on 294 test sentences). Its quality on the text of this corpus is not known. Already decided on 28 November 2026: the synthetic Faroese text grows from 0.05 B to about 1 B tokens. The pilot has not run, and a native reviewer is not named yet.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">C2</span><h3>Do we translate text into Faroese?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>A small quality pilot with the OPUS-MT model for English to the Nordic languages (Helsinki-NLP/opus-mt-tc-big-en-gmq), which lists Faroese as a target language</li><li>no Faroese translations</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Start small. A native speaker reviews a few hundred translated examples from several domains. If the quality is acceptable, a trial of 1 to 5 M tokens goes through the whole pipeline. A pilot of 1 B tokens comes only after these steps.</dd>
+          <dt>What it changes</dt><dd>Faroese has 0.53 B unique tokens in the pool and no translated text. A candidate model exists: its model card lists Faroese as a target language, states the licence CC-BY 4.0, and gives one English-to-Faroese score (BLEU 18.3 on 294 test sentences). Its quality on the text of this corpus is not known. Already decided on 28 November 2026: the synthetic Faroese text grows from 0.05 B to about 1 B tokens. The pilot has not run, and a native reviewer is not named yet.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Start small: a native speaker reviews a few hundred translated examples; then a trial of 1 to 5 M tokens.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=C2%3A%20Do%20we%20translate%20text%20into%20Faroese%3F">Give feedback on C2</a> <span class="small">(New text)</span></p>
     </li>
     <li class="card" id="decision-C3" data-area="text">
-      <div class="ch"><span class="cid">C3</span><h3>Do we make synthetic Icelandic text?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Wait for the result of the translation experiment (B4)</li><li>prepare a small candidate made from native Icelandic text, with its evaluation</li><li>make 5 to 10 B tokens of rephrased Icelandic text now</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, and its evaluation. The translation experiment does not answer if text made from native text helps: these are two questions.</dd>
-        <dt>What it changes</dt><dd>The HPLT-MT translations give 124 B unique Icelandic tokens. Rephrased text costs 75 to 600 GPU node-hours.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">C3</span><h3>Do we make synthetic Icelandic text?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Wait for the result of the translation experiment (B4)</li><li>prepare a small candidate made from native Icelandic text, with its evaluation</li><li>make 5 to 10 B tokens of rephrased Icelandic text now</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, and its evaluation. The translation experiment does not answer if text made from native text helps: these are two questions.</dd>
+          <dt>What it changes</dt><dd>The HPLT-MT translations give 124 B unique Icelandic tokens. Rephrased text costs 75 to 600 GPU node-hours.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, with its evaluation.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=C3%3A%20Do%20we%20make%20synthetic%20Icelandic%20text%3F">Give feedback on C3</a> <span class="small">(New text)</span></p>
     </li>
     <li class="card" id="decision-C4" data-area="text">
-      <div class="ch"><span class="cid">C4</span><h3>Do we rephrase the text of the low quality bands?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>A pilot for one language</li><li>no rephrasing</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>No bulk generation before the experiments show the value of the low bands. A later pilot for one language must check the facts of the rewritten text and count repeats of the same source text.</dd>
-        <dt>What it changes</dt><dd>A language model can rewrite low-band German, Dutch, Swedish and Danish text as synthetic text of higher quality. This needs GPU time and a check of the result.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">C4</span><h3>Do we rephrase the text of the low quality bands?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>A pilot for one language</li><li>no rephrasing</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>No bulk generation before the experiments show the value of the low bands. A later pilot for one language must check the facts of the rewritten text and count repeats of the same source text.</dd>
+          <dt>What it changes</dt><dd>A language model can rewrite low-band German, Dutch, Swedish and Danish text as synthetic text of higher quality. This needs GPU time and a check of the result.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> No bulk generation before the experiments show the value of the low bands.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=C4%3A%20Do%20we%20rephrase%20the%20text%20of%20the%20low%20quality%20bands%3F">Give feedback on C4</a> <span class="small">(New text)</span></p>
     </li>
     <li class="card" id="decision-D1" data-area="build">
-      <div class="ch"><span class="cid">D1</span><h3>For which run size do we build the corpus?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>For 10 T tokens: all quality bands</li><li>for 5 T tokens (the floor): the upper bands only</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Build a pool of eligible text for 10 T with all quality bands as separate streams, and let the mix choose. A band in the pool does not get training weight by itself, and a run of 10 T tokens does not need 10 T different tokens.</dd>
-        <dt>What it changes</dt><dd>Plan of 24 November 2026: MareNostrum 5 gives about 1 to 1.4 T tokens, and the run continues on JUPITER. The run size decides how far the run goes into the lower quality bands.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">D1</span><h3>For which run size do we build the corpus?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>For 10 T tokens: all quality bands</li><li>for 5 T tokens (the floor): the upper bands only</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Build a pool of eligible text for 10 T with all quality bands as separate streams, and let the mix choose. A band in the pool does not get training weight by itself, and a run of 10 T tokens does not need 10 T different tokens.</dd>
+          <dt>What it changes</dt><dd>Plan of 24 November 2026: MareNostrum 5 gives about 1 to 1.4 T tokens, and the run continues on JUPITER. The run size decides how far the run goes into the lower quality bands.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Build a pool of eligible text for 10 T with all quality bands as separate streams, and let the mix choose.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=D1%3A%20For%20which%20run%20size%20do%20we%20build%20the%20corpus%3F">Give feedback on D1</a> <span class="small">(Build and run)</span></p>
     </li>
     <li class="card" id="decision-D2" data-area="build">
-      <div class="ch"><span class="cid">D2</span><h3>How many parallel training processes must one build serve?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>1,024 files as the smallest count for each stream: a capacity for up to 1,024 processes</li><li>another number that the training teams give</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Set the smallest file count of a stream to the largest count of parallel processes that a run will use; 1,024 is the proposal. A stream with fewer documents gets one file for each document. Before a run, the training systems need the corrected reader (tested on a CPU on 3 December, not installed on the training systems yet). The re-split is a new build version; the accepted first build stays as it is.</dd>
-        <dt>What it changes</dt><dd>Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects: the re-split to 1,024 files left empty files in small streams, and the reader dropped a stream on a rank after a pass without a document, so the Faroese share of a run could fall without a visible error. Both are corrected in the code of work package 2 and tested on 3 December: the reader does not drop a stream in tests with 400, 512 and 1,024 processes, and the build writes no empty file. A smallest file count is still necessary: all processes start at the first row of a file, so with fewer files than processes they read the start of the same files. A second review of 3 December 2026 showed that a smallest file count does not make the reading even at a fixed token budget: some documents are read more often than others. Tests of 3 December 2026 with 1,024 files: 512 and 1,024 processes read each document the same number of times; with 400 processes, at a budget of one pass, 5 % of the documents were not read and 13 % were read two times. With 1,024, 78 of the 89 streams of the first build get more files: 134,408 files in place of 58,360. Open: the installation of the corrected reader on the training systems, a test run on GPUs, and the largest count of processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">D2</span><h3>How many parallel training processes must one build serve?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>1,024 files as the smallest count for each stream: a capacity for up to 1,024 processes</li><li>another number that the training teams give</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Set the smallest file count of a stream to the largest count of parallel processes that a run will use; 1,024 is the proposal. A stream with fewer documents gets one file for each document. Before a run, the training systems need the corrected reader (tested on a CPU on 3 December, not installed on the training systems yet). The re-split is a new build version; the accepted first build stays as it is.</dd>
+          <dt>What it changes</dt><dd>Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects: the re-split to 1,024 files left empty files in small streams, and the reader dropped a stream on a rank after a pass without a document, so the Faroese share of a run could fall without a visible error. Both are corrected in the code of work package 2 and tested on 3 December: the reader does not drop a stream in tests with 400, 512 and 1,024 processes, and the build writes no empty file. A smallest file count is still necessary: all processes start at the first row of a file, so with fewer files than processes they read the start of the same files. A second review of 3 December 2026 showed that a smallest file count does not make the reading even at a fixed token budget: some documents are read more often than others. Tests of 3 December 2026 with 1,024 files: 512 and 1,024 processes read each document the same number of times; with 400 processes, at a budget of one pass, 5 % of the documents were not read and 13 % were read two times. With 1,024, 78 of the 89 streams of the first build get more files: 134,408 files in place of 58,360. Open: the installation of the corrected reader on the training systems, a test run on GPUs, and the largest count of processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Set the smallest file count of a stream to the largest count of parallel processes that a run will use; 1,024 is the proposal.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=D2%3A%20How%20many%20parallel%20training%20processes%20must%20one%20build%20serve%3F">Give feedback on D2</a> <span class="small">(Build and run)</span></p>
     </li>
     <li class="card" id="decision-D3" data-area="build">
-      <div class="ch"><span class="cid">D3</span><h3>Which experiments decide the mix, and who runs them?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Revision 2 of the plan (28 November): 10 runs of 100 B tokens each: 3 baseline runs, 6 runs with one family of data sets removed, 1 lean run</li><li>revision 3 (not written yet), with runs for the Icelandic translation share and for Faroese repeats against synthetic text, and with held-out Icelandic and Faroese test sets that native speakers review</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Write revision 3 together with a token schedule for each language. It fixes the held-out Icelandic and Faroese test sets first, names the runs (at most 10), their budgets and the text that takes the place of a removed family, and says which questions 10 runs cannot answer. Decided on 28 November 2026: the partners run the experiments on JUPITER, at most 10 runs, with evaluation on the comparison list of benchmarks of the project.</dd>
-        <dt>What it changes</dt><dd>The experiments decide B2 to B9. Open: which partner runs which experiment, the training code, and a native Faroese reviewer.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">D3</span><h3>Which experiments decide the mix, and who runs them?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Revision 2 of the plan (28 November): 10 runs of 100 B tokens each: 3 baseline runs, 6 runs with one family of data sets removed, 1 lean run</li><li>revision 3 (not written yet), with runs for the Icelandic translation share and for Faroese repeats against synthetic text, and with held-out Icelandic and Faroese test sets that native speakers review</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Write revision 3 together with a token schedule for each language. It fixes the held-out Icelandic and Faroese test sets first, names the runs (at most 10), their budgets and the text that takes the place of a removed family, and says which questions 10 runs cannot answer. Decided on 28 November 2026: the partners run the experiments on JUPITER, at most 10 runs, with evaluation on the comparison list of benchmarks of the project.</dd>
+          <dt>What it changes</dt><dd>The experiments decide B2 to B9. Open: which partner runs which experiment, the training code, and a native Faroese reviewer.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Write revision 3 together with a token schedule for each language.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=D3%3A%20Which%20experiments%20decide%20the%20mix%2C%20and%20who%20runs%20them%3F">Give feedback on D3</a> <span class="small">(Build and run)</span></p>
     </li>
     <li class="card" id="decision-D4" data-area="build">
-      <div class="ch"><span class="cid">D4</span><h3>Which other sources do we add?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Instruction data of Danish Foundation Models (dfm-dyna-instruct, 2.85 B Llama 3 tokens): post-training only</li><li>the same data: also its Danish subsets in the instruction-style share of pretraining</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Move the gated instruction data sets to the plan for post-training, and check their licences and their overlap with the evaluation sets before use. Do not download the English part of FinePDFs now.</dd>
-        <dt>What it changes</dt><dd>The section &quot;Downloaded, not processed&quot; under the data set table lists these sources.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">D4</span><h3>Which other sources do we add?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Instruction data of Danish Foundation Models (dfm-dyna-instruct, 2.85 B Llama 3 tokens): post-training only</li><li>the same data: also its Danish subsets in the instruction-style share of pretraining</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Move the gated instruction data sets to the plan for post-training, and check their licences and their overlap with the evaluation sets before use. Do not download the English part of FinePDFs now.</dd>
+          <dt>What it changes</dt><dd>The section &quot;Downloaded, not processed&quot; under the data set table lists these sources.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Move the gated instruction data sets to the plan for post-training, and check their licences and their overlap with the evaluation sets before use.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=D4%3A%20Which%20other%20sources%20do%20we%20add%3F">Give feedback on D4</a> <span class="small">(Build and run)</span></p>
     </li>
     <li class="card" id="decision-D5" data-area="build">
-      <div class="ch"><span class="cid">D5</span><h3>Which code text gets Propella labels?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>A pool sized to the run: the code text that has labels today, a spread over the programming languages and the synthetic code that have none, and more only when experiments ask for it (proposal)</li><li>Propella labels for all code text of the pool</li><li>another pool size</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Do not give GPU time to code text that no run will read. Keep the labels that exist, add a small spread (the programming languages of The Stack that have no label, and about 5 % of the synthetic code), and defer the other open code parts. Give the GPU time to the text that lacks supply: the translations, Icelandic and Faroese, formatted instruction data and mathematics. Text without labels cannot enter a build, so the rule &quot;Propella labels for all text that can enter pretraining&quot; still holds. Select the code for a run by programming language and source, not by the order of the files. The Propella labels for quality and educational value were made for prose; they are not a measure of the quality of code.</dd>
-        <dt>What it changes</dt><dd>The plan gives code 10 % of a run: 1 T tokens of a run of 10 T. The pool holds 3.55 T unique code tokens, and about 2.2 T collected code tokens have labels today: the permissive part of Stack v2 1.14 T of 2.06 T, The Stack 0.47 T of 0.87 T, web pages about code 0.45 T (complete), Stack-Edu 0.13 T (complete), synthetic code 0.001 T of 0.60 T. About two thirds of the labelled part of The Stack are plain text, tables, notebooks and vector images; 309 of its 358 language folders have no label yet (0.034 T tokens). On 4 December 2026 the work list was put in a new order on this proposal: 6,143 open code parts are deferred, not deleted. Their labels would cost about 1,200 to 2,200 GPU node-hours. Measured on 4 December 2026 on a sample of the label files (35.7 M documents): the decided rules remove 0.1 to 2 % of the labelled code documents, and 6 to 9 % have a personal-data flag and wait for replacement. The labels thus select little in code text; their use is the check for unsafe content and personal data. The labelled code text that passes the rules today is about 1.8 to 2.0 T tokens (estimate). English web text is the opposite case: the pool holds 2.28 T unique tokens for a need of 2.6 T.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">D5</span><h3>Which code text gets Propella labels?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>A pool sized to the run: the code text that has labels today, a spread over the programming languages and the synthetic code that have none, and more only when experiments ask for it (proposal)</li><li>Propella labels for all code text of the pool</li><li>another pool size</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Do not give GPU time to code text that no run will read. Keep the labels that exist, add a small spread (the programming languages of The Stack that have no label, and about 5 % of the synthetic code), and defer the other open code parts. Give the GPU time to the text that lacks supply: the translations, Icelandic and Faroese, formatted instruction data and mathematics. Text without labels cannot enter a build, so the rule &quot;Propella labels for all text that can enter pretraining&quot; still holds. Select the code for a run by programming language and source, not by the order of the files. The Propella labels for quality and educational value were made for prose; they are not a measure of the quality of code.</dd>
+          <dt>What it changes</dt><dd>The plan gives code 10 % of a run: 1 T tokens of a run of 10 T. The pool holds 3.55 T unique code tokens, and the parts that have Propella labels today hold 2.06 T input tokens of the sources collected in November: the permissive part of Stack v2 1.14 T of 2.06 T, The Stack 0.47 T of 0.87 T, web pages about code 0.45 T (almost complete), synthetic code 0.001 T of 0.60 T. Stack-Edu is complete: 0.109 T of its tokens are in the accepted build. About two thirds of the labelled part of The Stack are plain text, tables, notebooks and vector images; 309 of its 358 language folders have no label yet (0.034 T tokens). On 4 December 2026 the work list was put in a new order on this proposal: 6,143 open code parts are deferred, not deleted. Their labels would cost about 1,200 to 2,200 GPU node-hours. The order is a proposal; the lead of work package 2 decides to keep it or to change it. Measured on 4 December 2026 on a sample of the label files (35.7 M documents): the decided rules remove 0.1 to 2 % of the labelled code documents, and 6 to 9 % have a personal-data flag and wait for replacement. The labels thus select little in code text; their use is the check for unsafe content and personal data. A first estimate from these document shares gives 1.8 to 2.0 T labelled code tokens that pass the rules; it is not a measurement. A count in tokens after each rule, by source, programming language and kind of file, is in work. English web text is the opposite case: the pool holds 2.28 T unique tokens for a need of 2.6 T.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Keep the labels that exist, add a spread over the programming languages and a sample of the synthetic code, and defer the other open code text. The lead of work package 2 decides to keep this order or to change it.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=D5%3A%20Which%20code%20text%20gets%20Propella%20labels%3F">Give feedback on D5</a> <span class="small">(Build and run)</span></p>
     </li>
     <li class="card" id="decision-N1" data-area="sources">
-      <div class="ch"><span class="cid">N1</span><h3>Do we use the forum posts and blogs of the Dynaword collections?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Use all of this text</li><li>leave the Swedish forum posts and blogs out of the first training mix (at most 12.886 B tokens)</li><li>leave out the Icelandic forum posts and blogs too (about 0.82 B tokens by the complete comparison)</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Swedish: leave the forum posts and blogs out of the first training mix and keep the collected text as a candidate; keep blogs apart from forum posts. Icelandic: prepare the forum posts and blogs as a separate stream for one experiment. Conditions before any use: a corrected overlap measure (decision N2), the labels of the publisher joined with the documents and checked, the same filters and the same replacement of personal data as for each source, and a review by a native speaker. Feedback is wanted, because Icelandic text is scarce.</dd>
-        <dt>What it changes</dt><dd>By the provisional measure, forum posts and blogs are 12.886 B of the 32.177 B Swedish tokens that are not found in the pool, and 0.943 B of the 1.050 B Icelandic tokens. These numbers are provisional, and they are not upper limits: the measure cannot decide short posts (decision N2), and a complete comparison moves documents in both directions. The share of new text in the forum posts is not known yet. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. Informal text can add everyday language that legal and translated text does not have. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision. Complete comparison for Icelandic (3 December 2026): 0.815 B of the 0.961 B tokens of the forum posts and blogs are not held by the pool; 0.050 B are in posts under 6 words and are not decided.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">N1</span><h3>Do we use the forum posts and blogs of the Dynaword collections?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Use all of this text</li><li>leave the Swedish forum posts and blogs out of the first training mix (at most 12.886 B tokens)</li><li>leave out the Icelandic forum posts and blogs too (about 0.82 B tokens by the complete comparison)</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Swedish: leave the forum posts and blogs out of the first training mix and keep the collected text as a candidate; keep blogs apart from forum posts. Icelandic: prepare the forum posts and blogs as a separate stream for one experiment. Conditions before any use: a corrected overlap measure (decision N2), the labels of the publisher joined with the documents and checked, the same filters and the same replacement of personal data as for each source, and a review by a native speaker. Feedback is wanted, because Icelandic text is scarce.</dd>
+          <dt>What it changes</dt><dd>By the provisional measure, forum posts and blogs are 12.886 B of the 32.177 B Swedish tokens that are not found in the pool, and 0.943 B of the 1.050 B Icelandic tokens. These numbers are provisional, and they are not upper limits: the measure cannot decide short posts (decision N2), and a complete comparison moves documents in both directions. The share of new text in the forum posts is not known yet. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. Informal text can add everyday language that legal and translated text does not have. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision. Complete comparison for Icelandic (3 December 2026): 0.815 B of the 0.961 B tokens of the forum posts and blogs are not held by the pool; 0.050 B are in posts under 6 words and are not decided.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Swedish: leave the forum posts and blogs out of the first training mix and keep the collected text as a candidate; keep blogs apart from forum posts.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=N1%3A%20Do%20we%20use%20the%20forum%20posts%20and%20blogs%20of%20the%20Dynaword%20collections%3F">Give feedback on N1</a> <span class="small">(New sources)</span></p>
     </li>
     <li class="card" id="decision-N2" data-area="sources">
-      <div class="ch"><span class="cid">N2</span><h3>When is a Dynaword document a duplicate of text that we hold?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Keep 50 % as a provisional flag; no removal before the measure is calibrated (proposal)</li><li>another threshold</li><li>a decision for each subset</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Keep the 50 % rule as a provisional flag and do not remove text by it yet. First correct the measure for short text, compare with the eligible text of the pool and not only with all collected text, and report the result for several thresholds and document lengths. Then set the rule.</dd>
-        <dt>What it changes</dt><dd>Measured on 3 December with the provisional rule: flagged as held are 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens; 55.6 B of the 79.2 B measured tokens are not found in the pool. An independent review of 3 December 2026 showed the limits of the measure. It takes 1 in 64 of the sequences of 12 words, so it cannot decide a short post that the pool holds inside a longer document: in a test it counted 973 of 1,000 such posts as not found. It compares with all collected text, also with text that the rules remove. And it counts whole documents, not passages. The numbers for long documents (reports, laws, books) depend less on these limits. A corrected measure compares all sequences. First result, Faroese: documents with 20.7 M of the 47.3 M tokens are below the 50 % threshold against all collected text, and documents with 26.4 M tokens against the text that passes the rules (the provisional rule gave 24 M). &quot;Below the threshold&quot; does not mean that each token is new. A second review of 3 December 2026 added three limits. The provisional numbers are not upper limits, because the complete comparison moves documents in both directions. The threshold of 50 % has no independent validation yet. And the count of repeats inside a collection is not yet a deduplicated set. The Icelandic result of the complete comparison: of 1.911 B tokens, 0.959 B are held by the pool text that passes the rules, 0.884 B are retained (0.815 B of them forum posts and blogs, 0.069 B other text), and 0.050 B are in documents under 6 words, which the measure cannot decide. Norwegian, Swedish and Dutch have only the provisional numbers.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">N2</span><h3>When is a Dynaword document a duplicate of text that we hold?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Keep 50 % as a provisional flag; no removal before the measure is calibrated (proposal)</li><li>another threshold</li><li>a decision for each subset</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Keep the 50 % rule as a provisional flag and do not remove text by it yet. First correct the measure for short text, compare with the eligible text of the pool and not only with all collected text, and report the result for several thresholds and document lengths. Then set the rule.</dd>
+          <dt>What it changes</dt><dd>Measured on 3 December with the provisional rule: flagged as held are 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens; 55.6 B of the 79.2 B measured tokens are not found in the pool. An independent review of 3 December 2026 showed the limits of the measure. It takes 1 in 64 of the sequences of 12 words, so it cannot decide a short post that the pool holds inside a longer document: in a test it counted 973 of 1,000 such posts as not found. It compares with all collected text, also with text that the rules remove. And it counts whole documents, not passages. The numbers for long documents (reports, laws, books) depend less on these limits. A corrected measure compares all sequences. First result, Faroese: documents with 20.7 M of the 47.3 M tokens are below the 50 % threshold against all collected text, and documents with 26.4 M tokens against the text that passes the rules (the provisional rule gave 24 M). &quot;Below the threshold&quot; does not mean that each token is new. A second review of 3 December 2026 added three limits. The provisional numbers are not upper limits, because the complete comparison moves documents in both directions. The threshold of 50 % has no independent validation yet. And the count of repeats inside a collection is not yet a deduplicated set. The Icelandic result of the complete comparison: of 1.911 B tokens, 0.959 B are held by the pool text that passes the rules, 0.884 B are retained (0.815 B of them forum posts and blogs, 0.069 B other text), and 0.050 B are in documents under 6 words, which the measure cannot decide. Norwegian, Swedish and Dutch have only the provisional numbers.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Keep the 50 % rule as a provisional flag and do not remove text by it yet.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=N2%3A%20When%20is%20a%20Dynaword%20document%20a%20duplicate%20of%20text%20that%20we%20hold%3F">Give feedback on N2</a> <span class="small">(New sources)</span></p>
     </li>
     <li class="card" id="decision-N3" data-area="sources">
-      <div class="ch"><span class="cid">N3</span><h3>Do we download German Dynaword?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Compare its list of sources with German Commons first</li><li>download all of it now (139.78 B Llama 3 tokens, 198 GB)</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>Compare first: the lists of sources, and also versions, date ranges, the quality of the text extraction and the licences. Download only the subsets that add text.</dd>
-        <dt>What it changes</dt><dd>German is the only target language that is not short of text. English Dynaword (380.20 B tokens) is not downloaded: its sources are the sources of Common Pile, which the pool holds as Comma v0.1.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">N3</span><h3>Do we download German Dynaword?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Compare its list of sources with German Commons first</li><li>download all of it now (139.78 B Llama 3 tokens, 198 GB)</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>Compare first: the lists of sources, and also versions, date ranges, the quality of the text extraction and the licences. Download only the subsets that add text.</dd>
+          <dt>What it changes</dt><dd>German is the only target language that is not short of text. English Dynaword (380.20 B tokens) is not downloaded: its sources are the sources of Common Pile, which the pool holds as Comma v0.1.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> Compare first: the lists of sources, and also versions, date ranges, the quality of the text extraction and the licences.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=N3%3A%20Do%20we%20download%20German%20Dynaword%3F">Give feedback on N3</a> <span class="small">(New sources)</span></p>
     </li>
     <li class="card" id="decision-N4" data-area="sources">
-      <div class="ch"><span class="cid">N4</span><h3>Can the Propella labels of the publisher stand in for our own Propella labels?</h3></div>
-      <dl>
-        <dt>Options</dt><dd><ul><li>Accept them as one run of the same model</li><li>Make our own labels for all Dynaword text that is kept</li><li>Use the labels of the publisher, and remove a document when one of the two label sets says remove, where both exist</li></ul></dd>
-        <dt>Proposal at this time (not decided)</dt><dd>No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text. Without this number the comparison cannot say if the labels of the publisher are worse, equal or better. Until the decision the Dynaword documents have no label and are in no build.</dd>
-        <dt>What it changes</dt><dd>Four collections have Propella labels of the publisher, made with the same model: Icelandic and Norwegian for all tokens, Dutch for 98.5 %, Faroese for 74.8 % (the law texts have none). Swedish has none. For 4.2 M Dynaword documents the pool holds the same text with our own label. The two label sets give the same keep-or-remove decision for 99.6 to 99.98 % of these documents. But where our own label removes a document, the label of the publisher keeps it in 26 to 47 % of the cases. The same question applies to the labels that translated text takes from its source page.</dd>
-      </dl>
+      <details>
+        <summary><span class="cid">N4</span><h3>Can the Propella labels of the publisher stand in for our own Propella labels?</h3></summary>
+        <dl>
+          <dt>Options</dt><dd><ul><li>Accept them as one run of the same model</li><li>Make our own labels for all Dynaword text that is kept</li><li>Use the labels of the publisher, and remove a document when one of the two label sets says remove, where both exist</li></ul></dd>
+          <dt>Proposal at this time (not decided)</dt><dd>No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text. Without this number the comparison cannot say if the labels of the publisher are worse, equal or better. Until the decision the Dynaword documents have no label and are in no build.</dd>
+          <dt>What it changes</dt><dd>Four collections have Propella labels of the publisher, made with the same model: Icelandic and Norwegian for all tokens, Dutch for 98.5 %, Faroese for 74.8 % (the law texts have none). Swedish has none. For 4.2 M Dynaword documents the pool holds the same text with our own label. The two label sets give the same keep-or-remove decision for 99.6 to 99.98 % of these documents. But where our own label removes a document, the label of the publisher keeps it in 26 to 47 % of the cases. The same question applies to the labels that translated text takes from its source page.</dd>
+        </dl>
+      </details>
+      <p class="cshort"><b>Proposal, not decided:</b> No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text.</p>
       <p class="fb"><a href="https://github.com/acbueff/v3-big-corpus/issues/new?title=N4%3A%20Can%20the%20Propella%20labels%20of%20the%20publisher%20stand%20in%20for%20our%20own%20Propella%20labels%3F">Give feedback on N4</a> <span class="small">(New sources)</span></p>
     </li>
   </ul>
@@ -1484,12 +1658,12 @@ footer p { max-width: 90ch; }
     <ul><li>V3-BIG data report of TrustLLM work package 2, 25 November 2026 (PDF report for the partners): the catalogue of the 45 data sets, supply and need, target languages, labels, and the comparison with the two earlier corpora.</li><li>Decision record for the training corpus of 25 November 2026, with the decisions of the lead of work package 2 of 28 November and 2 December 2026.</li><li>Measurements of work package 2 of 3 December 2026: the audit of the first build, the term scan, the count of the label inputs, the state of the GPU labels, and the overlap of the Dynaword collections with the text of the pool.</li><li>Record of the Dynaword collections of 2 December 2026, and the public data set cards of danish-foundation-models on the Hugging Face Hub, read on 2 December 2026.</li><li>Processing notes of 2 December 2026 and the responses to two independent reviews, of 29 November and of 3 December 2026.</li></ul>
     <p>Token counts are counts of the project tokenizer (the tokenizer of NOLMA-8B) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens; the page shows them in their own column. Estimates are marked as estimates.</p>
     <p>Licences and terms are given as the publishers state them. This page makes no legal assessment.</p>
-    <p>State of the page: 4 December 2026, 13:40 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of 25 November 2026. The files of this page, with the numbers as JSON: <a href="https://github.com/acbueff/v3-big-corpus">https://github.com/acbueff/v3-big-corpus</a>.</p>
+    <p>State of the page: 4 December 2026, 14:54 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of 25 November 2026. The files of this page, with the numbers as JSON: <a href="https://github.com/acbueff/v3-big-corpus">https://github.com/acbueff/v3-big-corpus</a>.</p>
   </div>
 </footer>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script type="application/json" id="page-data">{"goal_t":10,"first_phase_t":1.2,"groups":[{"key":"web","name":"English web, organic","plan_share_pct":26,"need_first_b":312,"need_goal_b":2600,"unique_b":2283.6,"collected_b":2348.46,"largest":[["Dolma 3 DCLM web text, deduplicated",1134.5],["Nemotron-CC v2, High-Quality",608.9],["Nemotron-CC v2, Medium-High-Quality",488.4],["Nemotron-CC v2.1 (three quality tiers)",51.8]]},{"key":"synth","name":"English web, synthetic","plan_share_pct":18,"need_first_b":216,"need_goal_b":1800,"unique_b":1914.5,"collected_b":1950.54,"largest":[["Nemotron-CC v2, High-Quality-Synthetic",1253.0],["Nemotron-CC v2, Diverse-QA",661.5]]},{"key":"pdf","name":"English PDFs and academic","plan_share_pct":8,"need_first_b":96,"need_goal_b":800,"unique_b":1039.051,"collected_b":1344.497,"largest":[["Dolma 3 olmOCR science PDFs",605.0],["Common Pile Comma v0.1",354.9],["Dolmino mix 1124",42.9],["arXiv and Wikipedia",22.1]]},{"key":"code","name":"Code","plan_share_pct":10,"need_first_b":120,"need_goal_b":1000,"unique_b":3587.608,"collected_b":4388.977,"largest":[["Common Pile Stack v2, permissive licences",2039.3],["The Stack (dedup) v1",495.0],["Nemotron-CC-Code v1",397.3],["Nemotron-Pretraining-Code v2, synthetic code",261.9]]},{"key":"maths","name":"Maths","plan_share_pct":5,"need_first_b":60,"need_goal_b":500,"unique_b":374.928,"collected_b":656.097,"largest":[["Nemotron-CC-Math v1",201.6],["MegaMath",119.4],["Dolma 3 FineMath 3+",33.7],["InfiWebMath 3+",14.4]]},{"key":"fmt","name":"Formatted, instruction style","plan_share_pct":7,"need_first_b":84,"need_goal_b":700,"unique_b":471.208,"collected_b":501.121,"largest":[["Nemotron-Pretraining-SFT v1",298.5],["Format pool, option A",120.6],["Nemotron-Pretraining-Specialized v1.2",39.5],["Dolmino mix 1124",11.9]]},{"key":"target","name":"Target languages","plan_share_pct":26,"need_first_b":312,"need_goal_b":2600,"unique_b":2413.415,"collected_b":3041.859,"largest":[["HPLT 4.0, cleaned web text",832.5],["HPLT-MT translations of Nemotron-CC (six language forms)",806.6],["FinePDFs",202.1],["HPLT-MT translations of Nemotron-CC, Icelandic",124.2]]},{"key":"other","name":"Held, not counted in the seven groups","plan_share_pct":null,"need_first_b":null,"need_goal_b":null,"unique_b":516.41,"collected_b":516.611,"largest":[]}],"datasets":[{"name":"Nemotron-CC v2, High-Quality","group":"web","unique_b":608.9,"collected_b":622.068,"docs_m":860.724886,"text_gb":3034.5},{"name":"Nemotron-CC v2, Medium-High-Quality","group":"web","unique_b":488.4,"collected_b":499.01,"docs_m":605.419482,"text_gb":2396.9},{"name":"Nemotron-CC v2.1 (three quality tiers)","group":"web","unique_b":51.8,"collected_b":91.672,"docs_m":110.683029,"text_gb":457.6},{"name":"Dolma 3 DCLM web text, deduplicated","group":"web","unique_b":1134.5,"collected_b":1135.71,"docs_m":858.658983,"text_gb":5346.9},{"name":"Nemotron-CC v2, High-Quality-Synthetic","group":"synth","unique_b":1253.0,"collected_b":1287.146,"docs_m":3245.774754,"text_gb":6645.7},{"name":"Nemotron-CC v2, Diverse-QA","group":"synth","unique_b":661.5,"collected_b":663.394,"docs_m":1226.073821,"text_gb":3270.4},{"name":"Dolma 3 olmOCR science PDFs","group":"pdf","unique_b":605.0,"collected_b":752.124,"docs_m":73.52877,"text_gb":3015.1},{"name":"arXiv and Wikipedia","group":"pdf","unique_b":22.1,"collected_b":51.511,"docs_m":13.322032,"text_gb":176.6},{"name":"Common Pile Comma v0.1","group":"pdf","unique_b":362.339,"collected_b":418.955,"docs_m":234.612591,"text_gb":1838.3},{"name":"Dolmino mix 1124","group":"pdf","unique_b":59.024,"collected_b":85.176,"docs_m":122.297804,"text_gb":386.4},{"name":"Proof-Pile-2 (arXiv, AlgebraicStack)","group":"pdf","unique_b":15.748,"collected_b":36.731,"docs_m":4.999,"text_gb":119.3},{"name":"Dolma 3 Stack-Edu","group":"code","unique_b":134.5,"collected_b":403.243,"docs_m":525.760187,"text_gb":1579.6},{"name":"Common Pile Stack v2, permissive licences","group":"code","unique_b":2039.318,"collected_b":2070.241,"docs_m":218.364133,"text_gb":4774.4},{"name":"The Stack (dedup) v1","group":"code","unique_b":495.029,"collected_b":865.211,"docs_m":236.655813,"text_gb":2288.3},{"name":"Nemotron-CC-Code v1","group":"code","unique_b":397.346,"collected_b":397.346,"docs_m":216.347017,"text_gb":1550.1},{"name":"Nemotron-Pretraining-Code v1, synthetic code","group":"code","unique_b":169.786,"collected_b":169.949,"docs_m":312.750169,"text_gb":737.9},{"name":"Nemotron-Pretraining-Code v2, synthetic code","group":"code","unique_b":261.946,"collected_b":433.753,"docs_m":650.401361,"text_gb":1874.7},{"name":"OpenCoder FineWeb code corpus","group":"code","unique_b":49.204,"collected_b":49.234,"docs_m":100.920235,"text_gb":229.2},{"name":"Dolma 3 FineMath 3+","group":"maths","unique_b":33.7,"collected_b":150.383,"docs_m":95.484594,"text_gb":543.5},{"name":"Nemotron-CC-Math v1","group":"maths","unique_b":201.648,"collected_b":201.649,"docs_m":189.875695,"text_gb":736.6},{"name":"MegaMath","group":"maths","unique_b":152.426,"collected_b":283.594,"docs_m":204.140616,"text_gb":1084.3},{"name":"InfiWebMath 3+","group":"maths","unique_b":14.378,"collected_b":20.471,"docs_m":13.882669,"text_gb":76.4},{"name":"Nemotron-Pretraining-SFT v1","group":"fmt","unique_b":298.504,"collected_b":339.984,"docs_m":299.245017,"text_gb":1148.7},{"name":"Format pool, option A","group":"fmt","unique_b":120.6,"collected_b":120.696,"docs_m":113.54324,"text_gb":487.1},{"name":"Nemotron-Pretraining-Specialized v1.2","group":"fmt","unique_b":39.5,"collected_b":39.738,"docs_m":599.514257,"text_gb":160.0},{"name":"Tulu 3 SFT mixture","group":"fmt","unique_b":0.699,"collected_b":0.703,"docs_m":0.939343,"text_gb":2.8},{"name":"HPLT 4.0, cleaned web text","group":"target","unique_b":832.49,"collected_b":1343.007,"docs_m":1479.823065,"text_gb":5605.6},{"name":"FinePDFs","group":"target","unique_b":202.127,"collected_b":236.948,"docs_m":52.441087,"text_gb":926.5},{"name":"FinePDFs-Edu","group":"target","unique_b":27.429,"collected_b":28.207,"docs_m":5.593799,"text_gb":112.2},{"name":"FineWeb-2 (data_v6 streams)","group":"target","unique_b":28.909,"collected_b":34.483,"docs_m":36.54814,"text_gb":142.3},{"name":"HPLT 3.0 (data_v6 streams)","group":"target","unique_b":102.498,"collected_b":106.845,"docs_m":117.410651,"text_gb":415.1},{"name":"Partner data (data_v6)","group":"target","unique_b":11.379,"collected_b":32.661,"docs_m":48.212961,"text_gb":123.0},{"name":"Curated Dutch and Swedish text (data_v6)","group":"target","unique_b":7.308,"collected_b":7.521,"docs_m":1.495759,"text_gb":29.6},{"name":"Faroese collection (data_v6)","group":"target","unique_b":0.377,"collected_b":0.676,"docs_m":2.04309,"text_gb":2.2},{"name":"Common Corpus (data_v4)","group":"target","unique_b":33.088,"collected_b":34.461,"docs_m":15.779714,"text_gb":124.9},{"name":"Danish Dynaword","group":"target","unique_b":9.887,"collected_b":13.178,"docs_m":8.020445,"text_gb":44.5},{"name":"Språkbanken Norwegian collection","group":"target","unique_b":14.884,"collected_b":37.009,"docs_m":9.135124,"text_gb":121.9},{"name":"German Commons","group":"target","unique_b":112.143,"collected_b":112.152,"docs_m":35.778534,"text_gb":390.6},{"name":"Norwegian Colossal Corpus, open part","group":"target","unique_b":8.727,"collected_b":8.728,"docs_m":8.176399,"text_gb":30.3},{"name":"MultiSynt synthetic text (data_v4)","group":"target","unique_b":91.344,"collected_b":91.371,"docs_m":293.871604,"text_gb":405.0},{"name":"Synthetic Faroese","group":"target","unique_b":0.053,"collected_b":0.053,"docs_m":0.497291,"text_gb":0.2},{"name":"HPLT-MT translations of Nemotron-CC (six language forms)","group":"target","unique_b":806.574,"collected_b":826.78,"docs_m":1098.180669,"text_gb":3248.2},{"name":"HPLT-MT translations of Nemotron-CC, Icelandic","group":"target","unique_b":124.197,"collected_b":127.779,"docs_m":156.431999,"text_gb":437.6},{"name":"Nemotron-CC v2, Translated-Diverse-QA","group":"other","unique_b":511.2,"collected_b":511.401,"docs_m":536.055242,"text_gb":2379.3},{"name":"Other Germanic and mixed text (data_v4)","group":"other","unique_b":5.21,"collected_b":5.21,"docs_m":3.811056,"text_gb":19.6}],"languages":[{"key":"deu","name":"German","kinds_b":{"Web":595.533441,"PDF":147.956814,"Curated and partner":138.452022,"Synthetic":86.917708,"Translated":104.83187}},{"key":"nld","name":"Dutch","kinds_b":{"Web":147.893627,"PDF":37.217629,"Curated and partner":4.015225,"Synthetic":2.22816,"Translated":101.942899}},{"key":"swe","name":"Swedish","kinds_b":{"Web":98.26014,"PDF":21.180388,"Curated and partner":8.499836,"Synthetic":0.241123,"Translated":264.541832}},{"key":"dan","name":"Danish","kinds_b":{"Web":54.352029,"PDF":11.132292,"Curated and partner":16.226263,"Synthetic":1.954136,"Translated":112.144366}},{"key":"nor","name":"Norwegian","kinds_b":{"Web":62.529843,"PDF":8.798523,"Curated and partner":25.030117,"Synthetic":0.002203,"Translated":223.113398}},{"key":"isl","name":"Icelandic","kinds_b":{"Web":5.309227,"PDF":3.184686,"Curated and partner":5.193299,"Synthetic":0.000172,"Translated":124.197468}},{"key":"fao","name":"Faroese","kinds_b":{"Web":0.018957,"PDF":0.085532,"Curated and partner":0.377014,"Synthetic":0.052516,"Translated":0.0}}],"language_kinds":["Web","PDF","Curated and partner","Synthetic","Translated"],"models":{"groups":[{"key":"web","v2_8b_share_pct":21.744,"v2_8b_tokens_b":875.529,"nolma_8b_share_pct":73.32,"nolma_8b_tokens_b":2932.8,"v3_big_share_pct":26},{"key":"synth","v2_8b_share_pct":46.3872,"v2_8b_tokens_b":1867.795,"nolma_8b_share_pct":0.0,"nolma_8b_tokens_b":0.0,"v3_big_share_pct":18},{"key":"pdf","v2_8b_share_pct":5.2088,"v2_8b_tokens_b":209.734,"nolma_8b_share_pct":1.25,"nolma_8b_tokens_b":50.0,"v3_big_share_pct":8},{"key":"code","v2_8b_share_pct":7.06,"v2_8b_tokens_b":284.273,"nolma_8b_share_pct":9.675,"nolma_8b_tokens_b":387.0,"v3_big_share_pct":10},{"key":"maths","v2_8b_share_pct":2.6,"v2_8b_tokens_b":104.69,"nolma_8b_share_pct":4.5,"nolma_8b_tokens_b":180.0,"v3_big_share_pct":5},{"key":"fmt","v2_8b_share_pct":0.0,"v2_8b_tokens_b":0.0,"nolma_8b_share_pct":3.4,"nolma_8b_tokens_b":136.0,"v3_big_share_pct":7},{"key":"target","v2_8b_share_pct":16.9997,"v2_8b_tokens_b":684.498,"nolma_8b_share_pct":7.855,"nolma_8b_tokens_b":314.2,"v3_big_share_pct":26}],"v2_8b_total_b":4026.518,"nolma_8b_total_b":4000.0},"labels_october":{"kept_documents":9653974290,"with_propella_label":9542256115,"label_from_our_runs":8518426064,"label_from_publishers":1023830051,"regex_hit":211305753,"propella_personal_data":416822262,"both":77781976,"regex_only":133229421,"propella_only":339040286,"groups":[{"key":"web","name":"English web, organic","kept_documents":2299629125,"with_propella_label":2298868659,"regex_hit":21263711,"propella_personal_data":118519512,"both":7452048,"regex_only":13541221,"propella_only":111067464,"quality_pct_of_tokens":{"unacceptable":1.95,"poor":6.81,"adequate":15.55,"good":57.72,"excellent":17.96}},{"key":"synth","name":"English web, synthetic","kept_documents":4347360163,"with_propella_label":4346747176,"regex_hit":43523924,"propella_personal_data":127775954,"both":18668487,"regex_only":24849033,"propella_only":109107467,"quality_pct_of_tokens":{"unacceptable":0.17,"poor":1.87,"adequate":8.71,"good":79.67,"excellent":9.58}},{"key":"pdf","name":"English PDFs and academic","kept_documents":68347765,"with_propella_label":68347467,"regex_hit":23290886,"propella_personal_data":6087789,"both":4728055,"regex_only":18562763,"propella_only":1359734,"quality_pct_of_tokens":{"unacceptable":0.01,"poor":0.16,"adequate":0.39,"good":5.88,"excellent":93.56}},{"key":"code","name":"Code","kept_documents":166964235,"with_propella_label":166964215,"regex_hit":8872106,"propella_personal_data":14667115,"both":4433283,"regex_only":4438823,"propella_only":10233832,"quality_pct_of_tokens":{"unacceptable":0.14,"poor":0.48,"adequate":4.49,"good":79.46,"excellent":15.43}},{"key":"maths","name":"Maths","kept_documents":21401154,"with_propella_label":21401146,"regex_hit":1112159,"propella_personal_data":1500604,"both":381534,"regex_only":730624,"propella_only":1119070,"quality_pct_of_tokens":{"unacceptable":0.37,"poor":6.19,"adequate":16.95,"good":41.58,"excellent":34.9}},{"key":"fmt","name":"Formatted, instruction style","kept_documents":705846459,"with_propella_label":705846104,"regex_hit":1934044,"propella_personal_data":6604432,"both":537815,"regex_only":1396227,"propella_only":6066617,"quality_pct_of_tokens":{"unacceptable":0.11,"poor":1.44,"adequate":2.76,"good":56.14,"excellent":39.55}},{"key":"target","name":"Target languages, native","kept_documents":1212062016,"with_propella_label":1101890010,"regex_hit":104769347,"propella_personal_data":117514264,"both":39306996,"regex_only":65446046,"propella_only":78207268,"quality_pct_of_tokens":{"unacceptable":3.17,"poor":11.85,"adequate":12.26,"good":50.27,"excellent":22.44}},{"key":"target_syn","name":"Target languages, synthetic","kept_documents":293915439,"with_propella_label":293894779,"regex_hit":2436461,"propella_personal_data":14112377,"both":762114,"regex_only":1674284,"propella_only":13350263,"quality_pct_of_tokens":{"unacceptable":0.01,"poor":0.03,"adequate":0.14,"good":59.1,"excellent":40.72}},{"key":"other","name":"Not in the seven groups","kept_documents":538447934,"with_propella_label":538296559,"regex_hit":4103115,"propella_personal_data":10040215,"both":1511644,"regex_only":2590400,"propella_only":8528571,"quality_pct_of_tokens":{"unacceptable":0.46,"poor":1.46,"adequate":5.02,"good":87.17,"excellent":5.89}}]},"quality_order":["unacceptable","poor","adequate","good","excellent"],"dynaword":[{"name":"Faroese","measured_b":0.047,"held_b":0.023,"new_b":0.024,"new_forum_b":0},{"name":"Icelandic","measured_b":1.911,"held_b":0.861,"new_b":1.05,"new_forum_b":0.943},{"name":"Norwegian","measured_b":9.382,"held_b":8.878,"new_b":0.504,"new_forum_b":0},{"name":"Swedish","measured_b":37.509,"held_b":5.332,"new_b":32.177,"new_forum_b":12.886},{"name":"Dutch","measured_b":30.398,"held_b":8.529,"new_b":21.869,"new_forum_b":0}],"selection":[{"key":"in","label":"In","cls":"f-s1","tokens_b":5057.561},{"key":"in_after","label":"In, after a step","cls":"f-s3","tokens_b":120.87},{"key":"candidate","label":"Candidate: decision open","cls":"f-s2","tokens_b":6905.879},{"key":"held","label":"Held, not in the plan","cls":"f-other","tokens_b":516.41}]}</script>
+<script type="application/json" id="page-data">{"state_groups":[{"key":"web","name":"English web, organic","build_b":2006.266,"october_rest_b":277.334,"november_b":0.0},{"key":"synth","name":"English web, synthetic","build_b":1815.963,"october_rest_b":98.537,"november_b":0.0},{"key":"pdf","name":"English PDFs and academic","build_b":280.079,"october_rest_b":347.021,"november_b":411.951},{"key":"code","name":"Code","build_b":108.661,"october_rest_b":25.839,"november_b":3453.108},{"key":"maths","name":"Maths","build_b":27.483,"october_rest_b":6.217,"november_b":341.229},{"key":"fmt","name":"Formatted, instruction style","build_b":153.476,"october_rest_b":6.624,"november_b":311.108},{"key":"target","name":"Target languages","build_b":939.96,"october_rest_b":421.813,"november_b":1051.641},{"key":"other","name":"Held, not counted in the seven groups","build_b":499.219,"october_rest_b":17.191,"november_b":0.0}],"state_note":"Not in the first build: documents that a rule removes, documents with a personal-data flag (they wait for the replacement), and a small rest without labels. The Dynaword collections are not in these numbers.","native_need":[{"key":"deu","name":"German","share_pct":6.7,"need_b":670.0,"pass_limit":2,"native_build_b":528.904,"native_other_b":320.159},{"key":"nld","name":"Dutch","share_pct":3.8,"need_b":380.0,"pass_limit":2,"native_build_b":136.922,"native_other_b":70.203},{"key":"swe","name":"Swedish","share_pct":3.8,"need_b":380.0,"pass_limit":2,"native_build_b":84.511,"native_other_b":58.887},{"key":"dan","name":"Danish","share_pct":2.9,"need_b":290.0,"pass_limit":2,"native_build_b":53.648,"native_other_b":26.384},{"key":"nor","name":"Norwegian","share_pct":5.4,"need_b":540.0,"pass_limit":2,"native_build_b":39.591,"native_other_b":33.486},{"key":"isl","name":"Icelandic","share_pct":3.0,"need_b":300.0,"pass_limit":3,"native_build_b":8.624,"native_other_b":4.631},{"key":"fao","name":"Faroese","share_pct":0.33,"need_b":33.0,"pass_limit":5,"native_build_b":0.151,"native_other_b":0.346}],"native_note":"The rest of a bar is the part of the need that native text cannot carry at these pass limits. It needs translated or synthetic text, more passes, or a smaller share (decisions B4, B8, B9). Native text that is not in a build yet waits for labels, for the replacement of personal data, or for a decision; a part of it will not pass the rules. For Dutch, Swedish and Norwegian this part holds Dynaword text counted with the provisional overlap measure.","goal_t":10,"first_phase_t":1.2,"groups":[{"key":"web","name":"English web, organic","plan_share_pct":26,"need_first_b":312,"need_goal_b":2600,"unique_b":2283.6,"collected_b":2348.46,"largest":[["Dolma 3 DCLM web text, deduplicated",1134.5],["Nemotron-CC v2, High-Quality",608.9],["Nemotron-CC v2, Medium-High-Quality",488.4],["Nemotron-CC v2.1 (three quality tiers)",51.8]]},{"key":"synth","name":"English web, synthetic","plan_share_pct":18,"need_first_b":216,"need_goal_b":1800,"unique_b":1914.5,"collected_b":1950.54,"largest":[["Nemotron-CC v2, High-Quality-Synthetic",1253.0],["Nemotron-CC v2, Diverse-QA",661.5]]},{"key":"pdf","name":"English PDFs and academic","plan_share_pct":8,"need_first_b":96,"need_goal_b":800,"unique_b":1039.051,"collected_b":1344.497,"largest":[["Dolma 3 olmOCR science PDFs",605.0],["Common Pile Comma v0.1",354.9],["Dolmino mix 1124",42.9],["arXiv and Wikipedia",22.1]]},{"key":"code","name":"Code","plan_share_pct":10,"need_first_b":120,"need_goal_b":1000,"unique_b":3587.608,"collected_b":4388.977,"largest":[["Common Pile Stack v2, permissive licences",2039.3],["The Stack (dedup) v1",495.0],["Nemotron-CC-Code v1",397.3],["Nemotron-Pretraining-Code v2, synthetic code",261.9]]},{"key":"maths","name":"Maths","plan_share_pct":5,"need_first_b":60,"need_goal_b":500,"unique_b":374.928,"collected_b":656.097,"largest":[["Nemotron-CC-Math v1",201.6],["MegaMath",119.4],["Dolma 3 FineMath 3+",33.7],["InfiWebMath 3+",14.4]]},{"key":"fmt","name":"Formatted, instruction style","plan_share_pct":7,"need_first_b":84,"need_goal_b":700,"unique_b":471.208,"collected_b":501.121,"largest":[["Nemotron-Pretraining-SFT v1",298.5],["Format pool, option A",120.6],["Nemotron-Pretraining-Specialized v1.2",39.5],["Dolmino mix 1124",11.9]]},{"key":"target","name":"Target languages","plan_share_pct":26,"need_first_b":312,"need_goal_b":2600,"unique_b":2413.415,"collected_b":3041.859,"largest":[["HPLT 4.0, cleaned web text",832.5],["HPLT-MT translations of Nemotron-CC (six language forms)",806.6],["FinePDFs",202.1],["HPLT-MT translations of Nemotron-CC, Icelandic",124.2]]},{"key":"other","name":"Held, not counted in the seven groups","plan_share_pct":null,"need_first_b":null,"need_goal_b":null,"unique_b":516.41,"collected_b":516.611,"largest":[]}],"datasets":[{"name":"Nemotron-CC v2, High-Quality","group":"web","unique_b":608.9,"collected_b":622.068,"docs_m":860.724886,"text_gb":3034.5},{"name":"Nemotron-CC v2, Medium-High-Quality","group":"web","unique_b":488.4,"collected_b":499.01,"docs_m":605.419482,"text_gb":2396.9},{"name":"Nemotron-CC v2.1 (three quality tiers)","group":"web","unique_b":51.8,"collected_b":91.672,"docs_m":110.683029,"text_gb":457.6},{"name":"Dolma 3 DCLM web text, deduplicated","group":"web","unique_b":1134.5,"collected_b":1135.71,"docs_m":858.658983,"text_gb":5346.9},{"name":"Nemotron-CC v2, High-Quality-Synthetic","group":"synth","unique_b":1253.0,"collected_b":1287.146,"docs_m":3245.774754,"text_gb":6645.7},{"name":"Nemotron-CC v2, Diverse-QA","group":"synth","unique_b":661.5,"collected_b":663.394,"docs_m":1226.073821,"text_gb":3270.4},{"name":"Dolma 3 olmOCR science PDFs","group":"pdf","unique_b":605.0,"collected_b":752.124,"docs_m":73.52877,"text_gb":3015.1},{"name":"arXiv and Wikipedia","group":"pdf","unique_b":22.1,"collected_b":51.511,"docs_m":13.322032,"text_gb":176.6},{"name":"Common Pile Comma v0.1","group":"pdf","unique_b":362.339,"collected_b":418.955,"docs_m":234.612591,"text_gb":1838.3},{"name":"Dolmino mix 1124","group":"pdf","unique_b":59.024,"collected_b":85.176,"docs_m":122.297804,"text_gb":386.4},{"name":"Proof-Pile-2 (arXiv, AlgebraicStack)","group":"pdf","unique_b":15.748,"collected_b":36.731,"docs_m":4.999,"text_gb":119.3},{"name":"Dolma 3 Stack-Edu","group":"code","unique_b":134.5,"collected_b":403.243,"docs_m":525.760187,"text_gb":1579.6},{"name":"Common Pile Stack v2, permissive licences","group":"code","unique_b":2039.318,"collected_b":2070.241,"docs_m":218.364133,"text_gb":4774.4},{"name":"The Stack (dedup) v1","group":"code","unique_b":495.029,"collected_b":865.211,"docs_m":236.655813,"text_gb":2288.3},{"name":"Nemotron-CC-Code v1","group":"code","unique_b":397.346,"collected_b":397.346,"docs_m":216.347017,"text_gb":1550.1},{"name":"Nemotron-Pretraining-Code v1, synthetic code","group":"code","unique_b":169.786,"collected_b":169.949,"docs_m":312.750169,"text_gb":737.9},{"name":"Nemotron-Pretraining-Code v2, synthetic code","group":"code","unique_b":261.946,"collected_b":433.753,"docs_m":650.401361,"text_gb":1874.7},{"name":"OpenCoder FineWeb code corpus","group":"code","unique_b":49.204,"collected_b":49.234,"docs_m":100.920235,"text_gb":229.2},{"name":"Dolma 3 FineMath 3+","group":"maths","unique_b":33.7,"collected_b":150.383,"docs_m":95.484594,"text_gb":543.5},{"name":"Nemotron-CC-Math v1","group":"maths","unique_b":201.648,"collected_b":201.649,"docs_m":189.875695,"text_gb":736.6},{"name":"MegaMath","group":"maths","unique_b":152.426,"collected_b":283.594,"docs_m":204.140616,"text_gb":1084.3},{"name":"InfiWebMath 3+","group":"maths","unique_b":14.378,"collected_b":20.471,"docs_m":13.882669,"text_gb":76.4},{"name":"Nemotron-Pretraining-SFT v1","group":"fmt","unique_b":298.504,"collected_b":339.984,"docs_m":299.245017,"text_gb":1148.7},{"name":"Format pool, option A","group":"fmt","unique_b":120.6,"collected_b":120.696,"docs_m":113.54324,"text_gb":487.1},{"name":"Nemotron-Pretraining-Specialized v1.2","group":"fmt","unique_b":39.5,"collected_b":39.738,"docs_m":599.514257,"text_gb":160.0},{"name":"Tulu 3 SFT mixture","group":"fmt","unique_b":0.699,"collected_b":0.703,"docs_m":0.939343,"text_gb":2.8},{"name":"HPLT 4.0, cleaned web text","group":"target","unique_b":832.49,"collected_b":1343.007,"docs_m":1479.823065,"text_gb":5605.6},{"name":"FinePDFs","group":"target","unique_b":202.127,"collected_b":236.948,"docs_m":52.441087,"text_gb":926.5},{"name":"FinePDFs-Edu","group":"target","unique_b":27.429,"collected_b":28.207,"docs_m":5.593799,"text_gb":112.2},{"name":"FineWeb-2 (data_v6 streams)","group":"target","unique_b":28.909,"collected_b":34.483,"docs_m":36.54814,"text_gb":142.3},{"name":"HPLT 3.0 (data_v6 streams)","group":"target","unique_b":102.498,"collected_b":106.845,"docs_m":117.410651,"text_gb":415.1},{"name":"Partner data (data_v6)","group":"target","unique_b":11.379,"collected_b":32.661,"docs_m":48.212961,"text_gb":123.0},{"name":"Curated Dutch and Swedish text (data_v6)","group":"target","unique_b":7.308,"collected_b":7.521,"docs_m":1.495759,"text_gb":29.6},{"name":"Faroese collection (data_v6)","group":"target","unique_b":0.377,"collected_b":0.676,"docs_m":2.04309,"text_gb":2.2},{"name":"Common Corpus (data_v4)","group":"target","unique_b":33.088,"collected_b":34.461,"docs_m":15.779714,"text_gb":124.9},{"name":"Danish Dynaword","group":"target","unique_b":9.887,"collected_b":13.178,"docs_m":8.020445,"text_gb":44.5},{"name":"Språkbanken Norwegian collection","group":"target","unique_b":14.884,"collected_b":37.009,"docs_m":9.135124,"text_gb":121.9},{"name":"German Commons","group":"target","unique_b":112.143,"collected_b":112.152,"docs_m":35.778534,"text_gb":390.6},{"name":"Norwegian Colossal Corpus, open part","group":"target","unique_b":8.727,"collected_b":8.728,"docs_m":8.176399,"text_gb":30.3},{"name":"MultiSynt synthetic text (data_v4)","group":"target","unique_b":91.344,"collected_b":91.371,"docs_m":293.871604,"text_gb":405.0},{"name":"Synthetic Faroese","group":"target","unique_b":0.053,"collected_b":0.053,"docs_m":0.497291,"text_gb":0.2},{"name":"HPLT-MT translations of Nemotron-CC (six language forms)","group":"target","unique_b":806.574,"collected_b":826.78,"docs_m":1098.180669,"text_gb":3248.2},{"name":"HPLT-MT translations of Nemotron-CC, Icelandic","group":"target","unique_b":124.197,"collected_b":127.779,"docs_m":156.431999,"text_gb":437.6},{"name":"Nemotron-CC v2, Translated-Diverse-QA","group":"other","unique_b":511.2,"collected_b":511.401,"docs_m":536.055242,"text_gb":2379.3},{"name":"Other Germanic and mixed text (data_v4)","group":"other","unique_b":5.21,"collected_b":5.21,"docs_m":3.811056,"text_gb":19.6}],"languages":[{"key":"deu","name":"German","kinds_b":{"Web":595.533441,"PDF":147.956814,"Curated and partner":138.452022,"Synthetic":86.917708,"Translated":104.83187}},{"key":"nld","name":"Dutch","kinds_b":{"Web":147.893627,"PDF":37.217629,"Curated and partner":4.015225,"Synthetic":2.22816,"Translated":101.942899}},{"key":"swe","name":"Swedish","kinds_b":{"Web":98.26014,"PDF":21.180388,"Curated and partner":8.499836,"Synthetic":0.241123,"Translated":264.541832}},{"key":"dan","name":"Danish","kinds_b":{"Web":54.352029,"PDF":11.132292,"Curated and partner":16.226263,"Synthetic":1.954136,"Translated":112.144366}},{"key":"nor","name":"Norwegian","kinds_b":{"Web":62.529843,"PDF":8.798523,"Curated and partner":25.030117,"Synthetic":0.002203,"Translated":223.113398}},{"key":"isl","name":"Icelandic","kinds_b":{"Web":5.309227,"PDF":3.184686,"Curated and partner":5.193299,"Synthetic":0.000172,"Translated":124.197468}},{"key":"fao","name":"Faroese","kinds_b":{"Web":0.018957,"PDF":0.085532,"Curated and partner":0.377014,"Synthetic":0.052516,"Translated":0.0}}],"language_kinds":["Web","PDF","Curated and partner","Synthetic","Translated"],"models":{"groups":[{"key":"web","v2_8b_share_pct":21.744,"v2_8b_tokens_b":875.529,"nolma_8b_share_pct":73.32,"nolma_8b_tokens_b":2932.8,"v3_big_share_pct":26},{"key":"synth","v2_8b_share_pct":46.3872,"v2_8b_tokens_b":1867.795,"nolma_8b_share_pct":0.0,"nolma_8b_tokens_b":0.0,"v3_big_share_pct":18},{"key":"pdf","v2_8b_share_pct":5.2088,"v2_8b_tokens_b":209.734,"nolma_8b_share_pct":1.25,"nolma_8b_tokens_b":50.0,"v3_big_share_pct":8},{"key":"code","v2_8b_share_pct":7.06,"v2_8b_tokens_b":284.273,"nolma_8b_share_pct":9.675,"nolma_8b_tokens_b":387.0,"v3_big_share_pct":10},{"key":"maths","v2_8b_share_pct":2.6,"v2_8b_tokens_b":104.69,"nolma_8b_share_pct":4.5,"nolma_8b_tokens_b":180.0,"v3_big_share_pct":5},{"key":"fmt","v2_8b_share_pct":0.0,"v2_8b_tokens_b":0.0,"nolma_8b_share_pct":3.4,"nolma_8b_tokens_b":136.0,"v3_big_share_pct":7},{"key":"target","v2_8b_share_pct":16.9997,"v2_8b_tokens_b":684.498,"nolma_8b_share_pct":7.855,"nolma_8b_tokens_b":314.2,"v3_big_share_pct":26}],"v2_8b_total_b":4026.518,"nolma_8b_total_b":4000.0},"labels_october":{"kept_documents":9653974290,"with_propella_label":9542256115,"label_from_our_runs":8518426064,"label_from_publishers":1023830051,"regex_hit":211305753,"propella_personal_data":416822262,"both":77781976,"regex_only":133229421,"propella_only":339040286,"groups":[{"key":"web","name":"English web, organic","kept_documents":2299629125,"with_propella_label":2298868659,"regex_hit":21263711,"propella_personal_data":118519512,"both":7452048,"regex_only":13541221,"propella_only":111067464,"quality_pct_of_tokens":{"unacceptable":1.95,"poor":6.81,"adequate":15.55,"good":57.72,"excellent":17.96}},{"key":"synth","name":"English web, synthetic","kept_documents":4347360163,"with_propella_label":4346747176,"regex_hit":43523924,"propella_personal_data":127775954,"both":18668487,"regex_only":24849033,"propella_only":109107467,"quality_pct_of_tokens":{"unacceptable":0.17,"poor":1.87,"adequate":8.71,"good":79.67,"excellent":9.58}},{"key":"pdf","name":"English PDFs and academic","kept_documents":68347765,"with_propella_label":68347467,"regex_hit":23290886,"propella_personal_data":6087789,"both":4728055,"regex_only":18562763,"propella_only":1359734,"quality_pct_of_tokens":{"unacceptable":0.01,"poor":0.16,"adequate":0.39,"good":5.88,"excellent":93.56}},{"key":"code","name":"Code","kept_documents":166964235,"with_propella_label":166964215,"regex_hit":8872106,"propella_personal_data":14667115,"both":4433283,"regex_only":4438823,"propella_only":10233832,"quality_pct_of_tokens":{"unacceptable":0.14,"poor":0.48,"adequate":4.49,"good":79.46,"excellent":15.43}},{"key":"maths","name":"Maths","kept_documents":21401154,"with_propella_label":21401146,"regex_hit":1112159,"propella_personal_data":1500604,"both":381534,"regex_only":730624,"propella_only":1119070,"quality_pct_of_tokens":{"unacceptable":0.37,"poor":6.19,"adequate":16.95,"good":41.58,"excellent":34.9}},{"key":"fmt","name":"Formatted, instruction style","kept_documents":705846459,"with_propella_label":705846104,"regex_hit":1934044,"propella_personal_data":6604432,"both":537815,"regex_only":1396227,"propella_only":6066617,"quality_pct_of_tokens":{"unacceptable":0.11,"poor":1.44,"adequate":2.76,"good":56.14,"excellent":39.55}},{"key":"target","name":"Target languages, native","kept_documents":1212062016,"with_propella_label":1101890010,"regex_hit":104769347,"propella_personal_data":117514264,"both":39306996,"regex_only":65446046,"propella_only":78207268,"quality_pct_of_tokens":{"unacceptable":3.17,"poor":11.85,"adequate":12.26,"good":50.27,"excellent":22.44}},{"key":"target_syn","name":"Target languages, synthetic","kept_documents":293915439,"with_propella_label":293894779,"regex_hit":2436461,"propella_personal_data":14112377,"both":762114,"regex_only":1674284,"propella_only":13350263,"quality_pct_of_tokens":{"unacceptable":0.01,"poor":0.03,"adequate":0.14,"good":59.1,"excellent":40.72}},{"key":"other","name":"Not in the seven groups","kept_documents":538447934,"with_propella_label":538296559,"regex_hit":4103115,"propella_personal_data":10040215,"both":1511644,"regex_only":2590400,"propella_only":8528571,"quality_pct_of_tokens":{"unacceptable":0.46,"poor":1.46,"adequate":5.02,"good":87.17,"excellent":5.89}}]},"quality_order":["unacceptable","poor","adequate","good","excellent"],"dynaword":[{"name":"Faroese","measured_b":0.047,"held_b":0.023,"new_b":0.024,"new_forum_b":0},{"name":"Icelandic","measured_b":1.911,"held_b":0.861,"new_b":1.05,"new_forum_b":0.943},{"name":"Norwegian","measured_b":9.382,"held_b":8.878,"new_b":0.504,"new_forum_b":0},{"name":"Swedish","measured_b":37.509,"held_b":5.332,"new_b":32.177,"new_forum_b":12.886},{"name":"Dutch","measured_b":30.398,"held_b":8.529,"new_b":21.869,"new_forum_b":0}],"selection":[{"key":"in","label":"In","cls":"f-s1","tokens_b":5057.561},{"key":"in_after","label":"In, after a step","cls":"f-s3","tokens_b":120.87},{"key":"candidate","label":"Candidate: decision open","cls":"f-s2","tokens_b":6905.879},{"key":"held","label":"Held, not in the plan","cls":"f-other","tokens_b":516.41}]}</script>
 <script>
 /* V3-BIG corpus status page. Plain JavaScript, no libraries. The numbers come from the JSON block "page-data",
    which build.py writes from data/*.json. */
@@ -2134,6 +2308,87 @@ footer p { max-width: 90ch; }
     };
   });
 
+  /* ---------- chart 8: the text of each group by state of the processing ---------- */
+  chart('chart-state', { mode: 'tokens' }, function (st) {
+    var share = st.mode === 'share';
+    var K = [{ k: 'build_b', cls: 'f-s1', label: 'In the first accepted build' },
+      { k: 'october_rest_b', cls: 'f-other', label: 'Collected in October, not in the first build' },
+      { k: 'november_b', cls: 'f-s2', label: 'Collected in November: labels in work, no build yet' }];
+    var G = D.state_groups;
+    function tot(g) { return g.build_b + g.october_rest_b + g.november_b; }
+    var rows = G.map(function (g) {
+      var t = tot(g), pb = 100 * g.build_b / t;
+      return {
+        name: g.name, total: share ? 100 : t,
+        segs: K.map(function (k) {
+          var p = 100 * g[k.k] / t;
+          return { v: share ? p : g[k.k], cls: k.cls, inside: share && p >= 6 ? Math.round(p) + ' %' : null, inCls: 'in-light' };
+        }),
+        valueText: share ? fmt(g.build_b) + ' of ' + fmt(t) + ' B in the build' : fmt(t) + ' B · ' + Math.round(pb) + ' % in the build',
+        tip: K.map(function (k) { return { cls: k.cls, value: fmt(g[k.k]) + ' B (' + pct(100 * g[k.k] / t) + ')', label: k.label.toLowerCase() }; })
+          .concat([{ cls: '', value: fmt(t) + ' B', label: 'unique tokens of the group' }]),
+        aria: g.name + ': ' + fmt(t) + ' billion unique tokens. In the first accepted build ' + fmt(g.build_b) + ' billion (' + pct(pb) + '), collected in October and not in the build ' + fmt(g.october_rest_b) + ' billion, collected in November ' + fmt(g.november_b) + ' billion.'
+      };
+    });
+    var sums = K.map(function (k) { return sum(G, function (g) { return g[k.k]; }); }), all = sum(sums);
+    return {
+      label: 'Unique tokens of each group by state of the processing' + (share ? ', as shares' : ''),
+      rows: rows, max: share ? 100 : niceMax(Math.max.apply(null, rows.map(function (r) { return r.total; }))),
+      axisTitle: share ? 'Share of the unique tokens of the group, %' : 'Unique tokens, B (billion)',
+      tickFmt: share ? function (t) { return t + ' %'; } : null,
+      legend: K.map(function (k) { return { cls: k.cls, label: k.label }; }),
+      note: D.state_note,
+      table: {
+        caption: 'Unique tokens of each group by state of the processing, in B (billion).',
+        cols: ['Group'].concat(K.map(function (k) { return k.label; })).concat(['Total', 'Share in the build']),
+        rows: G.map(function (g) { return [g.name, fmt(g.build_b), fmt(g.october_rest_b), fmt(g.november_b), fmt(tot(g)), pct(100 * g.build_b / tot(g))]; })
+          .concat([['The pool'].concat(sums.map(fmt)).concat([fmt(all), pct(100 * sums[0] / all)])])
+      }
+    };
+  });
+
+  /* ---------- chart 9: target languages, the part of the need that native text can carry ---------- */
+  chart('chart-native', {}, function () {
+    var K = [{ cls: 'f-s1', label: 'Native text in the first accepted build' },
+      { cls: 'f-s3', label: 'Native text collected, not in a build yet' },
+      { cls: 'f-other', label: 'Not covered by native text' }];
+    var L = D.native_need.map(function (l) {
+      var a = Math.min(100, 100 * l.native_build_b * l.pass_limit / l.need_b);
+      var b = Math.min(100, 100 * (l.native_build_b + l.native_other_b) * l.pass_limit / l.need_b);
+      return { l: l, a: a, b: b - a, c: 100 - b };
+    });
+    var rows = L.map(function (x) {
+      var l = x.l, v = [x.a, x.b, x.c];
+      return {
+        name: l.name, total: 100,
+        segs: v.map(function (p, i) { return { v: p, cls: K[i].cls, inside: p >= 6 ? Math.round(p) + ' %' : null, inCls: 'in-light' }; }),
+        valueText: 'need ' + fmt(l.need_b) + ' B',
+        tip: [
+          { cls: '', value: fmt(l.need_b) + ' B', label: 'tokens to read: ' + l.share_pct + ' % of ' + D.goal_t + ' T' },
+          { cls: '', value: l.pass_limit + ' passes', label: 'pass limit (proposal)' },
+          { cls: 'f-s1', value: fmt(l.native_build_b) + ' B unique · ' + pct(x.a), label: 'native text in the first accepted build' },
+          { cls: 'f-s3', value: fmt(l.native_other_b) + ' B unique · ' + pct(x.b), label: 'native text collected, not in a build yet' },
+          { cls: 'f-other', value: fmt(l.need_b * x.c / 100) + ' B · ' + pct(x.c), label: 'not covered by native text' }
+        ],
+        aria: l.name + ': need ' + fmt(l.need_b) + ' billion tokens. Native text in the first accepted build covers ' + pct(x.a) + ', native text that is not in a build yet ' + pct(x.b) + ', not covered by native text ' + pct(x.c) + '.'
+      };
+    });
+    return {
+      label: 'Part of the need of each target language that native text can carry',
+      rows: rows, max: 100, axisTitle: 'Share of the need of the language, %', tickFmt: function (t) { return t + ' %'; },
+      legend: K.map(function (k) { return { cls: k.cls, label: k.label }; }),
+      note: D.native_note,
+      table: {
+        caption: 'Need and native text for each target language. Tokens in B (billion). A covered share is the unique tokens times the pass limit, divided by the need.',
+        cols: ['Language', 'Share in the plan', 'Need (tokens to read)', 'Pass limit', 'Native text in the first accepted build (unique)', 'Native text not in a build yet (unique)', 'Covered by the build', 'Covered by all native text', 'Not covered by native text'],
+        rows: L.map(function (x) {
+          var l = x.l;
+          return [l.name, l.share_pct + ' %', fmt(l.need_b), String(l.pass_limit), fmt(l.native_build_b), fmt(l.native_other_b), pct(x.a), pct(x.a + x.b), pct(x.c)];
+        })
+      }
+    };
+  });
+
   /* redraw on width change */
   if (window.ResizeObserver) {
     var pending = false;
@@ -2195,6 +2450,7 @@ footer p { max-width: 90ch; }
         if (ok) n++;
       });
       table.classList.toggle('filtered', terms.length > 0);
+      if (terms.length) bodies.forEach(function (tb) { fold(tb, false); });
       bodies.forEach(function (tb) {
         var any = rows.some(function (r) { return r.dataset.group === tb.dataset.group && !r.hidden; });
         tb.hidden = !any && st.view !== 'flat';
@@ -2228,11 +2484,15 @@ footer p { max-width: 90ch; }
     bodies.forEach(function (tb) {
       tb.querySelector('tr.group-row button').addEventListener('click', function () { fold(tb, !tb.classList.contains('folded')); });
     });
-    document.getElementById('ds-fold').addEventListener('click', function () {
+    var foldBtn = document.getElementById('ds-fold');
+    foldBtn.addEventListener('click', function () {
       var allFolded = bodies.every(function (tb) { return tb.classList.contains('folded'); });
       bodies.forEach(function (tb) { fold(tb, !allFolded); });
-      this.textContent = allFolded ? 'Fold all groups' : 'Open all groups';
+      foldBtn.textContent = allFolded ? 'Fold all groups' : 'Open all groups';
     });
+    /* At the start the groups are folded: the group lines give the overview. */
+    bodies.forEach(function (tb) { fold(tb, true); });
+    foldBtn.textContent = 'Open all groups';
   })();
 
   /* ---------- decision cards: filter by area ---------- */
@@ -2249,6 +2509,23 @@ footer p { max-width: 90ch; }
         status.textContent = n + ' of ' + cards.length + ' decisions shown';
       });
     });
+    /* open or close all cards; a link to a card opens it */
+    var all = document.getElementById('dec-open');
+    if (all) all.addEventListener('click', function () {
+      var open = all.getAttribute('aria-pressed') !== 'true';
+      cards.forEach(function (c) { var d = c.querySelector('details'); if (d) d.open = open; });
+      all.setAttribute('aria-pressed', open ? 'true' : 'false');
+      all.textContent = open ? 'Close all cards' : 'Open all cards';
+    });
+    function openTarget() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!id) return;
+      var el = document.getElementById(id);
+      var d = el && el.querySelector && el.matches('.card') ? el.querySelector('details') : null;
+      if (d) d.open = true;
+    }
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
   })();
 
   /* ---------- colour theme: follows the system; the buttons set it by hand ---------- */

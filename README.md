@@ -6,7 +6,7 @@ corpus. The page is for the project partners: it shows what is collected, what i
 are decided, what goes into the training corpus data_v8, and which decisions are open. The lead of work package 2
 asks the partners for feedback on the open decisions.
 
-**State of the page: 3 December 2026, 13:35 UTC.** The catalogue numbers (data sets, documents, text size, tokens)
+**State of the page: 4 December 2026.** The catalogue numbers (data sets, documents, text size, tokens)
 are the state of 25 November 2026.
 
 ## How to read the page
@@ -19,17 +19,20 @@ the top right change the theme by hand.
 Sections of the page:
 
 1. Summary, units and terms
-2. Key numbers
-3. Supply against need for each group of the training plan (chart)
-4. Table of the 45 data sets, in groups, with subtotals (sort, filter, fold)
-5. Charts: data sets ranked, target languages by kind of text, composition against the two earlier corpora,
+2. State of the data: three status cards, the points that a training run waits for, the news, the track of each
+   batch of sources through the processing phases, and the text of each group by state (chart)
+3. Key numbers
+4. Supply against need for each group of the training plan (chart), and the part of the need of each target
+   language that native text can carry (chart)
+5. Table of the 45 data sets, in groups, with subtotals (sort, filter, fold; the groups are folded at the start)
+6. Charts: data sets ranked, target languages by kind of text, composition against the two earlier corpora,
    labels of the sources collected in October
-6. New candidate sources: the Dynaword collections, with the measured overlap with the text of the pool (chart)
-7. Processing state: steps against batches of sources
-8. Filtering pipeline: the rules in order, each with its state
-9. What goes into data_v8: each part of the pool with its proposed status (bar and two tables)
-10. Decisions where feedback is wanted
-11. Sources of the numbers
+7. New candidate sources: the Dynaword collections, with the measured overlap with the text of the pool (chart)
+8. Processing state: steps against batches of sources
+9. Filtering pipeline: the rules in order, each with its state
+10. What goes into data_v8: each part of the pool with its proposed status (bar and two tables)
+11. Decisions where feedback is wanted (each card opens with "Details")
+12. Sources of the numbers
 
 ## How to give feedback
 
@@ -49,6 +52,7 @@ such an issue. Do not put personal data or text from the corpus into an issue: t
 | `data/meta.json` | Title, dates, summary text, terms, sources, notes, texts of the sections. |
 | `data/catalogue.json` | The 45 data sets, the seven groups of the plan, the target languages, the comparison with the two earlier corpora, and the label counts. |
 | `data/dynaword.json` | The Dynaword collections: the numbers of the data set cards and the measured overlap with the text of the pool. |
+| `data/state.json` | The section "State of the data": status cards, check list, news, the phases of the track, the tokens of the first build for each group, and the need and the native text of each target language. |
 | `data/processing.json` | The processing steps and their state for each batch of sources. |
 | `data/pipeline.json` | The filter rules in order, each with its state. |
 | `data/selection.json` | The section "What goes into data_v8": the rows, their status, and which data sets each row counts. |

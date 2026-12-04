@@ -38,6 +38,7 @@ LABEL_STATE = {
     'labels_in_progress': ('running', 'Labels in progress'),
 }
 # Status in data_v8 (data/selection.json): the colour class of the swatch. A text label is always next to the swatch.
+STATE_WORD = {'done': 'Done', 'running': 'Running', 'waiting': 'Waiting', 'not_needed': 'Not needed', 'open': 'Open'}
 STATUS_CLASS = {'in': 'f-s1', 'in_after': 'f-s3', 'candidate': 'f-s2', 'held': 'f-other', 'out': 'st-out', 'wait': 'st-wait'}
 
 
@@ -463,6 +464,111 @@ def render_dynaword(D, tot, values):
     return '\n'.join(out)
 
 
+def phase_state(states):
+    """State of a phase from the states of its steps (data/state.json, phases)."""
+    live = [x for x in states if x != 'not_needed']
+    if not live:
+        return 'not_needed'
+    if all(x == 'done' for x in live):
+        return 'done'
+    if not any(x in ('done', 'running') for x in live):
+        return 'waiting'
+    return 'running'
+
+
+def first_sentence(t):
+    m = re.match(r'(.+?[.!?])(?=\s+[A-Z"(]|$)', t, flags=re.S)
+    return m.group(1) if m else t
+
+
+def seg_control(fid, key, label, buttons):
+    b = ''.join(f'<button type="button" data-v="{esc(v)}" aria-pressed="{"true" if i == 0 else "false"}">{esc(t)}</button>'
+                for i, (v, t) in enumerate(buttons))
+    return (f'    <div class="ctl"><div class="ctl-item"><span class="ctl-label" id="l-{fid}-{key}">{esc(label)}</span>'
+            f'<div class="seg" data-ctl="{key}" role="group" aria-labelledby="l-{fid}-{key}">{b}</div></div></div>')
+
+
+def render_state(D, tot, values):
+    """The section "State of the data": status cards, what a training run waits for, news, the track of each batch, one chart."""
+    S, P = D['state'], D['processing']
+
+    def f(t):
+        return esc(t.format_map(values))
+    out = [f'  <p class="lead">{f(S["lead"])}</p>', '  <ul class="scards">']
+    for c in S['cards']:
+        unit = f'<span class="u">{esc(c["unit"])}</span>' if c['unit'] else ''
+        out.append(f'    <li class="scard s-{esc(c["state"])}">{chip(c["state"], STATE_WORD[c["state"]])}'
+                   f'<div class="v">{f(c["value"])}{unit}</div><div class="l">{f(c["label"])}</div><p class="d">{f(c["text"])}</p></li>')
+    out.append('  </ul>')
+    out.append('  <div class="two-col">')
+    out.append(f'    <div class="panel"><h3>{f(S["ready_title"])}</h3><ul class="checks">')
+    for r in S['ready']:
+        out.append(f'      <li>{chip(r["state"], STATE_WORD[r["state"]])}<span><span class="cn">{f(r["name"])}</span>'
+                   f'<span class="ct">{f(r["text"])}</span></span></li>')
+    out.append(f'    </ul><p class="note">{f(S["ready_note"])}</p></div>')
+    out.append(f'    <div class="panel"><h3>{f(S["news_title"])}</h3><ul class="news">' + ''.join(f'<li>{f(x)}</li>' for x in S['news']) + '</ul></div>')
+    out.append('  </div>')
+    # the track: one row for each batch, one column for each phase
+    steps = {x['name']: x for x in P['steps']}
+    used = [n for ph in S['phases'] for n in ph['steps']]
+    if sorted(used) != sorted(steps):
+        raise SystemExit('data/state.json: the phases must name each step of data/processing.json exactly one time')
+    out.append(f'  <h3 class="h-sub" id="track-h">{f(S["track_title"])}</h3>')
+    out.append(f'  <p class="note">{f(S["track_lead"])}</p>')
+    out.append('  <ul class="keylist">' + ''.join(
+        f'<li><span class="dot {k}" aria-hidden="true"></span>{esc(STATE_WORD[k])}</li>' for k in ('done', 'running', 'waiting', 'not_needed')) + '</ul>')
+    out.append('  <div class="tablewrap" role="region" aria-labelledby="track-h" tabindex="0"><table class="plain track" role="table" aria-labelledby="track-h">')
+    out.append('    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Batch of sources</th>' + ''.join(
+        f'<th scope="col" role="columnheader">{i}. {esc(ph["name"])}</th>' for i, ph in enumerate(S['phases'], 1))
+        + '<th scope="col" role="columnheader">Result</th></tr></thead>')
+    out.append('    <tbody role="rowgroup">')
+    for b in P['batches']:
+        cells = ''
+        for i, ph in enumerate(S['phases'], 1):
+            st = [steps[n]['cells'][b['key']]['state'] for n in ph['steps']]
+            agg = phase_state(st)
+            live = [x for x in st if x != 'not_needed']
+            ndone = sum(1 for x in live if x == 'done')
+            dots = ''.join(f'<span class="dot {x}" title="{esc(n)}: {esc(STATE_WORD[x])}"></span>' for n, x in zip(ph['steps'], st))
+            more = f'<span class="tr-count">{ndone} of {len(live)} steps complete</span>' if len(live) > 1 else ''
+            if agg == 'running':
+                openn = [n for n, x in zip(ph['steps'], st) if x in ('running', 'waiting')]
+                more += f'<span class="tr-open">Open: {esc(", ".join(openn))}</span>'
+            cells += (f'<td role="cell" data-phase="{i}. {esc(ph["name"])}">{chip(agg, STATE_WORD[agg])}'
+                      f'<span class="dots" aria-hidden="true">{dots}</span>{more}</td>')
+        out.append(f'      <tr role="row"><th scope="row" role="rowheader">{esc(b["name"])}<span class="bd">{esc(b["detail"])}</span></th>{cells}'
+                   f'<td role="cell" class="tr-res" data-phase="Result">{f(S["track_result"][b["key"]])}</td></tr>')
+    out.append('    </tbody></table></div>')
+    out.append('  <p class="note">The notes for each step are in Table 3, in the section <a href="#processing">Processing state</a>.</p>')
+    X = S['state_chart']
+    out.append(chart_figure('chart-state', X['title'], X['sub'].format_map(values),
+                            seg_control('chart-state', 'mode', 'Show', [('tokens', 'Tokens'), ('share', 'Share of each group')])))
+    return '\n'.join(out)
+
+
+def render_native_chart(D, values):
+    X = D['state']['native_chart']
+    return chart_figure('chart-native', X['title'], X['sub'].format_map(values))
+
+
+def state_groups(D, tot):
+    """Unique tokens of each group by state: in the accepted build, collected in October and not in the build, collected in November."""
+    C, B = D['catalogue'], D['state']['build_by_group_b']
+    rows = []
+    for g in C['groups']:
+        k = g['key']
+        octo = sum(counted(d).get(k, 0.0) for d in C['datasets'] if d['batch'] == 'October')
+        nov = sum(counted(d).get(k, 0.0) for d in C['datasets'] if d['batch'] == 'November')
+        build = B.get(k, 0.0)
+        if build > octo + 0.5:
+            raise SystemExit(f'data/state.json: the build holds more tokens of the group {k} than the October sources')
+        rows.append({'key': k, 'name': g['name'], 'build_b': build, 'october_rest_b': round(octo - build, 3), 'november_b': round(nov, 3)})
+    if abs(sum(B.values()) - D['meta']['first_build']['tokens'] / 1e9) > 0.01:
+        raise SystemExit('data/state.json: build_by_group_b does not add up to the tokens of the first build')
+    return rows
+
+
+
 def status_tag(S, key):
     return f'<span class="st"><span class="sw {STATUS_CLASS[key]}" aria-hidden="true"></span>{esc(S["statuses"][key]["label"])}</span>'
 
@@ -591,18 +697,23 @@ def render_decisions(D, values):
         k = sum(1 for c in X['cards'] if c['area'] == a['key'])
         out.append(f'        <button type="button" data-v="{esc(a["key"])}" aria-pressed="false">{esc(a["name"])} ({k})</button>')
     out += ['      </div>', '    </div>',
+            '    <button type="button" class="btn" id="dec-open" aria-pressed="false">Open all cards</button>',
             f'    <p class="count small" id="dec-count" role="status" aria-live="polite">{n} of {n} decisions shown</p>',
             '  </div>',
             '  <ul class="cards">']
     for c in X['cards']:
         url = M['issues_url'] + '/new?title=' + quote(f"{c['id']}: {c['question']}")
+        rec = c['recommendation'].format_map(values)
         out.append(f'    <li class="card" id="decision-{esc(c["id"])}" data-area="{esc(c["area"])}">')
-        out.append(f'      <div class="ch"><span class="cid">{esc(c["id"])}</span><h3>{esc(c["question"])}</h3></div>')
-        out.append('      <dl>')
-        out.append('        <dt>Options</dt><dd><ul>' + ''.join(f'<li>{esc(o)}</li>' for o in c['options']) + '</ul></dd>')
-        out.append(f'        <dt>Proposal at this time (not decided)</dt><dd>{esc(c["recommendation"].format_map(values))}</dd>')
-        out.append(f'        <dt>What it changes</dt><dd>{esc(c["effect"].format_map(values))}</dd>')
-        out.append('      </dl>')
+        out.append('      <details>')
+        out.append(f'        <summary><span class="cid">{esc(c["id"])}</span><h3>{esc(c["question"])}</h3></summary>')
+        out.append('        <dl>')
+        out.append('          <dt>Options</dt><dd><ul>' + ''.join(f'<li>{esc(o)}</li>' for o in c['options']) + '</ul></dd>')
+        out.append(f'          <dt>Proposal at this time (not decided)</dt><dd>{esc(rec)}</dd>')
+        out.append(f'          <dt>What it changes</dt><dd>{esc(c["effect"].format_map(values))}</dd>')
+        out.append('        </dl>')
+        out.append('      </details>')
+        out.append(f'      <p class="cshort"><b>Proposal, not decided:</b> {esc(c.get("short") or first_sentence(rec))}</p>')
         out.append(f'      <p class="fb"><a href="{esc(url)}">Give feedback on {esc(c["id"])}</a> <span class="small">({esc(aname[c["area"]])})</span></p>')
         out.append('    </li>')
     out.append('  </ul>')
@@ -632,7 +743,10 @@ def page_data(D, agg, tot):
                  'new_b': c['new_b'], 'new_forum_b': c['new_forum_b']} for c in D['dynaword']['collections']]
     selection = [{'key': k, 'label': S['statuses'][k]['label'], 'cls': STATUS_CLASS[k], 'tokens_b': round(tot['selection']['by_status'][k], 3)}
                  for k in S['bar_statuses']]
-    return {'goal_t': M['goal_t'], 'first_phase_t': M['first_phase_t'], 'groups': groups, 'datasets': datasets,
+    X = D['state']
+    return {'state_groups': state_groups(D, tot), 'state_note': X['state_chart']['note'],
+            'native_need': X['native_chart']['rows'], 'native_note': X['native_chart']['note'],
+            'goal_t': M['goal_t'], 'first_phase_t': M['first_phase_t'], 'groups': groups, 'datasets': datasets,
             'languages': C['languages'], 'language_kinds': C['language_kinds'], 'models': C['models'],
             'labels_october': C['labels_october'], 'quality_order': C['quality_order'], 'dynaword': dynaword, 'selection': selection}
 
@@ -648,7 +762,8 @@ def build():
         'SHORT_TITLE': esc(M['short_title']), 'DESCRIPTION': esc(M['description']), 'TITLE': esc(M['title']), 'EYEBROW': esc(M['eyebrow']),
         'DATE_NOTE': esc(M['date_note'].format_map(values)), 'UNITS_NOTE': esc(M['units_note']),
         'CATALOGUE_DATE': esc(M['catalogue_date']), 'GOAL_T': esc(values['goal_t']), 'FIRST_T': esc(values['first_phase_t']),
-        'INTRO': render_intro(D, values), 'TERMS': render_terms(D), 'TILES': render_tiles(D, tot, values),
+        'INTRO': render_intro(D, values), 'STATE': render_state(D, tot, values), 'STATE_DATE': esc(D['state']['state']),
+        'NATIVE_CHART': render_native_chart(D, values), 'TERMS': render_terms(D), 'TILES': render_tiles(D, tot, values),
         'SUPPLY_LEAD': paras([t.format_map(values) for t in T['supply_lead']], 'lead'),
         'SUPPLY_NOTES': paras([t.format_map(values) for t in T['supply_notes']], 'note'),
         'DATASETS_LEAD': paras([t.format_map(values) for t in T['datasets_lead']], 'lead'),
