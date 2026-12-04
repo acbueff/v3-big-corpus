@@ -258,7 +258,7 @@
     "Use the labels of the publisher, and remove a document when one of the two label sets says remove, where both exist"
    ],
    "recommendation": "No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text. Without this number the comparison cannot say if the labels of the publisher are worse, equal or better. Until the decision the Dynaword documents have no label and are in no build.",
-   "effect": "Four collections have Propella labels of the publisher, made with the same model: Icelandic and Norwegian for all tokens, Dutch for 98.5 %, Faroese for 74.8 % (the law texts have none). Swedish has none. For 4.2 M Dynaword documents the pool holds the same text with our own label. The two label sets give the same keep-or-remove decision for 99.6 to 99.98 % of these documents. But where one label set removes a document, the other keeps it in 13 to 47 % of the cases. The same question applies to the labels that translated text takes from its source page."
+   "effect": "Four collections have Propella labels of the publisher, made with the same model: Icelandic and Norwegian for all tokens, Dutch for 98.5 %, Faroese for 74.8 % (the law texts have none). Swedish has none. For 4.2 M Dynaword documents the pool holds the same text with our own label. The two label sets give the same keep-or-remove decision for 99.6 to 99.98 % of these documents. But where our own label removes a document, the label of the publisher keeps it in 26 to 47 % of the cases. The same question applies to the labels that translated text takes from its source page."
   }
  ]
 }
