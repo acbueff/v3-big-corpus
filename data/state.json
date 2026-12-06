@@ -1,6 +1,6 @@
 {
- "state": "4 December 2026",
- "lead": "The picture in short: one build of training streams is accepted, the labels for the newer sources are in work, and a training run cannot start yet.",
+ "state": "6 December 2026",
+ "lead": "The picture in short: one build of training streams is accepted, the decisions on the corpus are made, the labels for the newer sources are in work, and a training run cannot start yet.",
  "cards": [
   {
    "state": "done",
@@ -11,10 +11,10 @@
   },
   {
    "state": "running",
-   "value": "49",
+   "value": "70",
    "unit": "%",
-   "label": "of the parts of the sources collected in November have Propella labels",
-   "text": "9,022 of 18,300 parts. The GPU jobs run again since 4 December 2026. The labels for the translated text started on the same day."
+   "label": "of the parts chosen for Propella labels have labels",
+   "text": "9,018 of 12,811 parts of the sources collected in November. Decision D5 of 6 December 2026: 5,489 code parts get no labels (data files, tables, documentation, markup and synthetic code). The labels for the translated text run."
   },
   {
    "state": "waiting",
@@ -34,33 +34,33 @@
   {
    "state": "waiting",
    "name": "Replacement of personal data",
-   "text": "Documents with a personal-data flag wait for this step: about 342 B tokens in the target languages. A second build follows."
+   "text": "Documents with a personal-data flag wait for this step: about 342 B tokens in the target languages. A second build follows. The lead of work package 2 holds the secret key of the replacement; the build records only its fingerprint."
   },
   {
    "state": "waiting",
    "name": "Reader of the training code",
-   "text": "A corrected reader exists and is tested on one machine: it keeps small streams, stops a run with a worker count that is not verified, and corrects the share of very small streams. A rehearsal with the final settings on the two computing sites is necessary (decisions B8 and D2)."
+   "text": "Decided on 6 December 2026: pass caps are averages with a stated tolerance (B8), and each stream has at least 1,024 files (D2). A corrected reader exists and is tested on one machine. Its installation and a rehearsal with the final settings on the two computing sites, together with the training team, are next."
   },
   {
-   "state": "waiting",
+   "state": "running",
    "name": "Rule for the hits of the term scan",
-   "text": "The samples for the judging are drawn. The judging has not started, and the removal rule comes after it."
+   "text": "Two language models of different providers judge a blinded pilot sample from 6 December 2026; no human judges are available in time. The removal rule comes after the judging."
   },
   {
-   "state": "open",
+   "state": "done",
    "name": "Decisions on the mix",
-   "text": "B2 to B9, D5 and N1 to N4. The experiments of the partners and your feedback go into these decisions."
+   "text": "Decided on 6 December 2026 (B2 to B9, C2 to C4, D1 to D5, N1 to N4). The experiments of the partners set the weights of the streams; work package 2 gives work package 6 the list of experiments."
   }
  ],
  "ready_note": "An independent review of 4 December 2026 checked the accepted build and the corrected numbers. It asks for these points before a long training run starts.",
- "news_title": "New since 3 December 2026",
+ "news_title": "New since 4 December 2026",
  "news": [
-  "The GPU nodes are in service again, and the Propella labels for the translated text started.",
-  "Count of the code text: of the 2.06 T code tokens with labels, 0.93 T can be written today, and 0.13 T of them are program code. Program code is short, not in surplus (decision D5; the proposal changed).",
-  "Reader of the training code: the cause of the share error of very small streams is found, and a local version corrects it (+45 % becomes about +1 % in the test). It is not installed on a training site (decision B8).",
-  "Icelandic Dynaword collection, complete comparison: 0.884 B of 1.911 B tokens are not held by the pool; 0.815 B of them are forum posts and blogs (decisions N1 and N2).",
-  "The order of the GPU work changed: text of the groups that lack supply goes first, and the open code text waits for decision D5.",
-  "Two new decisions: D5 (which code text gets Propella labels) and N4 (use of the labels of the publisher)."
+  "The lead of work package 2 decided all open points on 6 December 2026. The cards in the section \"Decisions\" give each decision.",
+  "Code (D5): Propella labels for the open parts that hold program code; none for the open data files, tables and documentation of the code sources, and none for the synthetic code. The GPU work list has 12,811 parts, and 9,018 of them have labels.",
+  "Dynaword (N1 to N4): the text goes into the build, with the labels of the publisher where they exist. Forum posts and blogs get separate streams, so that the experiments can test their value.",
+  "Repeats (B8): pass caps are averages with a stated tolerance. The reader corrects the share of very small streams with a start value from the build files.",
+  "English (D4): English is not short at the pass caps, so no more English text is downloaded now.",
+  "Term scan: two language models of different providers judge a blinded pilot sample; no human judges are available in time."
  ],
  "track_title": "How far each batch of sources is",
  "track_lead": "Each row is one batch of sources. Each column is one phase of the processing; a small square is one step of Table 3 in the section \"Processing state\".",
@@ -112,7 +112,7 @@
  "track_result": {
   "october": "{build_tokens_t} T tokens are in the accepted build",
   "november": "Not in a build yet",
-  "dynaword": "Not in a build yet; candidates"
+  "dynaword": "Not in a build yet; goes into the next build (decision N4)"
  },
  "build_by_group_b": {
   "code": 108.661,

@@ -1329,7 +1329,7 @@
   {
    "what": "dfm-dyna-instruct (danish-foundation-models/dfm-dyna-instruct): instruction data, 4.40 M conversations, 2.85 B tokens (Llama 3 tokenizer)",
    "state": "downloaded on 29 November",
-   "reason": "the use is not decided: post-training only, or also the Danish subsets in pretraining"
+   "reason": "post-training only (decision D4, 6 December 2026)"
   },
   {
    "what": "Three other gated Danish post-training sets",
@@ -1339,7 +1339,7 @@
   {
    "what": "FineWeb (English), FinePDFs (English)",
    "state": "not downloaded",
-   "reason": "Dolma 3, Nemotron and Common Pile cover English web and PDFs"
+   "reason": "Dolma 3, Nemotron and Common Pile cover English web and PDFs; a count of 6 December 2026 found English not short at the pass caps (decision D4). FinePDFs English is the first candidate if English becomes short"
   }
  ]
 }

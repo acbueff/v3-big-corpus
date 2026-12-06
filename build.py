@@ -459,7 +459,7 @@ def render_dynaword(D, tot, values):
     out.append('    </tbody></table></div>')
     out.append(f'    <p class="note">{esc(W["licence_note"])}</p></div>')
     out.append('  </details>')
-    out.append(f'  <p class="note">{esc(W["open_steps"])} Open decisions: ' + ' '.join(esc(x) for x in W['open'])
+    out.append(f'  <p class="note">{esc(W["open_steps"])} Decisions of 6 December 2026: ' + ' '.join(esc(x) for x in W['open'])
                + ' The cards are in the section <a href="#decisions">Decisions</a>.</p>')
     return '\n'.join(out)
 
@@ -618,7 +618,7 @@ def render_selection(D, tot, values):
         out.append(f'      <tr role="row"><th scope="row" role="rowheader">{esc(r["name"])}</th><td role="cell">{status_tag(S, r["status"])}</td>'
                    f'<td role="cell">{esc(r["text"].format_map(values))}</td><td role="cell" data-label="Rule">{links(r)}</td></tr>')
     out.append('    </tbody></table></div>')
-    out.append('  <p class="lead" style="margin-top:14px">The open decisions are in the next section. Each card has a link for feedback.</p>')
+    out.append('  <p class="lead" style="margin-top:14px">The decisions of 6 December 2026 are in the next section. Each card has a link for feedback.</p>')
     return '\n'.join(out)
 
 
@@ -704,16 +704,22 @@ def render_decisions(D, values):
     for c in X['cards']:
         url = M['issues_url'] + '/new?title=' + quote(f"{c['id']}: {c['question']}")
         rec = c['recommendation'].format_map(values)
-        out.append(f'    <li class="card" id="decision-{esc(c["id"])}" data-area="{esc(c["area"])}">')
+        dec = c.get('decided')    # {"date", "text", optional "short"}: a decision of the lead of work package 2
+        out.append(f'    <li class="card{" decided" if dec else ""}" id="decision-{esc(c["id"])}" data-area="{esc(c["area"])}">')
         out.append('      <details>')
         out.append(f'        <summary><span class="cid">{esc(c["id"])}</span><h3>{esc(c["question"])}</h3></summary>')
         out.append('        <dl>')
+        if dec:
+            out.append(f'          <dt>Decision of {esc(dec["date"])}</dt><dd>{esc(dec["text"].format_map(values))}</dd>')
         out.append('          <dt>Options</dt><dd><ul>' + ''.join(f'<li>{esc(o)}</li>' for o in c['options']) + '</ul></dd>')
-        out.append(f'          <dt>Proposal at this time (not decided)</dt><dd>{esc(rec)}</dd>')
+        out.append(f'          <dt>{"Proposal before the decision" if dec else "Proposal at this time (not decided)"}</dt><dd>{esc(rec)}</dd>')
         out.append(f'          <dt>What it changes</dt><dd>{esc(c["effect"].format_map(values))}</dd>')
         out.append('        </dl>')
         out.append('      </details>')
-        out.append(f'      <p class="cshort"><b>Proposal, not decided:</b> {esc(c.get("short") or first_sentence(rec))}</p>')
+        if dec:
+            out.append(f'      <p class="cshort"><b>Decided on {esc(dec["date"])}:</b> {esc(dec.get("short") or first_sentence(dec["text"]))}</p>')
+        else:
+            out.append(f'      <p class="cshort"><b>Proposal, not decided:</b> {esc(c.get("short") or first_sentence(rec))}</p>')
         out.append(f'      <p class="fb"><a href="{esc(url)}">Give feedback on {esc(c["id"])}</a> <span class="small">({esc(aname[c["area"]])})</span></p>')
         out.append('    </li>')
     out.append('  </ul>')

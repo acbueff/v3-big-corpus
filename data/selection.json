@@ -7,7 +7,7 @@
  "statuses": {
   "in": {"label": "In", "meaning": "Settled: the text goes into data_v8. A decision on the mix can still set how much of it a run uses."},
   "in_after": {"label": "In, after a step", "meaning": "The text goes in when one more processing step is complete."},
-  "candidate": {"label": "Candidate: decision open", "meaning": "The text is prepared as separate streams. An open decision sets if a run uses it, and how much."},
+  "candidate": {"label": "Candidate: experiments decide", "meaning": "The text is prepared as separate streams. The experiments of the partners set if a run uses it, and how much (decisions of 6 December 2026)."},
   "held": {"label": "Held, not in the plan", "meaning": "The pool holds the text, but the training plan does not count it."},
   "out": {"label": "Out by rule", "meaning": "A rule removes the documents."},
   "wait": {"label": "Waits for labels or for a rule", "meaning": "The status follows when the labels or the rule exist."}
@@ -18,7 +18,7 @@
    "name": "English web, organic: Nemotron-CC (High-Quality, Medium-High-Quality, Medium-Quality)",
    "status": "in",
    "tokens": {"datasets": ["nemotron-cc-v2-high-quality", "nemotron-cc-v2-medium-high-quality", "nemotron-cc-v2-1-three-quality-tiers"]},
-   "note": "Decided on 3 November 2026: Nemotron-CC is the English web text. Which quality tiers a run uses is open.",
+   "note": "Decided on 3 November 2026: Nemotron-CC is the English web text. The experiments decide which quality tiers a run uses (B2).",
    "decisions": ["B2"]
   },
   {
@@ -32,14 +32,14 @@
    "name": "English web, synthetic: Diverse-QA",
    "status": "in",
    "tokens": {"datasets": ["nemotron-cc-v2-diverse-qa"]},
-   "note": "Question-answer pairs generated from web pages. The share of synthetic text in a run is open.",
+   "note": "Question-answer pairs generated from web pages. The experiments compare shares of 0, 18 and 30 % (B3).",
    "decisions": ["B3"]
   },
   {
    "name": "English web, synthetic: High-Quality-Synthetic",
    "status": "candidate",
    "tokens": {"datasets": ["nemotron-cc-v2-high-quality-synthetic"]},
-   "note": "Web pages rephrased by a language model. The use and the share are open.",
+   "note": "Web pages rephrased by a language model. The experiments decide the use and the share (B3).",
    "decisions": ["B3"]
   },
   {
@@ -53,28 +53,28 @@
    "name": "Code",
    "status": "candidate",
    "tokens": {"group": "code"},
-   "note": "The catalogue counts {code_ratio} times the need at {goal_t} T, but most of these tokens are data files, documentation and web pages about code. Program code is short: about 0.24 T can be written today. The choice of the sources and the quality score are open.",
+   "note": "The catalogue counts {code_ratio} times the need at {goal_t} T, but most of these tokens are data files, documentation and web pages about code. Program code is short: about 0.24 T can be written today. Decided on 6 December 2026 (D5): Propella labels for the open parts that hold program code, not for the open data files, tables and documentation; the synthetic code gets no labels and stays out. The experiments choose the sources (B5).",
    "decisions": ["B5", "D5"]
   },
   {
    "name": "Maths",
    "status": "in",
    "tokens": {"group": "maths"},
-   "note": "The group is short of text at {goal_t} T. Which sources a run uses is open.",
+   "note": "The group is short of text at {goal_t} T. The experiments decide which sources a run uses (B6).",
    "decisions": ["B6"]
   },
   {
    "name": "Formatted and instruction-style data",
    "status": "in",
    "tokens": {"group": "fmt"},
-   "note": "The amount in the first phase of a run is open.",
+   "note": "One experiment compares 3 % with 8 % in the first phase of a run (B7).",
    "decisions": ["B7"]
   },
   {
    "name": "Target languages: native text (web, PDF, curated and partner text)",
    "status": "in",
    "tokens": {"datasets": ["hplt-4-0-cleaned-web-text", "finepdfs", "finepdfs-edu", "fineweb-2-data-v6-streams", "hplt-3-0-data-v6-streams", "partner-data-data-v6", "curated-dutch-and-swedish-text-data-v6", "faroese-collection-data-v6", "common-corpus-data-v4", "danish-dynaword", "spr-kbanken-norwegian-collection"]},
-   "note": "In four quality bands for each language (decided on 28 November 2026, B1). Which bands a run uses and the number of passes are open.",
+   "note": "In four quality bands for each language (decided on 28 November 2026, B1). The experiments decide which bands a run uses; the pass caps are averages with a stated tolerance (B8, decided on 6 December 2026).",
    "decisions": ["B8", "B9"]
   },
   {
@@ -97,7 +97,7 @@
    "name": "Target languages: translated text (HPLT-MT)",
    "status": "candidate",
    "tokens": {"datasets": ["hplt-mt-translations-of-nemotron-cc-six-language-forms", "hplt-mt-translations-of-nemotron-cc-icelandic"]},
-   "note": "The share for each language is open. The labels are in progress.",
+   "note": "The share for each language is set after the experiments (B9). The labels are in progress.",
    "decisions": ["B4"]
   },
   {

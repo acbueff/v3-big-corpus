@@ -1,6 +1,6 @@
 {
- "state": "4 December 2026",
- "lead": "These decisions are open: the lead of work package 2 has not decided them. They decide what a training run takes from data_v8. Each card gives the question and the proposal of work package 2 at this time. \"Details\" opens the options and what the decision changes. A proposal is not a decision. The identifiers are the numbers of the decision record: B for quality and mix, C for new text, D for build and run, N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) are decided; see the filtering pipeline. Independent reviews of 3 and 4 December 2026 changed several proposals; the cards name the changes. New on 4 December 2026: D5 and N4.",
+ "state": "6 December 2026",
+ "lead": "The lead of work package 2 decided these points on 6 December 2026. Each card gives the decision; \"Details\" opens the options, the proposal before the decision and what the decision changes. The mix choices stay separate streams: the experiments of the partners set the weights of the streams, and feedback on the arms of the experiments is still welcome. The identifiers are the numbers of the decision record: B for quality and mix, C for new text, D for build and run, N for the new sources. The compliance rules (A1 to A8) and the quality bands (B1) were decided on 28 November 2026; see the filtering pipeline.",
  "areas": [
   {
    "key": "mix",
@@ -36,7 +36,11 @@
    ],
    "recommendation": "Build all four as separate streams. The experiments decide. The plan of the experiments must say which text takes the place of a family that a run leaves out, at equal compute.",
    "effect": "At 10 T, organic English web text needs 2,600 B tokens. The pool covers 0.9 of this need with DCLM and 0.44 without it. Our copy of DCLM has no URLs: an earlier build matched it against the opt-out registry of March 2026, and a new match is not possible with our copy.",
-   "short": "Build all four as separate streams; the experiments decide which of them a run uses."
+   "short": "Build all four as separate streams; the experiments decide which of them a run uses.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: four separate streams of English web text. The experiments decide which of them a run uses."
+   }
   },
   {
    "id": "B3",
@@ -48,7 +52,11 @@
     "30 % of the run"
    ],
    "recommendation": "Keep High-Quality-Synthetic and Diverse-QA as separate streams and compare the three shares with equal organic text. Translated-Diverse-QA stays out of the first experiments, because it has many languages that are not target languages.",
-   "effect": "V2-8B read 46 % synthetic text and NOLMA-8B read none. The pool holds 1,914 B unique synthetic tokens; 18 % of 10 T is 1,800 B."
+   "effect": "V2-8B read 46 % synthetic text and NOLMA-8B read none. The pool holds 1,914 B unique synthetic tokens; 18 % of 10 T is 1,800 B.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: the experiments compare 0, 18 and 30 % synthetic English text at equal organic text. High-Quality-Synthetic and Diverse-QA are separate streams; Translated-Diverse-QA stays out of the first experiments."
+   }
   },
   {
    "id": "B4",
@@ -60,7 +68,11 @@
     "native text plus one half translated text"
    ],
    "recommendation": "Test these three arms, with Icelandic and Norwegian first, because they depend most on the translations. If the Icelandic share of 3.0 % stays a scenario (decision B9), add an arm with about 88 % translated text: the three arms do not test that mix. Measure on native text that the model did not see, and on EuroEval.",
-   "effect": "The translations are 931 B of the 2,413 B unique target-language tokens. They more than double the text for Swedish, Danish and Norwegian, and they are almost all of the Icelandic text."
+   "effect": "The translations are 931 B of the 2,413 B unique target-language tokens. They more than double the text for Swedish, Danish and Norwegian, and they are almost all of the Icelandic text.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: three arms for each language (native text only; plus one third translated; plus one half translated), Icelandic and Norwegian first, and one arm near 88 % translated text for Icelandic. Measured on native text that the model did not see, and on EuroEval."
+   }
   },
   {
    "id": "B5",
@@ -73,7 +85,11 @@
     "plus the synthetic code of Nemotron"
    ],
    "recommendation": "Use the educational-value label of Propella as one provisional signal for the first quality bands of code, not as the only cut-off. Before it decides the selection, compare it with a score made for code (for example the scores of Stack-Edu), for each programming language and kind of file, and with a small coding evaluation. Keep the text that a first selection leaves out.",
-   "effect": "The pool holds 3,588 B unique code tokens. The need at 10 T is 1,000 B, so a selection is necessary. A count of 4 December 2026 shows that most of these tokens are not program code: of the 0.93 T labelled tokens that can be written today, 0.13 T are program code (decision D5)."
+   "effect": "The pool holds 3,588 B unique code tokens. The need at 10 T is 1,000 B, so a selection is necessary. A count of 4 December 2026 shows that most of these tokens are not program code: of the 0.93 T labelled tokens that can be written today, 0.13 T are program code (decision D5).",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: the educational-value label of Propella is one provisional signal for code. Before it decides the selection, it is compared with a score made for code, for each programming language and kind of file."
+   }
   },
   {
    "id": "B6",
@@ -86,7 +102,11 @@
     "plus OpenMathInstruct-2"
    ],
    "recommendation": "Process OpenMathInstruct-2 (downloaded, not processed) as a separate candidate, so that it can be an arm of the experiment. Before it gets weight: check the quality of the solutions and the overlap with the evaluation sets.",
-   "effect": "The pool holds 375 B unique maths tokens. The need at 10 T is 500 B: maths needs repeats or more data."
+   "effect": "The pool holds 375 B unique maths tokens. The need at 10 T is 500 B: maths needs repeats or more data.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: OpenMathInstruct-2 is processed as a separate candidate. The quality of the solutions and the overlap with the evaluation sets are checked before it gets weight."
+   }
   },
   {
    "id": "B7",
@@ -97,7 +117,11 @@
     "8 % in phase 1"
    ],
    "recommendation": "Process the tool-use data sets (downloaded, not processed) as separate candidates. Check the format of the tool calls on a sample first. One experiment compares 3 % with 8 % in phase 1.",
-   "effect": "The pool holds 471 B unique tokens of this kind. The need at 10 T is 700 B."
+   "effect": "The pool holds 471 B unique tokens of this kind. The need at 10 T is 700 B.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: the tool-use data sets are processed as separate candidates, with a check of the format of the tool calls on a sample. One experiment compares 3 % with 8 % in the first phase."
+   }
   },
   {
    "id": "B8",
@@ -108,7 +132,12 @@
     "higher caps, for example 4 passes"
    ],
    "recommendation": "Use the caps of NOLMA-8B (2 passes, Icelandic 3, Faroese 5) as enforced starting values in the tool that makes the mix. They prevent repeats by accident; they are not measured optima for this model. Count repeats across sources, restarts of the run, and synthetic text made from the same source text. Experiments can change the caps. A second independent review of 3 December 2026 showed a limit: a cap in the mix tool sets the average number of passes over a stream. At a fixed token budget some documents are read more often and some less often than the average. A hard limit for each document needs a change in the reader. Which of the two a cap means is an open part of this decision. Tests of 3 December 2026: at an average of 5 passes, single documents were read 4 to 7 times, and a very small stream was read more often than its weight says. Measured on 4 December 2026: with the standard length estimate of the training code a very small stream gets more than its share (+45 % for a stream of 16 documents; about +50 % for the smallest Faroese stream of the first build). A start value from the build files corrects this to about +1 %, which is inside the sampling noise. Two choices are written for this decision: averages with a stated tolerance, or a hard limit for each document, which needs new code.",
-   "effect": "At 10 T, organic English web text, maths, formatted data and the target languages need more than one pass. An independent review of 29 November 2026 asks for one cap policy before the token schedule for 10 T is made."
+   "effect": "At 10 T, organic English web text, maths, formatted data and the target languages need more than one pass. An independent review of 29 November 2026 asks for one cap policy before the token schedule for 10 T is made.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "Averages with a stated tolerance. The caps of NOLMA-8B (2 passes, Icelandic 3, Faroese 5) are starting values. Tolerance: the average of each stream within ±2 % of the plan for streams with at least 100 documents for each training process, and within the sampling noise below that; single documents at most 3 reads above the average in the smallest streams and at most 2 above it in the others. The reader of the training code uses the start value from the build files, which corrects the share of very small streams. No hard limit for each document is written.",
+    "short": "Averages with a stated tolerance; the caps 2 / 3 / 5 are starting values. No hard limit for each document."
+   }
   },
   {
    "id": "B9",
@@ -123,7 +152,11 @@
    ],
    "recommendation": "Faroese: withdraw the share of 0.33 %. About 0.08 % is possible only when 1 B tokens of synthetic Faroese exist and pass the review; set the share from the text that is eligible then. Icelandic: 3.0 % is an upper scenario, not the standard mix, because it needs about 88 % translated text. Set the Icelandic share after the translation experiment (B4).",
    "effect": "The plan gives Norwegian 5.4 %, Icelandic 3.0 % and Faroese 0.33 % of the run. At 10 T these are 540 B, 300 B and 33 B tokens. Faroese: the accepted first build holds 0.20 B Faroese tokens (0.15 B native, 0.05 B synthetic); at 5 passes that is about 1 B tokens, 0.01 % of the run. All Faroese text of the pool before the rules is 0.53 B tokens (0.05 B of them synthetic); at 5 passes that is at most 2.7 B tokens, 0.03 %. Only with 1 B tokens of reviewed synthetic Faroese is it about 7.5 B tokens, 0.075 % of the run and about one quarter of the target. Icelandic: with the caps of B8, native text gives about 37 B tokens (corrected on 3 December 2026; the earlier 41 to 49 B was too high), and the translations can add about 370 B. The pass numbers are averages over the documents of a stream. The Dynaword collections do not change this. Faroese collection, corrected measure: documents with 20.7 M tokens are below the overlap threshold against all text of the pool, and documents with 26.4 M tokens against the pool text that passes the rules. These are documents below a provisional threshold, not counts of new tokens, and they have not passed the rules yet. Icelandic collection, complete comparison: 0.069 B tokens outside the forum posts and blogs are retained, and 0.815 B tokens of forum posts and blogs (decision N1).",
-   "short": "Faroese: withdraw the share of 0.33 % and set it from the text that is eligible. Icelandic: 3.0 % is an upper scenario that needs mostly translated text."
+   "short": "Faroese: withdraw the share of 0.33 % and set it from the text that is eligible. Icelandic: 3.0 % is an upper scenario that needs mostly translated text.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: the Faroese share of 0.33 % is withdrawn and set from the eligible text. Icelandic 3.0 % is an upper scenario; the share is set after the translation experiment (B4)."
+   }
   },
   {
    "id": "C2",
@@ -135,7 +168,11 @@
    ],
    "recommendation": "Start small. A native speaker reviews a few hundred translated examples from several domains. If the quality is acceptable, a trial of 1 to 5 M tokens goes through the whole pipeline. A pilot of 1 B tokens comes only after these steps.",
    "effect": "Faroese has 0.53 B unique tokens in the pool and no translated text. A candidate model exists: its model card lists Faroese as a target language, states the licence CC-BY 4.0, and gives one English-to-Faroese score (BLEU 18.3 on 294 test sentences). Its quality on the text of this corpus is not known. Already decided on 28 November 2026: the synthetic Faroese text grows from 0.05 B to about 1 B tokens. The pilot has not run, and a native reviewer is not named yet.",
-   "short": "Start small: a native speaker reviews a few hundred translated examples; then a trial of 1 to 5 M tokens."
+   "short": "Start small: a native speaker reviews a few hundred translated examples; then a trial of 1 to 5 M tokens.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed, with one change: no native reviewer is available in time. Two language models of different providers review a few hundred translated examples from several domains; then a trial of 1 to 5 M tokens goes through the whole pipeline."
+   }
   },
   {
    "id": "C3",
@@ -148,7 +185,11 @@
    ],
    "recommendation": "Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, and its evaluation. The translation experiment does not answer if text made from native text helps: these are two questions.",
    "effect": "The HPLT-MT translations give 124 B unique Icelandic tokens. Rephrased text costs 75 to 600 GPU node-hours.",
-   "short": "Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, with its evaluation."
+   "short": "Do not generate in bulk now. Prepare a small candidate made from native Icelandic text, with its evaluation.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: no bulk generation now. A small candidate made from native Icelandic text is prepared, with its evaluation."
+   }
   },
   {
    "id": "C4",
@@ -159,7 +200,11 @@
     "no rephrasing"
    ],
    "recommendation": "No bulk generation before the experiments show the value of the low bands. A later pilot for one language must check the facts of the rewritten text and count repeats of the same source text.",
-   "effect": "A language model can rewrite low-band German, Dutch, Swedish and Danish text as synthetic text of higher quality. This needs GPU time and a check of the result."
+   "effect": "A language model can rewrite low-band German, Dutch, Swedish and Danish text as synthetic text of higher quality. This needs GPU time and a check of the result.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: no bulk rephrasing of the low quality bands now. A later pilot for one language checks the facts of the rewritten text and counts repeats of the same source text."
+   }
   },
   {
    "id": "D1",
@@ -170,7 +215,11 @@
     "for 5 T tokens (the floor): the upper bands only"
    ],
    "recommendation": "Build a pool of eligible text for 10 T with all quality bands as separate streams, and let the mix choose. A band in the pool does not get training weight by itself, and a run of 10 T tokens does not need 10 T different tokens.",
-   "effect": "Plan of 24 November 2026: MareNostrum 5 gives about 1 to 1.4 T tokens, and the run continues on JUPITER. The run size decides how far the run goes into the lower quality bands."
+   "effect": "Plan of 24 November 2026: MareNostrum 5 gives about 1 to 1.4 T tokens, and the run continues on JUPITER. The run size decides how far the run goes into the lower quality bands.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: a pool for {goal_t} T tokens with all quality bands as separate streams. The mix chooses."
+   }
   },
   {
    "id": "D2",
@@ -181,7 +230,11 @@
     "another number that the training teams give"
    ],
    "recommendation": "Set the smallest file count of a stream to the largest count of parallel processes that a run will use; 1,024 is the proposal. A stream with fewer documents gets one file for each document. Before a run, the training systems need the corrected reader (tested on a CPU on 3 December, not installed on the training systems yet). The re-split is a new build version; the accepted first build stays as it is.",
-   "effect": "Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects: the re-split to 1,024 files left empty files in small streams, and the reader dropped a stream on a rank after a pass without a document, so the Faroese share of a run could fall without a visible error. Both are corrected in the code of work package 2 and tested on 3 December: the reader does not drop a stream in tests with 400, 512 and 1,024 processes, and the build writes no empty file. A smallest file count is still necessary: all processes start at the first row of a file, so with fewer files than processes they read the start of the same files. A second review of 3 December 2026 showed that a smallest file count does not make the reading even at a fixed token budget: some documents are read more often than others. Tests of 3 December 2026 with 1,024 files: 512 and 1,024 processes read each document the same number of times; with 400 processes, at a budget of one pass, 5 % of the documents were not read and 13 % were read two times. With 1,024, 78 of the 89 streams of the first build get more files: 134,408 files in place of 58,360. Open: the installation of the corrected reader on the training systems, a test run on GPUs, and the largest count of processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count."
+   "effect": "Each parallel process (rank) must get usable text of each stream. An independent review of 3 December 2026 showed two defects: the re-split to 1,024 files left empty files in small streams, and the reader dropped a stream on a rank after a pass without a document, so the Faroese share of a run could fall without a visible error. Both are corrected in the code of work package 2 and tested on 3 December: the reader does not drop a stream in tests with 400, 512 and 1,024 processes, and the build writes no empty file. A smallest file count is still necessary: all processes start at the first row of a file, so with fewer files than processes they read the start of the same files. A second review of 3 December 2026 showed that a smallest file count does not make the reading even at a fixed token budget: some documents are read more often than others. Tests of 3 December 2026 with 1,024 files: 512 and 1,024 processes read each document the same number of times; with 400 processes, at a budget of one pass, 5 % of the documents were not read and 13 % were read two times. With 1,024, 78 of the 89 streams of the first build get more files: 134,408 files in place of 58,360. Open: the installation of the corrected reader on the training systems, a test run on GPUs, and the largest count of processes. The GPU count is not fixed: 100 nodes of MareNostrum 5 have 400 GPUs, 128 nodes have 512, and JUPITER will use another count.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: 1,024 files as the smallest count for each stream. This layout goes into the next build; the accepted first build stays as it is. The corrected reader is installed and rehearsed on both computing sites before a run, together with the training team."
+   }
   },
   {
    "id": "D3",
@@ -192,7 +245,11 @@
     "revision 3 (not written yet), with runs for the Icelandic translation share and for Faroese repeats against synthetic text, and with held-out Icelandic and Faroese test sets that native speakers review"
    ],
    "recommendation": "Write revision 3 together with a token schedule for each language. It fixes the held-out Icelandic and Faroese test sets first, names the runs (at most 10), their budgets and the text that takes the place of a removed family, and says which questions 10 runs cannot answer. Decided on 28 November 2026: the partners run the experiments on JUPITER, at most 10 runs, with evaluation on the comparison list of benchmarks of the project.",
-   "effect": "The experiments decide B2 to B9. Open: which partner runs which experiment, the training code, and a native Faroese reviewer."
+   "effect": "The experiments decide B2 to B9. Open: which partner runs which experiment, the training code, and a native Faroese reviewer.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: work package 2 writes revision 3 of the experiment plan (a token schedule for each language, the held-out test sets, at most 10 runs and their budgets) and prepares the streams; work package 6 runs the experiments on JUPITER. No native reviewers are available in time: the held-out Icelandic and Faroese test sets are selected by rule and checked by two language models."
+   }
   },
   {
    "id": "D4",
@@ -203,7 +260,12 @@
     "the same data: also its Danish subsets in the instruction-style share of pretraining"
    ],
    "recommendation": "Move the gated instruction data sets to the plan for post-training, and check their licences and their overlap with the evaluation sets before use. Do not download the English part of FinePDFs now.",
-   "effect": "The section \"Downloaded, not processed\" under the data set table lists these sources."
+   "effect": "The section \"Downloaded, not processed\" under the data set table lists these sources.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "The gated instruction data sets, dfm-dyna-instruct included, go to the plan for post-training. More English text is downloaded only if the corpus needs it. Count of 6 December 2026: at the caps of B8 the accepted first build alone holds about 2.0 T tokens of organic English web text for a need of 2.6 T (1.3 passes on average); English PDFs and synthetic English text also cover their need. So FinePDFs English is not downloaded now. If the experiments remove DCLM, English web text becomes short, and FinePDFs English is the first candidate.",
+    "short": "The gated instruction data goes to post-training. English is not short at the caps of B8, so no more English text is downloaded now."
+   }
   },
   {
    "id": "D5",
@@ -217,7 +279,12 @@
    ],
    "recommendation": "Changed on 4 December 2026 after a count of the code text. Program code is scarce, not in surplus: most tokens of the code sources are data files, tables, documentation and web pages about code. Label the open parts that hold program code. Do not give GPU time to the open data files, tables, documentation and markup of the code sources. Decide the synthetic code as a separate point: it is 0.41 T tokens of instruction text about code, almost without labels. Give the first GPU time to the text that lacks supply: the translations, Icelandic and Faroese, formatted instruction data and mathematics. Text without labels cannot enter a build, so the rule \"Propella labels for all text that can enter pretraining\" still holds. Select the code for a run by programming language, kind of file and repository, not by the order of the files. The Propella labels check for unsafe content and personal data; they are not a measure of the quality of code.",
    "effect": "The plan gives code 10 % of a run: 1 T tokens of a run of 10 T, or 0.5 T different tokens at two passes. The catalogue counts 3.55 T unique tokens in the code group. A count of 4 December 2026 over all parts with labels of the code sources collected in November: of 2.06 T input tokens, 1.83 T are left after the exact-duplicate check, and 1.79 T pass the decided rules. Only 0.93 T can be written today. 0.86 T wait for the replacement of personal data, most of them because a regex rule has a hit, for example an e-mail address in a file header. The 0.93 T by kind of file: web pages about code 0.29 T; data and configuration files 0.28 T (tables alone 0.21 T); documentation and plain text 0.16 T; program code 0.13 T; markup and style 0.06 T; notebooks 0.01 T. The class \"program code\" is an upper limit: it holds all files that are in no other class, and test files are not apart. With the 0.109 T of Stack-Edu in the accepted build, the program code that can be written today is about 0.24 T, and about 0.34 T after the replacement step. The open parts hold 0.15 T more program code; 0.14 T of it is in 800 of the 6,143 open parts, and their labels cost roughly 190 to 340 GPU node-hours. Labels for all 6,143 open parts cost about 1,200 to 2,200 node-hours. In Common Pile Stack v2, 1 % of the repositories hold 82 % of the tokens. On 4 December 2026 the work list got a new order: text of the groups that lack supply goes first, and the 6,143 open code parts wait. This order was a proposal made before the count; the lead of work package 2 decides to keep it or to change it. Correction: an earlier version of this card gave an estimate of 1.8 to 2.0 T usable code tokens. The estimate was too high, because it did not count the documents with a regex hit.",
-   "short": "Changed after the count of 4 December: program code is scarce. Label the open parts that hold program code; leave the open data files, tables and documentation of the code sources without labels. The lead of work package 2 decides."
+   "short": "Changed after the count of 4 December: program code is scarce. Label the open parts that hold program code; leave the open data files, tables and documentation of the code sources without labels. The lead of work package 2 decides.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: Propella labels for the open code parts that hold program code (800 parts with 20 % or more program code), not for the open data files, tables, documentation and markup of the code sources. The synthetic code gets no labels, so it stays out of the pretraining corpus. The GPU work list has this content since 6 December 2026: 12,811 parts, and 9,018 of them have labels.",
+    "short": "Labels for the open parts that hold program code; none for the open data files, tables and documentation, and none for the synthetic code."
+   }
   },
   {
    "id": "N1",
@@ -229,7 +296,11 @@
     "leave out the Icelandic forum posts and blogs too (about 0.82 B tokens by the complete comparison)"
    ],
    "recommendation": "Swedish: leave the forum posts and blogs out of the first training mix and keep the collected text as a candidate; keep blogs apart from forum posts. Icelandic: prepare the forum posts and blogs as a separate stream for one experiment. Conditions before any use: a corrected overlap measure (decision N2), the labels of the publisher joined with the documents and checked, the same filters and the same replacement of personal data as for each source, and a review by a native speaker. Feedback is wanted, because Icelandic text is scarce.",
-   "effect": "By the provisional measure, forum posts and blogs are 12.886 B of the 32.177 B Swedish tokens that are not found in the pool, and 0.943 B of the 1.050 B Icelandic tokens. These numbers are provisional, and they are not upper limits: the measure cannot decide short posts (decision N2), and a complete comparison moves documents in both directions. The share of new text in the forum posts is not known yet. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. Informal text can add everyday language that legal and translated text does not have. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision. Complete comparison for Icelandic (3 December 2026): 0.815 B of the 0.961 B tokens of the forum posts and blogs are not held by the pool; 0.050 B are in posts under 6 words and are not decided."
+   "effect": "By the provisional measure, forum posts and blogs are 12.886 B of the 32.177 B Swedish tokens that are not found in the pool, and 0.943 B of the 1.050 B Icelandic tokens. These numbers are provisional, and they are not upper limits: the measure cannot decide short posts (decision N2), and a complete comparison moves documents in both directions. The share of new text in the forum posts is not known yet. Forum posts are short (about 29 tokens each in the Swedish collection, about 35 in the Icelandic collection), and private persons write them. Informal text can add everyday language that legal and translated text does not have. The Swedish collection has no Propella labels of the publisher. No GPU job starts on the forum subsets before the decision. Complete comparison for Icelandic (3 December 2026): 0.815 B of the 0.961 B tokens of the forum posts and blogs are not held by the pool; 0.050 B are in posts under 6 words and are not decided.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "Forum posts and blogs are acceptable. They go into separate streams for each language, forum posts apart from blogs, so that the experiments can test their value. The same filters, labels and replacement of personal data apply as for all text. The Swedish collection has no labels of the publisher: a first part, large enough for the experiments, gets own labels first."
+   }
   },
   {
    "id": "N2",
@@ -241,7 +312,11 @@
     "a decision for each subset"
    ],
    "recommendation": "Keep the 50 % rule as a provisional flag and do not remove text by it yet. First correct the measure for short text, compare with the eligible text of the pool and not only with all collected text, and report the result for several thresholds and document lengths. Then set the rule.",
-   "effect": "Measured on 3 December with the provisional rule: flagged as held are 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens; {dw_new_b} B of the {dw_measured_b} B measured tokens are not found in the pool. An independent review of 3 December 2026 showed the limits of the measure. It takes 1 in 64 of the sequences of 12 words, so it cannot decide a short post that the pool holds inside a longer document: in a test it counted 973 of 1,000 such posts as not found. It compares with all collected text, also with text that the rules remove. And it counts whole documents, not passages. The numbers for long documents (reports, laws, books) depend less on these limits. A corrected measure compares all sequences. First result, Faroese: documents with 20.7 M of the 47.3 M tokens are below the 50 % threshold against all collected text, and documents with 26.4 M tokens against the text that passes the rules (the provisional rule gave 24 M). \"Below the threshold\" does not mean that each token is new. A second review of 3 December 2026 added three limits. The provisional numbers are not upper limits, because the complete comparison moves documents in both directions. The threshold of 50 % has no independent validation yet. And the count of repeats inside a collection is not yet a deduplicated set. The Icelandic result of the complete comparison: of 1.911 B tokens, 0.959 B are held by the pool text that passes the rules, 0.884 B are retained (0.815 B of them forum posts and blogs, 0.069 B other text), and 0.050 B are in documents under 6 words, which the measure cannot decide. Norwegian, Swedish and Dutch have only the provisional numbers."
+   "effect": "Measured on 3 December with the provisional rule: flagged as held are 49 % of the Faroese tokens, 45 % of the Icelandic, 95 % of the Norwegian, 14 % of the Swedish and 28 % of the Dutch tokens; {dw_new_b} B of the {dw_measured_b} B measured tokens are not found in the pool. An independent review of 3 December 2026 showed the limits of the measure. It takes 1 in 64 of the sequences of 12 words, so it cannot decide a short post that the pool holds inside a longer document: in a test it counted 973 of 1,000 such posts as not found. It compares with all collected text, also with text that the rules remove. And it counts whole documents, not passages. The numbers for long documents (reports, laws, books) depend less on these limits. A corrected measure compares all sequences. First result, Faroese: documents with 20.7 M of the 47.3 M tokens are below the 50 % threshold against all collected text, and documents with 26.4 M tokens against the text that passes the rules (the provisional rule gave 24 M). \"Below the threshold\" does not mean that each token is new. A second review of 3 December 2026 added three limits. The provisional numbers are not upper limits, because the complete comparison moves documents in both directions. The threshold of 50 % has no independent validation yet. And the count of repeats inside a collection is not yet a deduplicated set. The Icelandic result of the complete comparison: of 1.911 B tokens, 0.959 B are held by the pool text that passes the rules, 0.884 B are retained (0.815 B of them forum posts and blogs, 0.069 B other text), and 0.050 B are in documents under 6 words, which the measure cannot decide. Norwegian, Swedish and Dutch have only the provisional numbers.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: 50 % stays a provisional flag, and no text is removed by it. Flagged documents go into separate streams without weight by default, so that a run does not read the same text two times by accident. The measure is corrected for short text and compared with the eligible text first."
+   }
   },
   {
    "id": "N3",
@@ -252,7 +327,11 @@
     "download all of it now (139.78 B Llama 3 tokens, 198 GB)"
    ],
    "recommendation": "Compare first: the lists of sources, and also versions, date ranges, the quality of the text extraction and the licences. Download only the subsets that add text.",
-   "effect": "German is the only target language that is not short of text. English Dynaword (380.20 B tokens) is not downloaded: its sources are the sources of Common Pile, which the pool holds as Comma v0.1."
+   "effect": "German is the only target language that is not short of text. English Dynaword (380.20 B tokens) is not downloaded: its sources are the sources of Common Pile, which the pool holds as Comma v0.1.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "As proposed: the source list of German Dynaword is compared with German Commons first (versions, dates, quality of the text extraction, licences). Only the subsets that add text are downloaded."
+   }
   },
   {
    "id": "N4",
@@ -265,7 +344,12 @@
    ],
    "recommendation": "No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text. Without this number the comparison cannot say if the labels of the publisher are worse, equal or better. Until the decision the Dynaword documents have no label and are in no build.",
    "effect": "Four collections have Propella labels of the publisher, made with the same model: Icelandic and Norwegian for all tokens, Dutch for 98.5 %, Faroese for 74.8 % (the law texts have none). Swedish has none. For 4.2 M Dynaword documents the pool holds the same text with our own label. The two label sets give the same keep-or-remove decision for 99.6 to 99.98 % of these documents. But where our own label removes a document, the label of the publisher keeps it in 26 to 47 % of the cases. The same question applies to the labels that translated text takes from its source page.",
-   "short": "No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text."
+   "short": "No proposal yet. First measure how often our own Propella run gives the same label on a second run of the same text.",
+   "decided": {
+    "date": "6 December 2026",
+    "text": "The Dynaword text goes into the build. The Propella labels of the publisher are used where they exist; own labels are made where they do not exist (the Swedish collection and the Faroese law texts). Where both exist, a document is removed when one of the two says remove. A sample measures how often our own Propella run gives the same label two times; the result shows if a stricter rule is necessary later.",
+    "short": "The Dynaword text goes into the build, with the labels of the publisher where they exist and own labels elsewhere."
+   }
   }
  ]
 }

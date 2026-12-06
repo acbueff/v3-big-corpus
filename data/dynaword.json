@@ -3,7 +3,7 @@
  "publisher": "Danish Foundation Models, on the Hugging Face Hub (danish-foundation-models/<language>-dynaword)",
  "lead": "The Dynaword collections are public collections of text with a licence for each subset. The Danish collection is in the pool since October. On 2 December 2026, five more collections were downloaded: Faroese, Icelandic, Norwegian, Swedish and Dutch. Each target language except German is short of native text.",
  "state_text": "All five collections are downloaded and collected into the layout of the pool. A provisional measure of the overlap with the text of the pool exists for each of them. A complete comparison (all word sequences, no sampling) exists for Faroese and Icelandic since 3 December 2026: the table shows the provisional measure, and the notes of the two collections give the complete result.",
- "method": "The measure takes 1 in 64 of the sequences of 12 words of a document. A document counts as held text when at least 50 % of these samples are in the collected text of the same language. This measure also finds a text that the pool holds cut into other pieces. The 50 % rule is a provisional flag, not a decided rule (decision N2).",
+ "method": "The measure takes 1 in 64 of the sequences of 12 words of a document. A document counts as held text when at least 50 % of these samples are in the collected text of the same language. This measure also finds a text that the pool holds cut into other pieces. The 50 % rule is a provisional flag: no text is removed by it, and flagged documents go into separate streams without weight by default (decision N2, 6 December 2026).",
  "limits_title": "Limits of the measure (independent review of 3 December 2026)",
  "limits": [
   "Short documents: a document with fewer than about 140 words often has fewer than two samples. Then only a comparison of the whole document counts, and a short text that the pool holds inside a longer document is counted as not found. For these documents the result is not established; the table has a column for them. Together they hold {dw_undecided_b} B of the {dw_new_b} B tokens that are counted as not found, and 0.969 B of the 1.050 B Icelandic tokens. Almost all forum posts are in this class: 99 % of the 38.6 M Icelandic forum posts.",
@@ -117,10 +117,10 @@
   }
  ],
  "licence_note": "Licence names are the names on the data set cards and data sheets of the publisher. In the licence classes of the pipeline, a licence name that the rules do not know is in the class \"unclear\" until the terms are read.",
- "open_steps": "Open steps for the Dynaword collections: the corrected overlap measure, the use of the labels of the publisher (they are joined with the documents since 3 December 2026; decision N4), the benchmark-text scan, the term scan, the label tables, GLiNER and JQL. Four collections have Propella labels of the publisher; the Swedish collection has none. Labels of the publisher do not take the place of the other steps.",
+ "open_steps": "Open steps for the Dynaword collections: the corrected overlap measure, the check of the join of the labels of the publisher (decided on 6 December 2026: they are used in the build; decision N4), the benchmark-text scan, the term scan, the label tables, GLiNER and JQL. Four collections have Propella labels of the publisher; the Swedish collection has none. Labels of the publisher do not take the place of the other steps.",
  "open": [
-  "The use of the forum posts and blogs (decision N1).",
-  "The overlap measure and the rule for held text (decision N2).",
-  "German Dynaword: comparison with German Commons (decision N3).", "The use of the Propella labels of the publisher (decision N4)."
+  "Forum posts and blogs: used, in separate streams for each language, so that the experiments can test their value (N1).",
+  "Held text: the 50 % rule stays a flag until the measure is corrected (N2).",
+  "German Dynaword: the source lists are compared with German Commons first (N3).", "Labels of the publisher: used; own labels where none exist; where both exist, a document is removed when one of the two says remove (N4)."
  ]
 }

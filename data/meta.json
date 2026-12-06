@@ -2,7 +2,7 @@
  "title": "V3-BIG pretraining corpus",
  "short_title": "V3-BIG corpus status",
  "eyebrow": "TrustLLM · Work package 2 · Data status for the project partners",
- "state_date": "4 December 2026",
+ "state_date": "6 December 2026",
  "catalogue_date": "25 November 2026",
  "repository_url": "https://github.com/acbueff/v3-big-corpus",
  "issues_url": "https://github.com/acbueff/v3-big-corpus/issues",
@@ -10,9 +10,9 @@
  "first_phase_t": 1.2,
  "intro": [
   "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
-  "This page shows what is collected, how far the processing is, what goes into the training corpus data_v8, and which decisions are open. The pool of candidate sources holds {datasets} data sets with {tokens_collected_t} T tokens as collected; {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan, before the quality selection and the safety filter. The lead of work package 2 asks the partners for feedback on the open decisions."
+  "This page shows what is collected, how far the processing is, what goes into the training corpus data_v8, and the decisions of the lead of work package 2. The pool of candidate sources holds {datasets} data sets with {tokens_collected_t} T tokens as collected; {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan, before the quality selection and the safety filter. The lead of work package 2 decided the open points on 6 December 2026; feedback from the partners on the experiments is welcome."
  ],
- "date_note": "State of the page: {state_date}, 16:23 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 13:33 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
  "first_build": {
   "accepted": "2 December 2026",
@@ -115,14 +115,14 @@
    "Do not put personal data or text from the corpus into an issue. The repository is public."
   ]
  },
- "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the open decisions. State of 3 December 2026.",
+ "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the decisions of 6 December 2026. State of 6 December 2026.",
  "dclm_dataset_id": "dolma-3-dclm-web-text-deduplicated",
  "texts": {
   "supply_lead": [
    "The training plan of 6 November 2026 gives each data group a share of the run. The need of a group is its share times the length of the run. The chart compares the tokens in the pool with this need."
   ],
   "supply_notes": [
-   "At the goal of {goal_t} T tokens, synthetic English web text and English PDFs are sufficient. The code group holds 3.6 times its need by the catalogue, but a count of 4 December 2026 shows that most of it is data files, documentation and web pages about code; program code is short (decision D5). Organic English web text, maths, formatted data and the target languages need repeats or more data.",
+   "At the goal of {goal_t} T tokens, synthetic English web text and English PDFs are sufficient. The code group holds 3.6 times its need by the catalogue, but a count of 4 December 2026 shows that most of it is data files, documentation and web pages about code; program code is short (decision D5). By the count of 6 December 2026, English is not short at the pass caps of decision B8, so no more English text is downloaded now (decision D4). Organic English web text, maths, formatted data and the target languages need repeats or more data.",
    "Without the DCLM web text, which is a candidate (decision B2), the seven groups hold {unique_without_dclm_t} T unique tokens. Held, but not counted in the seven groups: {not_counted}.",
    "The unique counts of the sources collected in November are after the exact-duplicate check. Their opt-out hits (24.6 M documents) are not subtracted yet, and the near-duplicate check of their target-language text is not done."
   ],

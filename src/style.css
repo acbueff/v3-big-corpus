@@ -485,6 +485,7 @@ table.track .tr-res { font-weight: 600; min-width: 140px; }
 .card details > summary .ca { margin-left: 0; }
 .card .cshort { margin: 8px 0 0; font-size: 0.9rem; }
 .card details[open] ~ .cshort { display: none; }
+.card.decided .cid { background: var(--good-soft); border-color: var(--good); }
 .card:has(details[open]) { grid-column: 1 / -1; }
 .card details[open] dl { max-width: 100ch; }
 @media print { .card details > summary::after { content: ""; } }

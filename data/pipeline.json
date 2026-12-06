@@ -23,7 +23,7 @@
     "When the same text is in two or more sources, the copy with the most open licence stays; of two such copies, the copy with labels stays. HPLT 4.0 has priority over HPLT 3.0. For code, the order is Common Pile Stack v2, then Stack-Edu, then The Stack v1."
    ],
    "numbers": "Exact copies: 707 M English documents in the October sources and 759 M documents in the November sources.",
-   "open": "The near-duplicate check for the target-language sources of November is not done. One older data set (\"Other Germanic and mixed text (data_v4)\") has no duplicate check yet. For the Dynaword collections, the overlap with held text is measured; the rule for it is a proposal (decision N2)."
+   "open": "The near-duplicate check for the target-language sources of November is not done. One older data set (\"Other Germanic and mixed text (data_v4)\") has no duplicate check yet. For the Dynaword collections, the overlap with held text is measured; the 50 % rule stays a flag until the measure is corrected, and no text is removed by it (decision N2)."
   },
   {
    "key": "optout",
@@ -148,7 +148,7 @@
   "The removal rule for the hits of the term scan (after the judged sample).",
   "The number of quality bands of each language in the mix, and the quality score for code.",
   "The near-duplicate check for the target-language sources of November.",
-  "The 50 % rule for Dynaword documents that are partly held text, and the use of forum posts and blogs (decisions N1 and N2).",
-  "The mix: decisions B2 to B9."
+  "The correction of the overlap measure for Dynaword documents, before a rule for held text (decision N2).",
+  "The mix: the experiments of the partners set the weights of the streams (B2 to B9)."
  ]
 }
