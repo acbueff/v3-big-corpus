@@ -2,7 +2,7 @@
  "title": "V3-BIG pretraining corpus",
  "short_title": "V3-BIG corpus status",
  "eyebrow": "TrustLLM · Work package 2 · Data status for the project partners",
- "state_date": "6 December 2026",
+ "state_date": "10 December 2026",
  "catalogue_date": "25 November 2026",
  "repository_url": "https://github.com/acbueff/v3-big-corpus",
  "issues_url": "https://github.com/acbueff/v3-big-corpus/issues",
@@ -12,7 +12,7 @@
   "Work package 2 of TrustLLM collects and prepares the training text for V3-BIG, the next model of the project. The goal is a supply of text for a training run of {goal_t} T tokens.",
   "This page shows what is collected, how far the processing is, what goes into the training corpus data_v8, and the decisions of the lead of work package 2. The pool of candidate sources holds {datasets} data sets with {tokens_collected_t} T tokens as collected; {unique_plan_groups_t} T tokens are unique in the seven data groups of the training plan, before the quality selection and the safety filter. The lead of work package 2 decided the open points on 6 December 2026; feedback from the partners on the experiments is welcome."
  ],
- "date_note": "State of the page: {state_date}, 13:33 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
+ "date_note": "State of the page: {state_date}, 14:40 UTC. The catalogue numbers (data sets, documents, text size, tokens) are the state of {catalogue_date}.",
  "units_note": "Units: M = million (10⁶), B = billion (10⁹), T = trillion (10¹²). 1 GB = 10⁹ bytes of UTF-8 text; 1 TB = 1,000 GB.",
  "first_build": {
   "accepted": "2 December 2026",
@@ -26,7 +26,7 @@
  "terms": [
   [
    "V3-BIG",
-   "The next language model of TrustLLM. Its training plan of 6 November 2026 gives each of seven data groups a share of the training run. The run starts with about 1.2 T tokens on MareNostrum 5. The goal is 10 T tokens."
+   "The next language model of TrustLLM. Its training plan of 6 November 2026 gives each of seven data groups a share of the training run. The goal is 10 T tokens, trained on JUPITER (decided on 9 December 2026)."
   ],
   [
    "Target languages",
@@ -101,8 +101,8 @@
   "V3-BIG data report of TrustLLM work package 2, 25 November 2026 (PDF report for the partners): the catalogue of the 45 data sets, supply and need, target languages, labels, and the comparison with the two earlier corpora.",
   "Decision record for the training corpus of 25 November 2026, with the decisions of the lead of work package 2 of 28 November and 2 December 2026.",
   "Measurements of work package 2 of 3 December 2026: the audit of the first build, the term scan, the count of the label inputs, the state of the GPU labels, and the overlap of the Dynaword collections with the text of the pool.",
-  "Record of the Dynaword collections of 2 December 2026, and the public data set cards of danish-foundation-models on the Hugging Face Hub, read on 2 December 2026.",
-  "Processing notes of 2 December 2026 and the responses to two independent reviews, of 29 November and of 3 December 2026."
+  "Record of the Dynaword collections of 2 December 2026, and the public data set cards of danish-foundation-models on the Hugging Face Hub, read on 2 December and 10 December 2026 (including Faroese MegaCrawl).",
+  "Processing notes of 2 to 10 December 2026, ablation plan revision 4 (approved on 7 December 2026), and the responses to the independent reviews."
  ],
  "tokenizer_note": "Token counts are counts of the project tokenizer (the tokenizer of NOLMA-8B) unless a line says otherwise. The Dynaword data set cards give Llama 3 tokens; the page shows them in their own column. Estimates are marked as estimates.",
  "licence_note": "Licences and terms are given as the publishers state them. This page makes no legal assessment.",
@@ -115,7 +115,7 @@
    "Do not put personal data or text from the corpus into an issue. The repository is public."
   ]
  },
- "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the decisions of 6 December 2026. State of 6 December 2026.",
+ "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the decisions of 6 to 10 December 2026. State of 10 December 2026.",
  "dclm_dataset_id": "dolma-3-dclm-web-text-deduplicated",
  "texts": {
   "supply_lead": [

@@ -1,5 +1,5 @@
 {
- "state": "4 December 2026",
+ "state": "10 December 2026",
  "publisher": "Danish Foundation Models, on the Hugging Face Hub (danish-foundation-models/<language>-dynaword)",
  "lead": "The Dynaword collections are public collections of text with a licence for each subset. The Danish collection is in the pool since October. On 2 December 2026, five more collections were downloaded: Faroese, Icelandic, Norwegian, Swedish and Dutch. Each target language except German is short of native text.",
  "state_text": "All five collections are downloaded and collected into the layout of the pool. A provisional measure of the overlap with the text of the pool exists for each of them. A complete comparison (all word sequences, no sampling) exists for Faroese and Icelandic since 3 December 2026: the table shows the provisional measure, and the notes of the two collections give the complete result.",
@@ -114,6 +114,12 @@
    "card_tokens_b": 380.2,
    "state": "Not downloaded",
    "reason": "Its sources are the sources of Common Pile, which the pool holds as Comma v0.1 (362 B tokens). English is not short of text."
+  },
+  {
+   "language": "Faroese MegaCrawl (web collection, danish-foundation-models/faroese-megacrawl)",
+   "card_tokens_b": 1.027,
+   "state": "Access granted on 10 December 2026; queued for download and full compliance processing when cluster access returns",
+   "reason": "559k records (74.3 % Faroese; 307 M Llama 3 tokens in the HPLT-filtered split), ODC-BY 1.0 with source URLs. Requires URL opt-out match, overlap check against held Faroese text, benchmark scan, term scan, own Propella-1-4B labels (shipped Bekko labels are from a smaller model), and GLiNER. Feeds the main build and dedicated Faroese runs; does not delay the ablation build."
   }
  ],
  "licence_note": "Licence names are the names on the data set cards and data sheets of the publisher. In the licence classes of the pipeline, a licence name that the rules do not know is in the class \"unclear\" until the terms are read.",

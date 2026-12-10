@@ -1,6 +1,6 @@
 {
- "state": "6 December 2026",
- "lead": "The picture in short: one build of training streams is accepted, the decisions on the corpus are made, the labels for the newer sources are in work, and a training run cannot start yet.",
+ "state": "10 December 2026",
+ "lead": "The picture in short: one baseline build is accepted, the ablation plan (revision 4) is approved, the ablation build waits only for the final removal list, and a new Faroese web collection (Faroese MegaCrawl) is queued for the main build once cluster access returns.",
  "cards": [
   {
    "state": "done",
@@ -39,28 +39,27 @@
   {
    "state": "waiting",
    "name": "Reader of the training code",
-   "text": "Decided on 6 December 2026: pass caps are averages with a stated tolerance (B8), and each stream has at least 1,024 files (D2). A corrected reader exists and is tested on one machine. Its installation and a rehearsal with the final settings on the two computing sites, together with the training team, are next."
+   "text": "Decided on 6 and 9 December 2026: pass caps are averages with a stated tolerance (B8), each stream has at least 1,024 files (D2), and JUPITER is the training venue (D1). A corrected reader exists and is tested on one machine. Its installation and a rehearsal with the final settings on JUPITER, together with the training team, are next."
   },
   {
    "state": "running",
    "name": "Rule for the hits of the term scan",
-   "text": "Two language models of different providers judge a blinded pilot sample from 6 December 2026; no human judges are available in time. The removal rule comes after the judging."
+   "text": "Two open-weights models and a tie-breaker model judge the sample under the frozen protocol (amended on 9 December 2026 so the tie-breaker checks all agreements on removal). The remaining judge jobs wait for cluster access to return."
   },
   {
    "state": "done",
-   "name": "Decisions on the mix",
-   "text": "Decided on 6 December 2026 (B2 to B9, C2 to C4, D1 to D5, N1 to N4). The experiments of the partners set the weights of the streams; work package 2 gives work package 6 the list of experiments."
+   "name": "Decisions on the mix and experiments",
+   "text": "Decided on 6, 7 and 9 December 2026 (B2 to B9, C2 to C4, D1 to D5, N1 to N4, and ablation plan revision 4). The ablation build (native text without a personal-data flag, 114 streams, 7.36 T tokens) starts as soon as the removal list is ready."
   }
  ],
- "ready_note": "An independent review of 4 December 2026 checked the accepted build and the corrected numbers. It asks for these points before a long training run starts.",
- "news_title": "New since 4 December 2026",
+ "ready_note": "The ablation build starts first for the small experiments of work package 6. The main build for the full 10 T run adds the replaced personal-data documents, the remaining labels, and Faroese MegaCrawl.",
+ "news_title": "New since 6 December 2026",
  "news": [
-  "The lead of work package 2 decided all open points on 6 December 2026. The cards in the section \"Decisions\" give each decision.",
-  "Code (D5): Propella labels for the open parts that hold program code; none for the open data files, tables and documentation of the code sources, and none for the synthetic code. The GPU work list has 12,811 parts, and 9,018 of them have labels.",
-  "Dynaword (N1 to N4): the text goes into the build, with the labels of the publisher where they exist. Forum posts and blogs get separate streams, so that the experiments can test their value.",
-  "Repeats (B8): pass caps are averages with a stated tolerance. The reader corrects the share of very small streams with a start value from the build files.",
-  "English (D4): English is not short at the pass caps, so no more English text is downloaded now.",
-  "Term scan: two language models of different providers judge a blinded pilot sample; no human judges are available in time."
+  "Faroese MegaCrawl (10 December 2026): access was granted to danish-foundation-models/faroese-megacrawl (1.03 B raw tokens and 307 M HPLT-filtered tokens on the card, ODC-BY 1.0, 74.3 % Faroese). It is queued for the pool and the full compliance pipeline (URL opt-out, overlap check, own Propella-1-4B labels, GLiNER, benchmark scan and term scan) once cluster access returns. It feeds the main build and the dedicated Faroese runs, and does not delay the ablation build.",
+  "Ablation build first (7 December 2026): work package 2 approved ablation plan revision 4 (10 run equivalents, 1,000 B tokens; Faroese as a 10 % sample, with two dedicated Faroese runs deferred to a later build). The ablation build holds 114 streams (7.36 T unflagged tokens) and waits only for the judged removal list.",
+  "Training venue and personal-data rules (9 December 2026): JUPITER is confirmed as the sole training venue (D1). Wider telephone patterns (rules 1.4), windowed GLiNER on pattern-only documents, and the two-detector name replacement rule are approved for the main build.",
+  "Dynaword complete overlap (7 December 2026): the complete overlap check against the eligible pool is done for Dutch (22.0 B tokens not held), Norwegian (2.0 B) and Swedish (30.5 B, of which 19.0 B are not forum posts or blogs). Dutch, Norwegian, Icelandic and Faroese Dynaword streams enter the ablation build.",
+  "Companion Faroese and Icelandic instruction sets (10 December 2026): faroese-dyna-instruct and icelandic-dyna-instruct are recorded as post-training candidates only, because their default collections include benchmark test splits and one subset with an unknown licence."
  ],
  "track_title": "How far each batch of sources is",
  "track_lead": "Each row is one batch of sources. Each column is one phase of the processing; a small square is one step of Table 3 in the section \"Processing state\".",
