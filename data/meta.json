@@ -115,7 +115,7 @@
    "Do not put personal data or text from the corpus into an issue. The repository is public."
   ]
  },
- "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the decisions of 6 to 10 December 2026. State of 10 December 2026.",
+ "description": "Data status of the V3-BIG pretraining corpus of TrustLLM work package 2: data sets, supply against need, processing state, filtering pipeline, what goes into the training corpus data_v8, and the decisions of 6 to 10 December 2026. State of 18 December 2026.",
  "dclm_dataset_id": "dolma-3-dclm-web-text-deduplicated",
  "texts": {
   "supply_lead": [
