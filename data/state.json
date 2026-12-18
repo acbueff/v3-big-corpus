@@ -1,6 +1,6 @@
 {
- "state": "10 December 2026",
- "lead": "The picture in short: one baseline build is accepted, the ablation plan (revision 4) is approved, the ablation build waits only for the final removal list, and a new Faroese web collection (Faroese MegaCrawl) is queued for the main build once cluster access returns.",
+ "state": "18 December 2026",
+ "lead": "The picture in short: one baseline build is accepted, the ablation plan (revision 4) is approved, and the ablation build waits only for the final removal list of the term scan. The computing centre closed its systems from 16 to 18 December 2026 for a security update; the jobs run again. A new Faroese web collection (Faroese MegaCrawl) is queued for the main build.",
  "cards": [
   {
    "state": "done",
@@ -14,7 +14,7 @@
    "value": "70",
    "unit": "%",
    "label": "of the parts chosen for Propella labels have labels",
-   "text": "9,018 of 12,811 parts of the sources collected in November. Decision D5 of 6 December 2026: 5,489 code parts get no labels (data files, tables, documentation, markup and synthetic code). The labels for the translated text run."
+   "text": "9,018 of 12,811 parts of the sources collected in November (count before 9 December 2026; more parts were labelled since, and the new count follows after the check of the outputs). Decision D5 of 6 December 2026: 5,489 code parts get no labels (data files, tables, documentation, markup and synthetic code). The jobs for the translated text ended without error on 14 December 2026."
   },
   {
    "state": "waiting",
@@ -29,7 +29,7 @@
   {
    "state": "running",
    "name": "Labels for the newer sources",
-   "text": "Propella and GLiNER labels for the sources collected in November and for the translated text. The GPU jobs run."
+   "text": "Propella and GLiNER labels for the sources collected in November and for the translated text. The jobs for the translated text and for Swedish Dynaword ended without error by 14 December 2026; the check of their outputs is next. Part of the jobs for the sources collected in November run again."
   },
   {
    "state": "waiting",
@@ -44,7 +44,7 @@
   {
    "state": "running",
    "name": "Rule for the hits of the term scan",
-   "text": "Two open-weights models and a tie-breaker model judge the sample under the frozen protocol (amended on 9 December 2026 so the tie-breaker checks all agreements on removal). The remaining judge jobs wait for cluster access to return."
+   "text": "Two open-weights models and a tie-breaker model judge the sample under the frozen protocol (amended on 9 December 2026 so the tie-breaker checks all agreements on removal). State of 18 December 2026: the first pass (text windows) is complete for all 17,907 documents of the main sample. The second pass (whole documents) and the tie-breaker check run. The removal list follows when both are complete."
   },
   {
    "state": "done",
@@ -55,6 +55,9 @@
  "ready_note": "The ablation build starts first for the small experiments of work package 6. The main build for the full 10 T run adds the replaced personal-data documents, the remaining labels, and Faroese MegaCrawl.",
  "news_title": "New since 6 December 2026",
  "news": [
+  "Computing centre closed and open again (16 to 18 December 2026): the Jülich Supercomputing Centre closed all its systems on 16 December for a software vulnerability and opened them again by 18 December. No data was lost. The jobs that stopped run again. A software update on JUPITER had stopped two judge jobs of the term scan on 11 December; the job script is corrected and the jobs run again.",
+  "Term scan (18 December 2026): both open-weights models judged all 17,907 documents of the main sample from text windows. 6,183 documents go to a second pass on the whole document: 1,689 that one of the models marked, every Icelandic and Faroese document of the sample, and a random audit part. The tie-breaker model checks 5,002 documents. An independent review of the procedure by a second language model on 18 December confirmed this route. The removal list for the ablation build follows when these passes are complete.",
+  "Labels and telephone patterns (18 December 2026): the GPU jobs for the Propella labels of the translated text and of Swedish Dynaword ended without error between 11 and 14 December. The pass with the wider telephone patterns (rules 1.4) is complete for the text collected in November and more than 80 % complete for the text collected in October.",
   "Faroese MegaCrawl (10 December 2026): access was granted to danish-foundation-models/faroese-megacrawl (1.03 B raw tokens and 307 M HPLT-filtered tokens on the card, ODC-BY 1.0, 74.3 % Faroese). It is queued for the pool and the full compliance pipeline (URL opt-out, overlap check, own Propella-1-4B labels, GLiNER, benchmark scan and term scan) once cluster access returns. It feeds the main build and the dedicated Faroese runs, and does not delay the ablation build.",
   "Ablation build first (7 December 2026): work package 2 approved ablation plan revision 4 (10 run equivalents, 1,000 B tokens; Faroese as a 10 % sample, with two dedicated Faroese runs deferred to a later build). The ablation build holds 114 streams (7.36 T unflagged tokens) and waits only for the judged removal list.",
   "Training venue and personal-data rules (9 December 2026): JUPITER is confirmed as the sole training venue (D1). Wider telephone patterns (rules 1.4), windowed GLiNER on pattern-only documents, and the two-detector name replacement rule are approved for the main build.",
