@@ -139,3 +139,10 @@ Licences and terms are given as the publishers state them. The page makes no leg
 GitHub Pages serves the page at <https://acbueff.github.io/v3-big-corpus/> from the branch `main` and the folder
 `/` (root). No build step is necessary: `index.html` is in the repository, and the empty file `.nojekyll` tells
 GitHub Pages to serve the files as they are. A push to `main` updates the page after about one minute.
+
+## Second page: the data experiments
+
+`ablations.html` (<https://acbueff.github.io/v3-big-corpus/ablations.html>) states the data experiments (ablations) for
+V3-BIG that the training team is asked to run: the runs, their order, the training settings, the data that work
+package 2 delivers, the evaluation, and what the reviews of the plan said. It is a hand-written page; `build.py` does
+not make it. State: 21 December 2026.

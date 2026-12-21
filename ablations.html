@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V3-BIG data experiments: runs for the training team</title>
+<meta name="description" content="The data experiments (ablations) for V3-BIG of TrustLLM: which runs the training team is asked to do, in which order, with which settings, and what the reviews of the plan said. State of 21 December 2026.">
+<style>
+:root{--bg:#fbfaf7;--panel:#ffffff;--ink:#1d2430;--muted:#5b6472;--line:#d9dde3;--accent:#0b5a8a;--accent-soft:#e3eff7;--ok:#1f7a4d;--ok-soft:#e2f3ea;--wait:#8a5a00;--wait-soft:#fbf0d9;--later:#5b6472;--later-soft:#eceff3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161d;--panel:#182029;--ink:#e6eaf0;--muted:#9aa5b4;--line:#2c3744;--accent:#7cc0ea;--accent-soft:#16303f;--ok:#6fd3a0;--ok-soft:#143326;--wait:#f0c060;--wait-soft:#3a2d10;--later:#9aa5b4;--later-soft:#222b36}}
+:root[data-theme="dark"]{--bg:#11161d;--panel:#182029;--ink:#e6eaf0;--muted:#9aa5b4;--line:#2c3744;--accent:#7cc0ea;--accent-soft:#16303f;--ok:#6fd3a0;--ok-soft:#143326;--wait:#f0c060;--wait-soft:#3a2d10;--later:#9aa5b4;--later-soft:#222b36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+header p.eyebrow{margin:0 0 6px;color:var(--muted);font-size:14px}
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.12;margin:0 0 10px}
+h2{font-size:22px;line-height:1.25;margin:40px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}
+a{color:var(--accent)}
+.lede{font-size:18px;max-width:70ch}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+.box.key{border-left:5px solid var(--accent)}
+.box ul,.box ol{margin:6px 0 0;padding-left:22px}
+li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+nav a{font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+td.num{text-align:right;white-space:nowrap}
+table.w{min-width:780px}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--later-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tag.now{background:var(--ok-soft);color:var(--ok)}
+.tag.data{background:var(--wait-soft);color:var(--wait)}
+.tag.later{background:var(--later-soft);color:var(--later)}
+.order{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.step{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:8px;padding:10px 12px}
+.step b{display:block;font-size:15px}
+.step>span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.step small{display:block;margin-top:8px}
+.step .tag{white-space:normal}
+.muted{color:var(--muted)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">TrustLLM · Work package 2 (data) to work package 6 (training) · State of 21 December 2026</p>
+<h1>V3-BIG data experiments: the runs for the training team</h1>
+<p class="lede">Before the large V3-BIG run, a small model is trained several times on different data mixes. Each run changes one data choice. The results set the stream weights of the V3-BIG training mix. This page states what work package 6 is asked to run, in which order, with which settings, and what the reviews of the plan said.</p>
+<nav>
+<a href="#now">Asked for now</a><a href="#runs">The runs</a><a href="#order">Order</a><a href="#settings">Training settings</a><a href="#data">Data from WP2</a><a href="#eval">Evaluation</a><a href="#reading">How results are read</a><a href="#reviews">Reviews</a><a href="#limits">Limits</a>
+</nav>
+</header>
+
+<div class="box key">
+<b>In short</b>
+<ul>
+<li><b>What:</b> 10 run equivalents of 100 B tokens each (1,000 B tokens in all) with one small model, on JUPITER.</li>
+<li><b>Now:</b> the preparation that needs no data (small model, schedule, checkpoints, data reader on JUPITER). See <a href="#now">section 1</a>.</li>
+<li><b>First run:</b> baseline 1 only. It fixes the settings and measures the cost. The data for it is being built since 21 December 2026 and is expected on JUPITER storage between 25 and 29 December 2026.</li>
+<li><b>January:</b> block A (three baselines and three branch pairs, 600 B tokens). The other runs start when their data exists.</li>
+<li><b>Cost estimate:</b> 200 to 340 JUPITER node-hours for each run equivalent, so 2,000 to 3,400 node-hours in all. Baseline 1 gives the real number.</li>
+</ul>
+</div>
+
+<h2 id="now">1. What is asked for now (no data needed)</h2>
+<ol>
+<li><b>Choose the small model for all runs.</b> The plan proposes a check of 1,000 steps: a small mixture-of-experts model (5.58 B total parameters, 0.81 B active, the expert ratio of V3-BIG) against a dense model of about 1.7 B parameters. Use the mixture-of-experts model if 100 B tokens cost at most 340 node-hours and the router load stays even without loss spikes. Otherwise use the dense model. Work package 6 decides.</li>
+<li><b>Agree the schedule and the checkpoints</b> (<a href="#settings">section 4</a>): warmup, a constant learning rate to 85 B tokens, a linear decay to 100 B tokens; a checkpoint at 50 B tokens with the optimizer state and the state of the data reader.</li>
+<li><b>Install the corrected data reader (version 0.5.3) on JUPITER</b> and rehearse it with a small test corpus from work package 2: speed, cost for 100 B tokens, and a restart that continues exactly where the run stopped. A branch changes the mix at the restart, so this must be tested too.</li>
+<li><b>Tell work package 2</b> how many nodes can run at one time, the largest number of data-parallel ranks, and who is there between 24 December and early January.</li>
+<li><b>Write the scoring forms</b> for bits per byte (<a href="#eval">section 6</a>) before baseline 1 ends.</li>
+</ol>
+
+<h2 id="runs">2. The runs</h2>
+<p>All runs use the same small model, the same schedule and the o200k tokenizer. "B" is 10<sup>9</sup> tokens. A <i>branch</i> starts from the 50 B checkpoint of a baseline and reads a changed mix for the last 50 B tokens.</p>
+<div class="scroll">
+<table class="w">
+<thead><tr><th>Run</th><th>Kind</th><th>Starts from</th><th>Tokens</th><th>Data change against the baseline</th><th>Seed</th><th>Can start</th></tr></thead>
+<tbody>
+<tr><td><b>B1, B2, B3</b></td><td>Baseline, from scratch</td><td>Random weights</td><td class="num">3 × 100 B</td><td>None. Native text only (no translated text); Faroese as a 10 % sample</td><td>1, 2, 3</td><td><span class="tag data">ablation build</span></td></tr>
+<tr><td><b>E1</b></td><td>Branch</td><td>B1 and B2 at 50 B</td><td class="num">2 × 50 B</td><td>Without the synthetic rewrites (<code>eng-synth-hqs</code>); English web total unchanged</td><td>as the baseline</td><td><span class="tag data">B1 and B2 at 50 B</span></td></tr>
+<tr><td><b>E2</b></td><td>Branch</td><td>B1 and B2 at 50 B</td><td class="num">2 × 50 B</td><td>Without the synthetic question-answer text (<code>eng-synth-dqa</code>); English web total unchanged</td><td>as the baseline</td><td><span class="tag data">as E1</span></td></tr>
+<tr><td><b>E3</b></td><td>Branch</td><td>B1 and B2 at 50 B</td><td class="num">2 × 50 B</td><td>Without DCLM (<code>eng-web-dclm</code>); English web total unchanged</td><td>as the baseline</td><td><span class="tag data">as E1</span></td></tr>
+<tr><td><b>D2</b></td><td>From scratch</td><td>Random weights of B1</td><td class="num">100 B</td><td>One third of each target language (not German) is machine-translated text</td><td>1</td><td><span class="tag later">translated add-on build</span></td></tr>
+<tr><td><b>D3</b></td><td>From scratch</td><td>Random weights of B1</td><td class="num">100 B</td><td>Translated text up to the pass cap, at most the plan share</td><td>1</td><td><span class="tag later">as D2</span></td></tr>
+<tr><td><b>N1</b></td><td>Branch</td><td>B1 and B2 at 50 B</td><td class="num">2 × 50 B</td><td>Half of the Swedish and Icelandic tokens from forum posts and blogs; language shares unchanged</td><td>as the baseline</td><td><span class="tag later">forum add-on build, after check 3</span></td></tr>
+<tr><td><b>C</b></td><td>From scratch</td><td>Random weights</td><td class="num">100 B</td><td>The recipe that the lead of work package 2 chooses after the runs above</td><td>4</td><td><span class="tag later">last</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Outside these 1,000 B tokens: two Faroese runs may follow on a later build. Work package 2 asks for them separately when their data exists.</p>
+
+<h2 id="order">3. Order</h2>
+<div class="order">
+<div class="step"><b>Preparation</b><span>model, schedule, reader, restart test</span><small><span class="tag now">now</span></small></div>
+<div class="step"><b>B1</b><span>fixes the settings, measures the cost, shows which tasks qualify</span><small><span class="tag data">when the data arrives</span></small></div>
+<div class="step"><b>B2</b><span>second checkpoint for the branches</span><small><span class="tag data">after B1</span></small></div>
+<div class="step"><b>E1, E2, E3</b><span>each as a pair, from B1 and from B2 at 50 B; B3 beside them when nodes are free</span><small><span class="tag data">block A</span></small></div>
+<div class="step"><b>D2, D3</b><span>the larger dose (D3) first</span><small><span class="tag later">translated build</span></small></div>
+<div class="step"><b>N1</b><span>after check 3 of the plan</span><small><span class="tag later">forum build</span></small></div>
+<div class="step"><b>C</b><span>the chosen recipe, from scratch</span><small><span class="tag later">last</span></small></div>
+</div>
+<ul>
+<li>The training settings are fixed after baseline 1. If baseline 1 leads to a change of the settings, work package 2 and work package 6 agree whether it is run again before it counts as a baseline.</li>
+<li>A branch pair starts only when both 50 B checkpoints are checked.</li>
+<li>Block A (B1 to B3 and E1 to E3) is 6 run equivalents. It is the commitment for January. If capacity is short, baseline 2 goes before baseline 3.</li>
+</ul>
+
+<h2 id="settings">4. Training settings</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Point</th><th>Requirement</th></tr></thead>
+<tbody>
+<tr><td><b>Model</b></td><td>One small model for all runs. The run sheet states its total parameters, its non-embedding parameters and its FLOPs per token.</td></tr>
+<tr><td><b>Tokenizer</b></td><td>o200k (the NOLMA-8B tokenizer). All token counts of work package 2 are in this tokenizer.</td></tr>
+<tr><td><b>Schedule</b></td><td>Warmup, then a constant learning rate to 85 B tokens, then a linear decay to zero at 100 B tokens. Not a cosine schedule: the branches need the constant phase at 50 B.</td></tr>
+<tr><td><b>Checkpoints</b></td><td>B1, B2 and B3 save at 50 B tokens with the optimizer state and the state of the data reader. All runs save at 20, 40, 60, 85 and 100 B tokens for the evaluation.</td></tr>
+<tr><td><b>Branches</b></td><td>Load the 50 B checkpoint of their baseline (model, optimizer, reader state) and keep its seed. Where the reader allows it, streams that do not change keep the order of the baseline.</td></tr>
+<tr><td><b>D2 and D3</b></td><td>Start from the same random weights as B1 (seed 1) and, where the reader allows it, keep the order of B1 for the streams outside the target languages.</td></tr>
+<tr><td><b>Data reader</b></td><td>Reader 0.5.3 of the training code. Set <code>WP2_MIX_LENGTH_PRIOR=manifest</code>: about 23 small streams give fewer than 100 documents to each of 64 ranks, and without the switch such a stream gets 5 % to more than 50 % too many tokens.</td></tr>
+<tr><td><b>Mix files</b></td><td>Work package 2 delivers one mix file for each run (<code>&lt;run&gt;.mix.json</code>) with <code>dataset_alias</code>, <code>dataset_path</code>, <code>dataset_weights</code> and <code>dataset_mix_in_seq = true</code>. A branch also has <code>&lt;run&gt;.schedule.json</code> with the baseline weights at "@0%" and the branch weights at "@50%". Please do not change weights; ask work package 2.</td></tr>
+<tr><td><b>Pass caps</b></td><td>The weights respect the caps: 2 passes for a stream, 3 for Icelandic, 5 for Faroese.</td></tr>
+<tr><td><b>Loader audit</b></td><td>For each run: the passes and the number of documents read for each stream, so that work package 2 can check the caps.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="data">5. Data that work package 2 delivers</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Item</th><th>State on 21 December 2026</th></tr></thead>
+<tbody>
+<tr><td><b>Ablation build</b>: native text without a personal-data flag, removal list of the safety screen applied; 114 streams, 9.86 B documents, 7,364 B tokens, about 13 TB</td><td><span class="tag data">build started 21 December</span> Build, audit and copy to JUPITER storage (<code>/e</code>): expected 25 to 29 December</td></tr>
+<tr><td><b>Small corpus</b>: a 1 % document sample of each stream (Faroese 10 %), at least 256 files for each stream, exact o200k token counts</td><td>Tool ready; hours after the build</td></tr>
+<tr><td><b>Mix file and run sheet</b> for each run (weights, data versions with SHA-256, expected shares, check of the pass caps)</td><td>Tool ready; hours after the small corpus</td></tr>
+<tr><td><b>Held-out native sets</b> (whole documents, never in training) and <b>capability sets</b> for Icelandic and Faroese</td><td>Tool for the held-out draw ready; sets made after the build</td></tr>
+<tr><td><b>Translated add-on build</b> (for D2, D3)</td><td>Label jobs complete; check of the labels and build during block A</td></tr>
+<tr><td><b>Forum and blog add-on build</b> (for N1)</td><td>Label jobs complete; check of the labels, then the safety, benchmark and personal-data steps</td></tr>
+</tbody>
+</table>
+</div>
+<div class="box">
+<b>The small corpus is smaller than one run, and this is intended.</b>
+<p>A 1 % sample of 7,364 B tokens is about 74 B tokens. A run of 100 B tokens reads it about 1.36 times. A V3-BIG run of 10 T tokens reads the full corpus the same 1.36 times. So the small runs repeat their data as often as the large run repeats its data, stream by stream, inside the pass caps.</p>
+</div>
+<p><b>Planned shares of a baseline run:</b> English web 54.8 %, code 12.5 %, English PDF and academic text 10.0 %, German 6.70 %, maths 5.7 %, formatted data 3.1 %, Dutch 2.98 %, Swedish 1.71 %, Danish 1.14 %, Norwegian 1.03 %, Icelandic 0.27 %, Faroese 0.16 %. The run sheet gives the measured values.</p>
+
+<h2 id="eval">6. Evaluation</h2>
+<p>At 20, 40, 60, 85 and 100 B tokens of every run:</p>
+<ol>
+<li><b>Held-out native text:</b> bits per byte for each of the seven target languages (German, Dutch, Swedish, Danish, Norwegian, Icelandic, Faroese).</li>
+<li><b>The comparison list of the project</b>, in forms that a small model can show: accuracy on the text of the answer options, and bits per byte of the correct answer. One result for each language, never one number for all.</li>
+<li><b>Capability sets</b> for Icelandic and Faroese: bits per byte of the correct sentence against the damaged sentence.</li>
+<li><b>Guard signals:</b> English knowledge, code and maths, in the bits-per-byte forms.</li>
+</ol>
+<p>A task counts by accuracy only when the three baselines are at least 5 points above chance at 100 B tokens and their scores rise with the tokens read. Other tasks count only by bits per byte. For D2 and D3 only tasks written in the language decide.</p>
+<p><b>What work package 2 needs back:</b> one table for each run with run, checkpoint (tokens), signal, language, score and number of items. Work package 2 does the statistics.</p>
+
+<h2 id="reading">7. How the results are read</h2>
+<ul>
+<li><b>Branch:</b> the difference between the branch and its own baseline at 100 B tokens, on B1 and on B2. The spread of these differences is pooled over the branches.</li>
+<li><b>D2, D3 and C:</b> against the mean of the three baselines; D2 minus B1 and D3 minus B1 as a second view.</li>
+<li><b>"Clear"</b> means that the 95 % interval of a difference does not hold zero. <b>"Not resolved" never means "equal".</b></li>
+<li><b>Size that a test can show:</b> for one run against three baselines a result is clear from 5.0 times the spread between seeds, and a real effect is found 8 times in 10 only from 6.5 times that spread. For a branch pair with pooled spread the numbers are about 2.0 to 2.3 and 2.7 to 3.0 times the spread of the paired differences.</li>
+<li><b>Check 3</b> (after B1 to B3 and E1 to E3, before N1): if the branches follow their baselines too loosely, the lead of work package 2 decides whether N1 runs as a branch or from scratch.</li>
+</ul>
+
+<h2 id="reviews">8. What the reviews of the plan said</h2>
+<p>The plan was reviewed by independent language models that had the plan text and no stake in it. The lead of work package 2 decided each point.</p>
+<h3>Review of 7 December 2026 (Gemini Neon, on revision 3)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>Finding of the review</th><th>Result in the approved plan (revision 4)</th></tr></thead>
+<tbody>
+<tr><td>A baseline with one third translated text blocks 9 of 10 runs, because the translated text had no labels</td><td>The baseline is native text only. Six run equivalents can start on the ablation build</td></tr>
+<tr><td>One "lean mix" run changed several things at one time and moved about 23 % of a run to other data</td><td>Replaced by three branches (E1, E2, E3) that each remove one family and keep the English web total</td></tr>
+<tr><td>The shares were computed on the wrong text stage, and the highest translation level broke the pass caps</td><td>All shares come from the stream list of the ablation build; the highest level is "translated text up to the cap"; the mix tool enforces the caps</td></tr>
+<tr><td>The thresholds were cut-offs with about 60 % power</td><td>Both numbers are given for each comparison (clear from …, found 8 times in 10 from …)</td></tr>
+<tr><td>Forum and blog text had no run</td><td>Branch N1</td></tr>
+<tr><td>A dense small model spends about half of its weights on embeddings</td><td>A small mixture-of-experts candidate is proposed to work package 6, with a 1,000-step check</td></tr>
+<tr><td>Two baselines are enough</td><td>Not taken: with two baselines, one run against them is clear only from 15.6 times the seed spread. Three baselines stay</td></tr>
+</tbody>
+</table>
+</div>
+<p>The reviewer then read the revision 4 draft and approved it with three small corrections, which are in the approved plan.</p>
+<h3>Reviews of 21 December 2026 (Gemini Neon and Codex Astra 6.3)</h3>
+<div class="scroll">
+<table class="w">
+<thead><tr><th>Question</th><th>Gemini Neon</th><th>Codex Astra 6.3</th><th>Decision of the lead of work package 2</th></tr></thead>
+<tbody>
+<tr><td>When to ask the training team</td><td>Now, for the preparation first; then baseline 1 only</td><td>Now, for the preparation first; fix the settings after baseline 1</td><td>As both advise (<a href="#now">section 1</a>)</td></tr>
+<tr><td>Order if only about 6 run equivalents fit in January</td><td>Drop baseline 3; branches from baseline 1 only; D2 and D3 in January</td><td>Keep block A; baseline 2 before baseline 3; branch pairs only on checked checkpoints</td><td>Three baselines stay. Order of <a href="#order">section 3</a>. The translated build is made during block A, so D2 and D3 can follow early</td></tr>
+<tr><td>Removal list of the safety screen for the ablation build</td><td>Fix it now</td><td>Fix it by 22 December</td><td>Fixed on 21 December (906 documents); the build started the same day</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both reviewers asked whether a 1 % sample is too small for a run of 100 B tokens. It is intended (<a href="#data">section 5</a>). One reviewer noted that a branch measures a change of the mix at 50 B tokens, not a run without the family from the start; this is why each branch is compared with its own baseline, and why run C tests the chosen recipe from scratch.</p>
+
+<h2 id="limits">9. Limits to know before the runs</h2>
+<ul>
+<li><b>D2 and D3 are single runs.</b> They can show only large effects of translated text. If the effect is small, the answer is "not resolved", and the start mix of V3-BIG keeps one third translated text.</li>
+<li><b>The precision of the branches is not known yet.</b> It depends on how closely a branch follows its baseline. Check 3 measures it.</li>
+<li><b>The ablation build has no document with a personal-data flag.</b> These are 26 to 41 % of the native tokens of the target languages, mostly news, parliament and court text. So the native text of the experiments has fewer names than the native text of the main build.</li>
+<li><b>Not tested in these runs:</b> the lowest quality band, a substitution run (translated in place of native text at equal shares), code, maths and formatted data, synthetic Icelandic, and the two Faroese runs.</li>
+<li><b>The main build will differ a little:</b> it adds the documents with replaced personal data, more labelled text, and a new Faroese web collection (about 137 M new tokens).</li>
+</ul>
+<p><b>Changes:</b> a change of a run, a mix or the order is agreed with the lead of work package 2 first, because each run answers one question of the plan.</p>
+
+<footer>
+<p>Work package 2 of TrustLLM (data). Corpus status page: <a href="./">V3-BIG pretraining corpus</a>. Live tracker of the experiments (access on request): <a href="https://claude.ai/artifact/CEtYd4S86hDT4fnNcWjQuL">V3-BIG ablation tracker</a>.</p>
+<p>Sources: ablation plan revision 4 (approved 7 December 2026), hand-over draft of 7 December 2026 with the points of 9 December, review summary of 21 December 2026.</p>
+</footer>
+</main>
+</body>
+</html>
