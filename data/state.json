@@ -1,6 +1,6 @@
 {
- "state": "18 December 2026",
- "lead": "The picture in short: one baseline build is accepted, the ablation plan (revision 4) is approved, and the ablation build waits only for the final removal list of the term scan. The computing centre closed its systems from 16 to 18 December 2026 for a security update; the jobs run again. A new Faroese web collection (Faroese MegaCrawl) is queued for the main build.",
+ "state": "21 December 2026",
+ "lead": "The picture in short: one baseline build is accepted, the ablation plan (revision 4) is approved, and the judging of the term-scan sample by the two open-weights models is complete. The ablation build starts when the lead of work package 2 has fixed its removal list. A new Faroese web collection (Faroese MegaCrawl) is prepared and adds about 137 M new tokens of native Faroese text for the main build.",
  "cards": [
   {
    "state": "done",
@@ -44,7 +44,7 @@
   {
    "state": "running",
    "name": "Rule for the hits of the term scan",
-   "text": "Two open-weights models and a tie-breaker model judge the sample under the frozen protocol (amended on 9 December 2026 so the tie-breaker checks all agreements on removal). State of 18 December 2026: the first pass (text windows) is complete for all 17,907 documents of the main sample. The second pass (whole documents) and the tie-breaker check run. The removal list follows when both are complete."
+   "text": "Two open-weights models and a tie-breaker model judge the sample under the frozen protocol (amended on 9 December 2026 so the tie-breaker checks all agreements on removal). State of 21 December 2026: both open-weights models have judged the text windows and the whole documents of both samples; the tie-breaker has checked the windows. With these labels the rule removes 795 of 17,907 documents of the main sample and 32 of 4,448 of the Dynaword sample. The tie-breaker check on whole documents and the final removal list are next."
   },
   {
    "state": "done",
@@ -55,6 +55,8 @@
  "ready_note": "The ablation build starts first for the small experiments of work package 6. The main build for the full 10 T run adds the replaced personal-data documents, the remaining labels, and Faroese MegaCrawl.",
  "news_title": "New since 6 December 2026",
  "news": [
+  "Term scan, second pass (21 December 2026): both open-weights models judged the whole text of 6,183 documents of the main sample and 2,282 of the Dynaword sample. Of 1,549 documents that looked harmless from the text windows, one model gave the prohibited label on the whole text for 13 (0.8 %), and never both models. So the windows are a good view of a document. Two independent reviews (Gemini Neon, Codex Astra 6.3) advise to fix the removal list for the ablation build this week.",
+  "Faroese MegaCrawl prepared (19 December 2026): the collection of Danish Foundation Models is in the pool and has passed the first steps. Its filtered split holds 163,817 documents and 249.5 M tokens of the run tokenizer. No site of it is in the opt-out registry. 45 % of its tokens are in Faroese text that the pool already holds; about 137 M tokens are new, which is about 43 % more native Faroese text than the ablation build holds. It goes into the main build after the labels and the personal-data steps.",
   "Computing centre closed and open again (16 to 18 December 2026): the Jülich Supercomputing Centre closed all its systems on 16 December for a software vulnerability and opened them again by 18 December. No data was lost. The jobs that stopped run again. A software update on JUPITER had stopped two judge jobs of the term scan on 11 December; the job script is corrected and the jobs run again.",
   "Term scan (18 December 2026): both open-weights models judged all 17,907 documents of the main sample from text windows. 6,183 documents go to a second pass on the whole document: 1,689 that one of the models marked, every Icelandic and Faroese document of the sample, and a random audit part. The tie-breaker model checks 5,002 documents. An independent review of the procedure by a second language model on 18 December confirmed this route. The removal list for the ablation build follows when these passes are complete.",
   "Labels and telephone patterns (18 December 2026): the GPU jobs for the Propella labels of the translated text and of Swedish Dynaword ended without error between 11 and 14 December. The pass with the wider telephone patterns (rules 1.4) is complete for the text collected in November and more than 80 % complete for the text collected in October.",
